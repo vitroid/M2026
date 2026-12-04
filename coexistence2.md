@@ -161,3 +161,47 @@ python coexistence2.py -p 50 \
   2. **中間組成 sII の湾曲した山体**（$z_2 \approx 0.06\text{–}0.36$、$r \approx 0.15\text{–}0.16$、高さ $287.0\,\mathrm{K}$）
   3. **高エタン sI の主峰**（$z_2 \approx 0.55\text{–}1.00$、$y_2 \approx 0.80$ 付近でメタンの小ケージ補助占有により純エタン $287.3\,\mathrm{K}$ を超える最高点 **$290.1\,\mathrm{K}$** に到達）
 - 各山体の頂上稜線（太実線）が 3 相共存 $L_w + H + V$ を表し、峡谷の頂点を水平に結ぶ黒のタイラインが 4 相不変点 $Q_{\mathrm{low}}, Q_{\mathrm{high}}$（$L_w + \mathrm{sI} + \mathrm{sII} + V$）である。
+
+---
+
+## 7. モデル非依存性および圧力・状態方程式依存性の検証
+
+前節の 3 山体トポロジー（低エタン sI 尖塔・中間 sII 山体・高エタン sI 主峰、および 2 つの $\mathrm{sI}+\mathrm{sII}$ 峡谷と水平な 4 相不変タイライン）が 1-shell Kihara の調整パラメータ（`ETHANE_SII`）や特定圧力に依存したアーティファクトではないことを確認するため、[model_sensitivity.py](model_sensitivity.py) により以下の 3 つの独立した分子モデルおよび圧力・状態方程式条件で系統比較を行った。
+
+```bash
+python model_sensitivity.py \
+  --plot-models model_sensitivity_models.png \
+  --plot-pressure model_sensitivity_pressure.png
+```
+
+### 7.1 3 つの分子モデル間の比較（$P = 50.0\,\mathrm{atm}$, PR-EOS）
+
+- **Model A（基準: 1-shell Kihara）**: 5 節の `SI_PP72`/`SII_PP72` + `METHANE_PP72` + `ETHANE_SII`。
+- **Model B（3-shell 結晶学的 multi-shell Kihara、ゲストパラメータ無調整）**: `genice2` の `CS1`（$a_0 = 12.03\,\text{Å}$）および `CS2`（$a_0 = 17.31\,\text{Å}$）から抽出した第 1〜第 3 殻の精密結晶学的サブシェル（sI $5^{12}$: 76 分子, sI $5^{12}6^2$: 80 分子, sII $5^{12}$: 64 分子, sII $5^{12}6^4$: 98 分子）に、Sloan & Koh（2008）/ Ballard & Sloan（2000）の標準 Kihara パラメータ（$\mathrm{CH_4}: a=0.3834\,\text{Å}, \sigma=3.1439\,\text{Å}, \varepsilon/k_B=155.59\,\mathrm{K}$、$\mathrm{C_2H_6}: a=0.5651\,\text{Å}, \sigma=3.2469\,\text{Å}, \varepsilon/k_B=188.18\,\mathrm{K}$）を**無調整のまま**適用。空格子化学ポテンシャル差には `vdwp.crystals` の TIP4P/Ice MD 値 $\Delta\mu_w^{\beta,\mathrm{sI}} - \Delta\mu_w^{\beta,\mathrm{sII}} = 0.0811\,\mathrm{kJ/mol}$（Ballard & Sloan CSMGem の $0.0897\,\mathrm{kJ/mol}$ と整合）を採用（$\Delta\mu_0^{\mathrm{sI}} = 1.297\,\mathrm{kJ/mol},\; \Delta\mu_0^{\mathrm{sII}} = 1.216\,\mathrm{kJ/mol}$）。
+- **Model C（純 Lennard-Jones, $a = 0$, MT2022 流）**: Kihara ハードコアを廃した純 12-6 LJ ポテンシャル（$\mathrm{CH_4}: \sigma=3.4484\,\text{Å}, \varepsilon/k_B=153.00\,\mathrm{K}$、$\mathrm{C_2H_6}: \sigma=3.8400\,\text{Å}, \varepsilon/k_B=171.68\,\mathrm{K}$）に、`vdwp.crystals` の TIP4P/Ice ケージ半径（$R_{12}=3.988,\; R_{14}=4.331,\; R_{16}=4.587\,\text{Å}$）と空格子化学ポテンシャル差（$0.0811\,\mathrm{kJ/mol}$）を組み合わせたモデル。
+
+| モデル | 純 $\mathrm{CH_4}$ $P_{\mathrm{diss}}(273.15\,\mathrm{K})$ [MPa] (sI / sII) | 純 $\mathrm{C_2H_6}$ $P_{\mathrm{diss}}$ [MPa] (sI) | $Q_1$ ($\mathrm{sI}\to\mathrm{sII}$) | $Q_2$ ($\mathrm{sII}\to\mathrm{sI}$) | $T=278\,\mathrm{K}$ の単相島数 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Model A** (1-shell Kihara) | $2.664$ / $2.705$ | $0.488$ | $y_2 = 0.00436$, $279.81\,\mathrm{K}$ ($z_2: 0.023 \leftrightarrow 0.057$) | $y_2 = 0.27975$, $287.00\,\mathrm{K}$ ($z_2: 0.546 \leftrightarrow 0.358$) | 2 sI + 1 sII |
+| **Model B** (3-shell Kihara) | $2.635$ / $2.655$ | $0.511$ | $y_2 = 0.00054$, $279.84\,\mathrm{K}$ ($z_2: 0.003 \leftrightarrow 0.012$) | $y_2 = 0.34050$, $289.02\,\mathrm{K}$ ($z_2: 0.598 \leftrightarrow 0.346$) | 2 sI + 1 sII |
+| **Model C** (Pure LJ, $a=0$) | $2.559$ / $2.831$ | $0.488$ | $y_2 = 0.01587$, $281.11\,\mathrm{K}$ ($z_2: 0.084 \leftrightarrow 0.144$) | $y_2 = 0.15711$, $286.02\,\mathrm{K}$ ($z_2: 0.433 \leftrightarrow 0.311$) | 2 sI + 1 sII |
+
+![3つの分子モデル間での3D共存相図トポロジー比較](model_sensitivity_models.png)
+
+- **定性的トポロジーの完全なモデル非依存性**: 3 つの異なる相互作用・ケージ表現のいずれにおいても、(1) 純成分両端での sI 安定性と中間組成での再突入 $\mathrm{sI}\to\mathrm{sII}\to\mathrm{sI}$ 転移、(2) $T = 278\,\mathrm{K}$ 断面における「2 つの孤立 sI 島＋1 つの sII 島」、(3) 3 次元空間における 3 つの山体と 2 つの $\mathrm{sI}+\mathrm{sII}$ 峡谷および水平 4 相不変タイライン、(4) メタンの小ケージ補助占有による高エタン sI 稜線の極大が共通して現れる。
+- **3-shell モデルの物理的整合性**: Model B はゲストパラメータを一切フィッティングすることなく純 $\mathrm{CH_4}$・純 $\mathrm{C_2H_6}$ の解離圧（実験値 $\sim 2.56,\; 0.488\,\mathrm{MPa}$）と再突入転移を同時に再現する。また純メタンでは sI と sII の解離圧が極めて拮抗（$2.635$ vs $2.655\,\mathrm{MPa}$）しており、低エタン側の転移点 $Q_1$ が空格子自由エネルギー差の $10\,\mathrm{J/mol}$ 程度の変化に敏感であるという既知の物理的性質も明瞭に表れている。
+
+### 7.2 圧力および状態方程式（EOS）依存性
+
+Model A を用いて $P = 30\,\mathrm{atm}$（エタン亜臨界）、$50\,\mathrm{atm}$（臨界近傍 $V+L_{\mathrm{HC}}$ ドームあり）、$100\,\mathrm{atm}$（超臨界・ドーム消滅）、および $50\,\mathrm{atm}$ 理想気体近似を比較した。
+
+| 条件 | 純 $\mathrm{CH_4}$ $T_{\mathrm{diss}}$ [K] | 純 $\mathrm{C_2H_6}$ $T_{\mathrm{diss}}$ [K] | $Q_1$ ($\mathrm{sI}\to\mathrm{sII}$) | $Q_2$ ($\mathrm{sII}\to\mathrm{sI}$) | 等温断面単相島数 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **$30\,\mathrm{atm}$ (PR-EOS)** | $274.50$ | $286.49$ | $y_2 = 0.0016$, $274.60\,\mathrm{K}$ ($z_2: 0.011 \leftrightarrow 0.029$) | $y_2 = 0.2740$, $282.89\,\mathrm{K}$ ($z_2: 0.579 \leftrightarrow 0.377$) | 2 sI + 1 sII ($274\,\mathrm{K}$) |
+| **$50\,\mathrm{atm}$ (PR-EOS)** | $279.58$ | $287.29$ | $y_2 = 0.0044$, $279.81\,\mathrm{K}$ ($z_2: 0.023 \leftrightarrow 0.057$) | $y_2 = 0.2798$, $287.00\,\mathrm{K}$ ($z_2: 0.546 \leftrightarrow 0.358$) | 2 sI + 1 sII ($278\,\mathrm{K}$) |
+| **$100\,\mathrm{atm}$ (PR-EOS)** | $285.93$ | $288.17$ | $y_2 = 0.0107$, $286.31\,\mathrm{K}$ ($z_2: 0.040 \leftrightarrow 0.086$) | $y_2 = 0.3367$, $291.76\,\mathrm{K}$ ($z_2: 0.509 \leftrightarrow 0.338$) | 2 sI + 1 sII ($284\,\mathrm{K}$) |
+| **$50\,\mathrm{atm}$ (Ideal gas)** | $281.16$ | $293.71$ | $y_2 = 0.0039$, $281.42\,\mathrm{K}$ ($z_2: 0.026 \leftrightarrow 0.062$) | $y_2 = 0.2129$, $289.00\,\mathrm{K}$ ($z_2: 0.534 \leftrightarrow 0.351$) | 2 sI + 1 sII ($278\,\mathrm{K}$) |
+
+![圧力・状態方程式に対するsI/sII共存トポロジーの頑健性](model_sensitivity_pressure.png)
+
+炭化水素流体の気液平衡ドーム（$V+L_{\mathrm{HC}}$）の有無や流体非理想性の有無にかかわらず、3 山体・2 峡谷の 3 次元トポロジーは一貫して保持される。
