@@ -23,19 +23,6 @@ import vdwp
 from vdwp.physconst import ATM_TO_PA
 
 
-def _vle_pinch_fugacity(fc: vdwp.FluidCurve) -> tuple[float, float] | None:
-    """Return the (f1, f2) [Pa] of the VLE pinch corner on ``fc``, or None."""
-    if not fc.has_vle:
-        return None
-    dy = np.diff(fc.y2)
-    idx = int(np.argmax(dy))
-    if dy[idx] < 0.02:
-        return None
-    f1 = 0.5 * float(fc.f1[idx] + fc.f1[idx + 1])
-    f2 = 0.5 * float(fc.f2[idx] + fc.f2[idx + 1])
-    return f1, f2
-
-
 def plot_ch4_c3h8_matterhorn(
     P_Pa: float,
     T_min: float,
@@ -167,16 +154,16 @@ def plot_ch4_c3h8_matterhorn(
     if sl.tielines_f:
         arr = np.array(sl.tielines_f) / 1e6
         ax_b.plot(arr[:, 0], arr[:, 1], "k--", lw=1.4, label=r"$\mathrm{sI}+\mathrm{sII}$ coexistence")
-    pinch_f = _vle_pinch_fugacity(fc)
-    if pinch_f is not None:
+    pinch = fc.vle_pinch
+    if pinch is not None:
         ax_b.plot(
-            pinch_f[0] / 1e6, pinch_f[1] / 1e6, "D", color="crimson", ms=7.0, zorder=6,
+            pinch.f1_Pa / 1e6, pinch.f2_Pa / 1e6, "D", color="crimson", ms=7.0, zorder=6,
             label=r"VLE pinch ($V+L_{\mathrm{HC}}$)",
         )
         ax_b.annotate(
-            rf"VLE pinch" "\n" rf"({pinch_f[0]/1e6:.2f}, {pinch_f[1]/1e6:.3f}) MPa",
-            xy=(pinch_f[0] / 1e6, pinch_f[1] / 1e6),
-            xytext=(pinch_f[0] / 1e6 - 1.4, pinch_f[1] / 1e6 + 0.08),
+            rf"VLE pinch" "\n" rf"({pinch.f1_Pa/1e6:.2f}, {pinch.f2_Pa/1e6:.3f}) MPa",
+            xy=(pinch.f1_Pa / 1e6, pinch.f2_Pa / 1e6),
+            xytext=(pinch.f1_Pa / 1e6 - 1.4, pinch.f2_Pa / 1e6 + 0.08),
             fontsize=8.2, color="crimson",
             arrowprops=dict(arrowstyle="->", color="crimson", lw=0.9),
         )
@@ -207,8 +194,8 @@ def plot_ch4_c3h8_matterhorn(
             ax_c.fill(loop[:, 0], loop[:, 1], color=col, alpha=0.40, label=f"{sname} single phase" if idx_lp == 0 else None)
             ax_c.plot(loop[:, 0], loop[:, 1], color=col, lw=1.6)
 
-    if pinch_f is not None:
-        r1_p, r2_p = sys_sl.composition("sII", [pinch_f[0], pinch_f[1]])
+    if pinch is not None:
+        r1_p, r2_p = sys_sl.composition("sII", [pinch.f1_Pa, pinch.f2_Pa])
         ax_c.plot(
             float(r1_p), float(r2_p), "D", color="crimson", ms=7.0, zorder=6,
             label=r"Crease vertex ($H_{\mathrm{sII}}+V+L_{\mathrm{HC}}$)",
@@ -257,11 +244,11 @@ def plot_ch4_c3h8_matterhorn(
                 ax_d.add_collection3d(
                     Poly3DCollection([list(zip(z2, rt, t_arr))], facecolor=col, edgecolor=edge, alpha=alp, linewidths=lw)
                 )
-        pf3 = _vle_pinch_fugacity(sl3.fluid_curve)
+        pf3 = sl3.fluid_curve.vle_pinch
         if pf3 is not None:
             sys3 = vdwp.HydrateSystem(float(T_val), P_Pa, guests, structures, water_phase="auto")
-            if float(sys3.phi_w("sII", [pf3[0], pf3[1]])) <= 1e-5:
-                r1c, r2c = sys3.composition("sII", [pf3[0], pf3[1]])
+            if float(sys3.phi_w("sII", [pf3.f1_Pa, pf3.f2_Pa])) <= 1e-5:
+                r1c, r2c = sys3.composition("sII", [pf3.f1_Pa, pf3.f2_Pa])
                 rtc = float(r1c + r2c)
                 crease_pts.append((float(r2c) / rtc, rtc, float(T_val)))
 

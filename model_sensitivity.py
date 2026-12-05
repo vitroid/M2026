@@ -29,44 +29,18 @@ import numpy as np
 
 import vdwp
 from vdwp import crystals
-from vdwp.models import GuestParams, METHANE_PP72, SI_PP72, SII_PP72, StructureParams
+from vdwp.models import (
+    ETHANE_SK08,
+    GuestParams,
+    METHANE_PP72,
+    METHANE_SK08,
+    SI_3SHELL_SK08,
+    SI_PP72,
+    SII_3SHELL_SK08,
+    SII_PP72,
+    StructureParams,
+)
 from vdwp.physconst import ATM_TO_PA
-
-
-# ---------------------------------------------------------------------------
-# Exact crystallographic 3-shell oxygen coordinates (shells 1 + 2 + 3)
-# Extracted from genice2 CS1 (a_0 = 12.03 AA) and CS2 (a_0 = 17.31 AA)
-# ---------------------------------------------------------------------------
-
-SHELLS_SI_3SHELL: dict[int, list[tuple[float, int]]] = {
-    # 5^12 cage: 20 (wall) + 20 (2nd) + 36 (3rd) = 76 waters (R < 8.6 AA)
-    12: [
-        (3.8121, 8), (3.9798, 12),
-        (6.6062, 8), (6.7250, 12),
-        (7.9201, 24), (8.4212, 12),
-    ],
-    # 5^12 6^2 cage: 24 (wall) + 24 (2nd) + 32 (3rd) = 80 waters (R < 8.7 AA)
-    14: [
-        (4.0302, 8), (4.2532, 4), (4.4768, 8), (4.6716, 4),
-        (6.8205, 8), (7.0259, 4), (7.2560, 8), (7.4487, 4),
-        (8.1195, 8), (8.1637, 4), (8.3354, 8), (8.5065, 4), (8.5437, 8),
-    ],
-}
-
-SHELLS_SII_3SHELL: dict[int, list[tuple[float, int]]] = {
-    # 5^12 cage: 20 (wall) + 20 (2nd) + 24 (3rd) = 64 waters (R < 8.5 AA)
-    12: [
-        (3.7477, 2), (3.8536, 6), (3.9601, 12),
-        (6.5348, 2), (6.6312, 6), (6.7252, 12),
-        (7.8132, 6), (7.8680, 6), (7.8931, 12),
-    ],
-    # 5^12 6^4 cage: 28 (wall) + 28 (2nd) + 42 (3rd) = 98 waters (R < 9.2 AA)
-    16: [
-        (4.6158, 12), (4.7083, 4), (4.7257, 12),
-        (7.4042, 12), (7.4954, 4), (7.5152, 12),
-        (8.6550, 6), (8.8248, 12), (8.8253, 24),
-    ],
-}
 
 
 @dataclass(frozen=True)
@@ -96,29 +70,14 @@ def build_models() -> list[ModelSpec]:
     )
 
     # Model B: 3-shell crystallographic multi-shell Kihara (Sloan & Koh 2008 / Ballard & Sloan)
-    # Unmodified Sloan & Koh (2008) Kihara guest parameters + TIP4P/Ice empty-hydrate dmu0 gap
+    # Uses built-in vdwp presets (unmodified SK08 guest params + genice2 CS1/CS2 3-shell cavities)
     gap_tip4p = crystals.mu_e["CS1"] - crystals.mu_e["CS2"]  # 0.0811 kJ/mol
-    ch4_sk08 = GuestParams(
-        name="CH4", a=0.3834, sigma=3.1439, eps_k=155.59,
-        Tc=190.564, Pc=4.5992e6, omega=0.0115,
-    )
-    c2h6_sk08 = GuestParams(
-        name="C2H6", a=0.5651, sigma=3.2469, eps_k=188.18,
-        Tc=305.32, Pc=4.872e6, omega=0.0995,
-    )
-    si_3s = replace(SI_PP72, dmu0=1.297, dh0_ice=1.389, shells=SHELLS_SI_3SHELL)
-    sii_3s = replace(
-        SII_PP72,
-        dmu0=1.297 - gap_tip4p,
-        dh0_ice=1.389 - gap_tip4p,
-        shells=SHELLS_SII_3SHELL,
-    )
     model_b = ModelSpec(
         key="B_3shell_kihara",
         title="Model B: 3-shell Multi-shell Kihara\n(SK08 + genice2 CS1/CS2)",
         short_label="Model B (3-shell Kihara)",
-        guests=(ch4_sk08, c2h6_sk08),
-        structures=(si_3s, sii_3s),
+        guests=(METHANE_SK08, ETHANE_SK08),
+        structures=(SI_3SHELL_SK08, SII_3SHELL_SK08),
     )
 
     # Model C: Pure Lennard-Jones (a = 0) with MT2022 TIP4P/Ice radii and empty-hydrate dmu0 gap
@@ -160,38 +119,6 @@ def safe_pdiss_mpa(guest: GuestParams, struct: StructureParams, T: float = 273.1
         return f"{p / 1e6:.3f}"
     except ValueError:
         return "unstable"
-
-
-def _split_tieline_branches(
-    tielines_r: Sequence[tuple[tuple[float, float], tuple[float, float]]],
-) -> list[list[tuple[tuple[float, float], tuple[float, float]]]]:
-    """Split slice.tielines_r into low-ethane (Q1) and high-ethane (Q2) branches."""
-    low: list[tuple[tuple[float, float], tuple[float, float]]] = []
-    high: list[tuple[tuple[float, float], tuple[float, float]]] = []
-    for pI, pII in tielines_r:
-        rtI = pI[0] + pI[1]
-        zI = pI[1] / rtI if rtI > 0 else 0.0
-        if zI < 0.30:
-            low.append((pI, pII))
-        else:
-            high.append((pI, pII))
-    branches: list[list[tuple[tuple[float, float], tuple[float, float]]]] = []
-    for br in (low, high):
-        if len(br) >= 2:
-            branches.append(sorted(br, key=lambda pair: pair[0][0] + pair[0][1]))
-    return branches
-
-
-def _tieline_curve_z2r(
-    pA: tuple[float, float], pB: tuple[float, float], n_pts: int = 8
-) -> tuple[np.ndarray, np.ndarray]:
-    """Exact lever-rule tie-line path in (z2, r) coordinates between (r1, r2) endpoints."""
-    w = np.linspace(0.0, 1.0, n_pts)
-    r1 = (1.0 - w) * pA[0] + w * pB[0]
-    r2 = (1.0 - w) * pA[1] + w * pB[1]
-    rt = r1 + r2
-    z2 = np.where(rt > 0, r2 / rt, 0.0)
-    return z2, rt
 
 
 def plot_models_comparison(
@@ -326,29 +253,11 @@ def plot_models_comparison(
                             linewidths=1.4 if is_ice else 0.65,
                         )
                     )
-            for br in _split_tieline_branches(sl3.tielines_r):
-                pI_arr = np.array([p[0] for p in br])
-                pII_arr = np.array([p[1] for p in br])
-                rtI = pI_arr[:, 0] + pI_arr[:, 1]
-                zI = pI_arr[:, 1] / rtI
-                rtII = pII_arr[:, 0] + pII_arr[:, 1]
-                zII = pII_arr[:, 1] / rtII
-                z_cap_f, r_cap_f = _tieline_curve_z2r(
-                    (float(pI_arr[-1, 0]), float(pI_arr[-1, 1])),
-                    (float(pII_arr[-1, 0]), float(pII_arr[-1, 1])),
-                    8,
-                )
-                z_cap_w, r_cap_w = _tieline_curve_z2r(
-                    (float(pII_arr[0, 0]), float(pII_arr[0, 1])),
-                    (float(pI_arr[0, 0]), float(pI_arr[0, 1])),
-                    8,
-                )
-                z_poly = np.concatenate([zI, z_cap_f[1:-1], zII[::-1], z_cap_w[1:]])
-                r_poly = np.concatenate([rtI, r_cap_f[1:-1], rtII[::-1], r_cap_w[1:]])
-                t_z = np.full_like(z_poly, sl3.T)
+            for band in sl3.coexistence_bands:
+                poly_z = band.polygon_z2r(n_cap=8)
                 ax_3d.add_collection3d(
                     Poly3DCollection(
-                        [list(zip(z_poly, r_poly, t_z))],
+                        [list(zip(poly_z[:, 0], poly_z[:, 1], np.full(len(poly_z), sl3.T)))],
                         facecolor=coex_fc,
                         edgecolor="darkcyan" if is_ice else coex_ec,
                         alpha=0.24 if is_ice else 0.16,
@@ -376,7 +285,7 @@ def plot_models_comparison(
         for q in quads:
             r1I, r2I = q.r_first
             r1II, r2II = q.r_second
-            z_q, r_q = _tieline_curve_z2r((r1I, r2I), (r1II, r2II), 16)
+            z_q, r_q = vdwp.tieline_curve_z2r((r1I, r2I), (r1II, r2II), 16)
             ax_3d.plot(z_q, r_q, np.full_like(z_q, q.T), "k-o", lw=1.8, ms=4.0, markevery=[0, len(z_q) - 1])
 
         if col_idx == 0:

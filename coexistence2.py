@@ -227,71 +227,6 @@ def plot_2d_sections(
     plt.close(fig)
 
 
-def _trace_structural_ridges(
-    P_Pa: float,
-    T_grid: np.ndarray,
-    guests: Sequence[vdwp.GuestParams],
-    structures: Sequence[vdwp.StructureParams],
-    use_eos: bool,
-) -> dict[str, dict[str, list[tuple[float, float, float, float, float]]]]:
-    """Trace W+sI+sII and sI+sII+F 3-phase transition vertices across temperature.
-
-    Returns nested dict ``branches[kind][side]`` where ``kind in ('W', 'F')``,
-    ``side in ('low', 'high')``, and each element is ``(T, z2_sI, r_sI, z2_sII, r_sII)``.
-    """
-    branches: dict[str, dict[str, list[tuple[float, float, float, float, float]]]] = {
-        "W": {"low": [], "high": []},
-        "F": {"low": [], "high": []},
-    }
-    for T in T_grid:
-        sl = vdwp.extract_binary_isothermal_domains(
-            float(T), P_Pa, guests, structures, use_eos=use_eos, n_theta=180, n_s=6, water_phase="auto"
-        )
-        sys = vdwp.HydrateSystem(float(T), P_Pa, guests, structures, water_phase="auto")
-        for kind, pts in [("W", sl.water_rich_transitions), ("F", sl.fluid_rich_transitions)]:
-            for f1, f2 in pts:
-                rI = sys.composition("sI", [f1, f2])
-                rII = sys.composition("sII", [f1, f2])
-                rtI, rtII = float(rI[0] + rI[1]), float(rII[0] + rII[1])
-                zI, zII = float(rI[1]) / rtI, float(rII[1]) / rtII
-                side = "low" if zI < 0.25 else "high"
-                branches[kind][side].append((float(T), zI, rtI, zII, rtII))
-    return branches
-
-
-def _split_tieline_branches(
-    tielines_r: Sequence[tuple[tuple[float, float], tuple[float, float]]],
-) -> list[list[tuple[tuple[float, float], tuple[float, float]]]]:
-    """Split slice.tielines_r into low-ethane (Q1) and high-ethane (Q2) branches."""
-    low: list[tuple[tuple[float, float], tuple[float, float]]] = []
-    high: list[tuple[tuple[float, float], tuple[float, float]]] = []
-    for pI, pII in tielines_r:
-        rtI = pI[0] + pI[1]
-        zI = pI[1] / rtI if rtI > 0 else 0.0
-        if zI < 0.25:
-            low.append((pI, pII))
-        else:
-            high.append((pI, pII))
-    branches: list[list[tuple[tuple[float, float], tuple[float, float]]]] = []
-    for br in (low, high):
-        if len(br) >= 2:
-            br_sorted = sorted(br, key=lambda pair: pair[0][0] + pair[0][1])
-            branches.append(br_sorted)
-    return branches
-
-
-def _tieline_curve_z2r(
-    pA: tuple[float, float], pB: tuple[float, float], n_pts: int = 10
-) -> tuple[np.ndarray, np.ndarray]:
-    """Exact lever-rule tie-line path in (z2, r) coordinates between (r1, r2) endpoints."""
-    w = np.linspace(0.0, 1.0, n_pts)
-    r1 = (1.0 - w) * pA[0] + w * pB[0]
-    r2 = (1.0 - w) * pA[1] + w * pB[1]
-    rt = r1 + r2
-    z2 = np.where(rt > 0, r2 / rt, 0.0)
-    return z2, rt
-
-
 def plot_3d_mountain(
     P_Pa: float,
     T_min: float,
@@ -358,32 +293,23 @@ def plot_3d_mountain(
                 )
 
         # Two-phase sI + sII coexistence isothermal slabs
-        for br in _split_tieline_branches(sl.tielines_r):
-            pI_arr = np.array([p[0] for p in br])
-            pII_arr = np.array([p[1] for p in br])
-
-            r1_poly = np.concatenate([pI_arr[:, 0], pII_arr[::-1, 0], [pI_arr[0, 0]]])
-            r2_poly = np.concatenate([pI_arr[:, 1], pII_arr[::-1, 1], [pI_arr[0, 1]]])
-            t_r = np.full_like(r1_poly, sl.T)
-
-            rtI = pI_arr[:, 0] + pI_arr[:, 1]
-            zI = pI_arr[:, 1] / rtI
-            rtII = pII_arr[:, 0] + pII_arr[:, 1]
-            zII = pII_arr[:, 1] / rtII
-            z_cap_f, r_cap_f = _tieline_curve_z2r((float(pI_arr[-1, 0]), float(pI_arr[-1, 1])), (float(pII_arr[-1, 0]), float(pII_arr[-1, 1])), 8)
-            z_cap_w, r_cap_w = _tieline_curve_z2r((float(pII_arr[0, 0]), float(pII_arr[0, 1])), (float(pI_arr[0, 0]), float(pI_arr[0, 1])), 8)
-            z_poly = np.concatenate([zI, z_cap_f[1:-1], zII[::-1], z_cap_w[1:]])
-            r_poly = np.concatenate([rtI, r_cap_f[1:-1], rtII[::-1], r_cap_w[1:]])
-            t_z = np.full_like(z_poly, sl.T)
-
+        for band in sl.coexistence_bands:
+            poly_r = band.polygon_r
+            poly_z = band.polygon_z2r(n_cap=8)
             ec = "darkcyan" if is_ice_plane else coex_ec
             lw_c = 1.1 if is_ice_plane else 0.45
             alp_c = 0.24 if is_ice_plane else 0.16
             ax1.add_collection3d(
-                Poly3DCollection([list(zip(z_poly, r_poly, t_z))], facecolor=coex_fc, edgecolor=ec, alpha=alp_c, linewidths=lw_c)
+                Poly3DCollection(
+                    [list(zip(poly_z[:, 0], poly_z[:, 1], np.full(len(poly_z), sl.T)))],
+                    facecolor=coex_fc, edgecolor=ec, alpha=alp_c, linewidths=lw_c,
+                )
             )
             ax2.add_collection3d(
-                Poly3DCollection([list(zip(r1_poly, r2_poly, t_r))], facecolor=coex_fc, edgecolor=ec, alpha=alp_c, linewidths=lw_c)
+                Poly3DCollection(
+                    [list(zip(poly_r[:, 0], poly_r[:, 1], np.full(len(poly_r), sl.T)))],
+                    facecolor=coex_fc, edgecolor=ec, alpha=alp_c, linewidths=lw_c,
+                )
             )
 
     t_sI_arr = np.array([p.T_diss for p in ridges["sI"]])
@@ -408,7 +334,7 @@ def plot_3d_mountain(
     for idx_q, q in enumerate(quads):
         r1I, r2I = q.r_first
         r1II, r2II = q.r_second
-        z_q, r_q = _tieline_curve_z2r((r1I, r2I), (r1II, r2II), 16)
+        z_q, r_q = vdwp.tieline_curve_z2r((r1I, r2I), (r1II, r2II), 16)
         lbl_q = r"4-phase tie-line ($L_w+\mathrm{sI}+\mathrm{sII}+F$)" if idx_q == 0 else None
         ax1.plot(z_q, r_q, np.full_like(z_q, q.T), "k-o", lw=2.0, ms=4.5, markevery=[0, len(z_q) - 1], label=lbl_q)
         ax2.plot([r1I, r1II], [r2I, r2II], [q.T, q.T], "k-o", lw=2.0, ms=4.5, label=lbl_q)
@@ -473,21 +399,23 @@ def plot_water_ratio_transition(
             np.linspace(quads[0].T + 0.1, quads[1].T - 0.05, 16),
         ])
     )
-    branches = _trace_structural_ridges(P_Pa, T_grid, guests, structures, use_eos)
+    branches = vdwp.trace_structural_transitions(
+        P_Pa, T_grid, guests, structures, use_eos=use_eos, water_phase="auto"
+    )
 
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(15.0, 5.0))
 
     # Helper to append exact quadruple endpoint to a branch
-    def _unpack_with_quad(rows: list[tuple[float, float, float, float, float]], q: vdwp.QuadruplePoint):
-        Ts = [r[0] for r in rows] + [q.T]
-        zI = [r[1] for r in rows] + [q.r_first[1] / sum(q.r_first)]
-        zII = [r[3] for r in rows] + [q.r_second[1] / sum(q.r_second)]
+    def _unpack_with_quad(rows: list[vdwp.StructuralTransitionPoint], q: vdwp.QuadruplePoint):
+        Ts = [pt.T for pt in rows] + [q.T]
+        zI = [pt.z2_first for pt in rows] + [q.r_first[1] / sum(q.r_first)]
+        zII = [pt.z2_second for pt in rows] + [q.r_second[1] / sum(q.r_second)]
         return np.array(Ts), np.array(zI), np.array(zII)
 
     # --- Panel (a): Low-ethane Q1 gap shift in (z2, T) ---
     q1 = quads[0]
-    tW, zI_W, zII_W = _unpack_with_quad(branches["W"]["low"], q1)
-    tF, zI_F, zII_F = _unpack_with_quad(branches["F"]["low"], q1)
+    tW, zI_W, zII_W = _unpack_with_quad(branches["water_rich"][0], q1)
+    tF, zI_F, zII_F = _unpack_with_quad(branches["fluid_rich"][0], q1)
 
     ax1.fill_betweenx(tW, zI_W, zII_W, color="tab:green", alpha=0.25, label=r"$W+\mathrm{sI}+\mathrm{sII}$ gap")
     ax1.plot(zI_W, tW, color="darkgreen", ls="--", lw=1.8)
@@ -513,8 +441,8 @@ def plot_water_ratio_transition(
 
     # --- Panel (b): High-ethane Q2 gap shift in (z2, T) ---
     q2 = quads[1]
-    tW2, zI_W2, zII_W2 = _unpack_with_quad(branches["W"]["high"], q2)
-    tF2, zI_F2, zII_F2 = _unpack_with_quad(branches["F"]["high"], q2)
+    tW2, zI_W2, zII_W2 = _unpack_with_quad(branches["water_rich"][1], q2)
+    tF2, zI_F2, zII_F2 = _unpack_with_quad(branches["fluid_rich"][1], q2)
 
     ax2.fill_betweenx(tW2, zII_W2, zI_W2, color="tab:green", alpha=0.25, label=r"$W+\mathrm{sI}+\mathrm{sII}$ gap")
     ax2.plot(zI_W2, tW2, color="darkgreen", ls="--", lw=1.8)
