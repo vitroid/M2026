@@ -5,3 +5,10 @@ __pycache__/
 .DS_Store
 *~
 *.log
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+paper/arxiv_submission.tar.gz

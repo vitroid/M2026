@@ -1,0 +1,31 @@
+# ChemRxiv Submission Metadata (copy-paste ready)
+
+## Upload File
+paper/main.pdf
+
+## Categories
+Primary: Physical Chemistry (or Theoretical and Computational Chemistry)
+Secondary (if applicable): Theoretical and Computational Chemistry
+
+## Title
+Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates
+
+## Author
+Masakazu Matsumoto
+Affiliation: Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan
+Email: vitroid@gmail.com
+
+## Abstract (plain text, equation-free, 165 words / 1,143 characters)
+Conventional phase diagrams of clathrate hydrates show only three-phase dissociation curves, omitting the finite composition width of single-phase hydrates and the gaps between competing crystal structures. We formulate multicomponent van der Waals-Platteeuw theory via the grand potential in guest fugacity space, combining a Peng-Robinson equation of state with automatic switching between ice and liquid water. In this representation, free-energy minimization reduces to simple inequalities that directly yield three-dimensional isobaric phase diagrams for competing structures I (sI) and II (sII). For methane + ethane at 50 atm, re-entrant behavior produces three single-phase volumes bridged by two wide sI + sII coexistence regions. Below the ice melting point, changing only the guest-to-water ratio can drive a complete equilibrium transition between single-phase sI and sII. For methane + propane, hydrocarbon condensation collapses the wide four-phase fluid plateau onto a single sharp peak in hydrate composition space. Tests with three-shell Kihara and pure Lennard-Jones potentials from 30 to 100 atm confirm that these three-dimensional features are robust.
+
+## Keywords
+clathrate hydrate, phase diagram, van der Waals-Platteeuw theory, grand potential, structure I, structure II, vapor-liquid equilibrium, mixed-gas hydrate
+
+## Funding
+- JSPS KAKENHI Grant No. 24K22187
+- JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS) Grant No. JPJS00420230010
+- Research Center for Computational Science (Project No. 26-IMS-C031)
+
+## Data and Code Availability
+- https://github.com/vitroid/vdwp
+- https://github.com/vitroid/M2026

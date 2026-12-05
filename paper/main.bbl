@@ -1,0 +1,220 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[van~der Waals and Platteeuw(1959)]{vdwp1959}
+J.~H. van~der Waals and J.~C. Platteeuw.
+\newblock Clathrate solutions.
+\newblock \emph{Advances in Chemical Physics}, 2:\penalty0 1--57, 1959.
+\newblock \doi{10.1002/9780470143483.ch1}.
+
+\bibitem[Sloan and Koh(2008)]{sloan2008}
+E.~Dendy Sloan and Carolyn~A. Koh.
+\newblock \emph{Clathrate Hydrates of Natural Gases}.
+\newblock CRC Press, Boca Raton, FL, 3rd edition, 2008.
+\newblock ISBN 978-0849390784.
+
+\bibitem[Parrish and Prausnitz(1972)]{parrish1972}
+William~R. Parrish and John~M. Prausnitz.
+\newblock Dissociation pressures of gas hydrates formed by gas mixtures.
+\newblock \emph{Industrial \& Engineering Chemistry Process Design and
+  Development}, 11\penalty0 (1):\penalty0 26--35, 1972.
+\newblock \doi{10.1021/i260041a006}.
+
+\bibitem[Holder et~al.(1980)Holder, Corbin, and Papadopoulos]{holder1980}
+Gerald~D. Holder, G.~Corbin, and Kyriakos~D. Papadopoulos.
+\newblock Thermodynamic and molecular properties of gas hydrates from mixtures
+  containing methane, argon, and krypton.
+\newblock \emph{Industrial \& Engineering Chemistry Fundamentals}, 19\penalty0
+  (3):\penalty0 282--286, 1980.
+\newblock \doi{10.1021/i160075a008}.
+
+\bibitem[Holder and Hand(1982)]{holder1982}
+Gerald~D. Holder and James~H. Hand.
+\newblock Multiple-phase equilibria in hydrates from methane, ethane, propane
+  and water mixtures.
+\newblock \emph{AIChE Journal}, 28\penalty0 (3):\penalty0 440--447, 1982.
+\newblock \doi{10.1002/aic.690280312}.
+
+\bibitem[John et~al.(1985)John, Papadopoulos, and Holder]{john1985}
+Vijay~T. John, Kyriakos~D. Papadopoulos, and Gerald~D. Holder.
+\newblock A generalized model for predicting equilibrium conditions for gas
+  hydrates.
+\newblock \emph{AIChE Journal}, 31\penalty0 (2):\penalty0 252--259, 1985.
+\newblock \doi{10.1002/aic.690310212}.
+
+\bibitem[Kobayashi and Katz(1953)]{kobayashi1953}
+Riki Kobayashi and Donald~L. Katz.
+\newblock Vapor--liquid equilibria for binary hydrocarbon--water systems.
+\newblock \emph{Industrial \& Engineering Chemistry}, 45\penalty0 (2):\penalty0
+  440--446, 1953.
+\newblock \doi{10.1021/ie50518a051}.
+
+\bibitem[Huo et~al.(2003)Huo, Hester, Sloan, and Miller]{huo2003}
+Zhijiang Huo, Keith~C. Hester, E.~Dendy Sloan, and Kelly~T. Miller.
+\newblock Methane hydrate nonstoichiometry and phase diagram.
+\newblock \emph{AIChE Journal}, 49\penalty0 (5):\penalty0 1300--1306, 2003.
+\newblock \doi{10.1002/aic.690490521}.
+
+\bibitem[Wierzchowski and Monson(2006)]{wierzchowski2006}
+Scott~J. Wierzchowski and Peter~A. Monson.
+\newblock Calculating the phase behavior of gas-hydrate-forming systems from
+  molecular models.
+\newblock \emph{Industrial \& Engineering Chemistry Research}, 45\penalty0
+  (1):\penalty0 424--431, 2006.
+\newblock \doi{10.1021/ie050875s}.
+
+\bibitem[Wierzchowski and Monson(2007)]{wierzchowski2007}
+Scott~J. Wierzchowski and Peter~A. Monson.
+\newblock Calculation of free energies and chemical potentials for gas hydrates
+  using {Monte Carlo} simulations.
+\newblock \emph{The Journal of Physical Chemistry B}, 111\penalty0
+  (25):\penalty0 7274--7282, 2007.
+\newblock \doi{10.1021/jp068325a}.
+
+\bibitem[Waage et~al.(2017)Waage, Vlugt, and Kjelstrup]{waage2017}
+Magnus~H. Waage, Thijs J.~H. Vlugt, and Signe Kjelstrup.
+\newblock Phase diagram of methane and carbon dioxide hydrates computed by
+  {Monte Carlo} simulations.
+\newblock \emph{The Journal of Physical Chemistry B}, 121\penalty0
+  (30):\penalty0 7336--7350, 2017.
+\newblock \doi{10.1021/acs.jpcb.7b03071}.
+
+\bibitem[Tanaka et~al.(2018{\natexlab{a}})Tanaka, Yagasaki, and
+  Matsumoto]{tanaka2018a}
+Hideki Tanaka, Takuma Yagasaki, and Masakazu Matsumoto.
+\newblock On the thermodynamic stability of clathrate hydrates {VI}: Complete
+  phase diagram.
+\newblock \emph{The Journal of Physical Chemistry B}, 122\penalty0
+  (1):\penalty0 297--308, 2018{\natexlab{a}}.
+\newblock \doi{10.1021/acs.jpcb.7b10581}.
+
+\bibitem[Tanaka et~al.(2018{\natexlab{b}})Tanaka, Yagasaki, and
+  Matsumoto]{tanaka2018b}
+Hideki Tanaka, Takuma Yagasaki, and Masakazu Matsumoto.
+\newblock On the phase behaviors of hydrocarbon and noble gas clathrate
+  hydrates: Dissociation pressures, phase diagram, occupancies, and equilibrium
+  with aqueous solution.
+\newblock \emph{The Journal of Chemical Physics}, 149\penalty0 (7):\penalty0
+  074502, 2018{\natexlab{b}}.
+\newblock \doi{10.1063/1.5044568}.
+
+\bibitem[Tanaka et~al.(2023{\natexlab{a}})Tanaka, Matsumoto, and
+  Yagasaki]{tanaka2023a}
+Hideki Tanaka, Masakazu Matsumoto, and Takuma Yagasaki.
+\newblock On the phase behaviors of $\mathrm{CH_4}$--$\mathrm{CO_2}$ binary
+  clathrate hydrates: Two-phase and three-phase coexistences.
+\newblock \emph{The Journal of Chemical Physics}, 158\penalty0 (22):\penalty0
+  224502, 2023{\natexlab{a}}.
+\newblock \doi{10.1063/5.0155143}.
+
+\bibitem[Tanaka et~al.(2023{\natexlab{b}})Tanaka, Matsumoto, and
+  Yagasaki]{tanaka2023b}
+Hideki Tanaka, Masakazu Matsumoto, and Takuma Yagasaki.
+\newblock Efficiency and energy balance for substitution of $\mathrm{CH_4}$ in
+  clathrate hydrates with $\mathrm{CO_2}$ under multiple-phase coexisting
+  conditions.
+\newblock \emph{The Journal of Chemical Physics}, 159\penalty0 (19):\penalty0
+  194504, 2023{\natexlab{b}}.
+\newblock \doi{10.1063/5.0179655}.
+
+\bibitem[Tanaka et~al.(2024{\natexlab{a}})Tanaka, Matsumoto, and
+  Yagasaki]{tanaka2024a}
+Hideki Tanaka, Masakazu Matsumoto, and Takuma Yagasaki.
+\newblock Cage occupancies of $\mathrm{CH_4}$, $\mathrm{CO_2}$, and {Xe}
+  hydrates: Mean field theory and grandcanonical {Monte Carlo} simulations.
+\newblock \emph{The Journal of Chemical Physics}, 160\penalty0 (4):\penalty0
+  044502, 2024{\natexlab{a}}.
+\newblock \doi{10.1063/5.0188679}.
+
+\bibitem[Tanaka et~al.(2024{\natexlab{b}})Tanaka, Matsumoto, and
+  Yagasaki]{tanaka2024b}
+Hideki Tanaka, Masakazu Matsumoto, and Takuma Yagasaki.
+\newblock On the phase behaviors of $\mathrm{CH_4}$--$\mathrm{CO_2}$ binary
+  clathrate hydrates: Equilibrium with aqueous phase.
+\newblock \emph{The Journal of Chemical Physics}, 161\penalty0 (21):\penalty0
+  214503, 2024{\natexlab{b}}.
+\newblock \doi{10.1063/5.0244386}.
+
+\bibitem[Yagasaki et~al.(2026)Yagasaki, Matsumoto, and Tanaka]{yagasaki2026}
+Takuma Yagasaki, Masakazu Matsumoto, and Hideki Tanaka.
+\newblock Statistical mechanical theory and computational study on
+  thermodynamic stability of clathrate hydrates.
+\newblock \emph{The Journal of Chemical Physics}, 164\penalty0 (2):\penalty0
+  020901, 2026.
+\newblock \doi{10.1063/5.0309340}.
+
+\bibitem[Subramanian et~al.(2000{\natexlab{a}})Subramanian, Kini, Dec, and
+  Sloan]{subramanian2000a}
+S.~Subramanian, R.~A. Kini, S.~F. Dec, and E.~D. Sloan.
+\newblock Evidence of structure {II} hydrate formation from methane + ethane
+  mixtures.
+\newblock \emph{Chemical Engineering Science}, 55\penalty0 (11):\penalty0
+  1981--1999, 2000{\natexlab{a}}.
+\newblock \doi{10.1016/S0009-2509(99)00389-9}.
+
+\bibitem[Subramanian et~al.(2000{\natexlab{b}})Subramanian, Ballard, Kini, Dec,
+  and Sloan]{subramanian2000b}
+S.~Subramanian, A.~L. Ballard, R.~A. Kini, S.~F. Dec, and E.~D. Sloan.
+\newblock Structural transitions in methane + ethane gas hydrates --- part {I}:
+  Upper transition point and applications.
+\newblock \emph{Chemical Engineering Science}, 55\penalty0 (23):\penalty0
+  5763--5771, 2000{\natexlab{b}}.
+\newblock \doi{10.1016/S0009-2509(00)00057-0}.
+
+\bibitem[Ballard and Sloan(2000{\natexlab{a}})]{ballard2000a}
+Adam~L. Ballard and E.~Dendy Sloan.
+\newblock Optimizing thermodynamic parameters to match methane and ethane
+  structural transition in natural gas hydrate equilibria.
+\newblock \emph{Annals of the New York Academy of Sciences}, 912\penalty0
+  (1):\penalty0 702--712, 2000{\natexlab{a}}.
+\newblock \doi{10.1111/j.1749-6632.2000.tb06826.x}.
+
+\bibitem[Ballard and Sloan(2000{\natexlab{b}})]{ballard2000b}
+Adam~L. Ballard and E.~Dendy Sloan.
+\newblock Structural transitions in methane + ethane gas hydrates --- part
+  {II}: Modeling beyond incipient conditions.
+\newblock \emph{Chemical Engineering Science}, 55\penalty0 (23):\penalty0
+  5773--5782, 2000{\natexlab{b}}.
+\newblock \doi{10.1016/S0009-2509(00)00163-9}.
+
+\bibitem[Ballard and Sloan(2001)]{ballard2001}
+Adam~L. Ballard and E.~Dendy Sloan.
+\newblock Hydrate phase diagrams for methane + ethane + propane mixtures.
+\newblock \emph{Chemical Engineering Science}, 56\penalty0 (24):\penalty0
+  6883--6895, 2001.
+\newblock \doi{10.1016/S0009-2509(01)00324-4}.
+
+\bibitem[Ballard and Sloan(2002)]{ballard2002}
+Adam~L. Ballard and E.~Dendy Sloan.
+\newblock The next generation of hydrate prediction: {I}. hydrate standard
+  states and incorporation of spectroscopy.
+\newblock \emph{Fluid Phase Equilibria}, 194--197:\penalty0 371--383, 2002.
+\newblock \doi{10.1016/S0378-3812(01)00697-5}.
+
+\bibitem[Peng and Robinson(1976)]{peng1976}
+Ding-Yu Peng and Donald~B. Robinson.
+\newblock A new two-constant equation of state.
+\newblock \emph{Industrial \& Engineering Chemistry Fundamentals}, 15\penalty0
+  (1):\penalty0 59--64, 1976.
+\newblock \doi{10.1021/i160057a011}.
+
+\bibitem[Matsumoto et~al.(2018)Matsumoto, Yagasaki, and
+  Tanaka]{matsumoto2018genice}
+Masakazu Matsumoto, Takuma Yagasaki, and Hideki Tanaka.
+\newblock {GenIce}: Hydrogen-disordered ice generator.
+\newblock \emph{Journal of Computational Chemistry}, 39\penalty0 (1):\penalty0
+  61--64, 2018.
+\newblock \doi{10.1002/jcc.25077}.
+
+\bibitem[Matsumoto and Tanaka(2022)]{matsumoto2022}
+Masakazu Matsumoto and Hideki Tanaka.
+\newblock Structure selectivity of mixed gas hydrates and group 14 clathrates.
+\newblock \emph{Energy \& Fuels}, 36\penalty0 (18):\penalty0 10667--10674,
+  2022.
+\newblock \doi{10.1021/acs.energyfuels.2c01337}.
+
+\end{thebibliography}

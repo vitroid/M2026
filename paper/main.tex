@@ -1,0 +1,498 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Tice}{T_{\mathrm{ice}}}
+\newcommand{\Tdiss}{T_{\mathrm{diss}}}
+\newcommand{\Lw}{L_w}
+\newcommand{\Ih}{I_h}
+\newcommand{\LHC}{L_{\mathrm{HC}}}
+\newcommand{\CF}{\mathcal{C}_F}
+\newcommand{\DF}{\mathcal{D}_F}
+\newcommand{\sI}{\mathrm{sI}}
+\newcommand{\sII}{\mathrm{sII}}
+
+\title{\textbf{Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates}}
+
+\author{Masakazu Matsumoto\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\small Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Conventional phase diagrams of clathrate hydrates show only three-phase dissociation curves, omitting the finite composition width of single-phase hydrates and the gaps between competing crystal structures. We formulate multicomponent van der Waals--Platteeuw theory via the grand potential in guest fugacity space, combining a Peng--Robinson equation of state with automatic switching between ice and liquid water. In this representation, free-energy minimization reduces to simple inequalities that directly yield three-dimensional isobaric phase diagrams for competing structures~I (sI) and~II (sII). For methane + ethane at 50~atm, re-entrant behavior produces three single-phase volumes bridged by two wide sI + sII coexistence regions. Below the ice melting point, changing only the guest-to-water ratio can drive a complete equilibrium transition between single-phase sI and sII. For methane + propane, hydrocarbon condensation collapses the wide four-phase fluid plateau onto a single sharp peak in hydrate composition space. Tests with three-shell Kihara and pure Lennard-Jones potentials from 30 to 100~atm confirm that these three-dimensional features are robust.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Clathrate hydrates are crystalline inclusion compounds in which hydrogen-bonded water molecules form polyhedral cages that enclose small guest molecules such as $\mathrm{CH_4}$, $\mathrm{C_2H_6}$, $\mathrm{C_3H_8}$, and $\mathrm{CO_2}$~\cite{vdwp1959,sloan2008}. An empty hydrate framework is less stable than ordinary ice ($\Ih$) or liquid water ($\Lw$), so guest molecules must occupy a large fraction of the cages to stabilize the crystal. However, cage occupancy is not fixed at a single stoichiometric value. Instead, it varies continuously with temperature, pressure, and the chemical potentials of the guests. Below the dissociation boundary at fixed temperature and pressure, a single-phase hydrate therefore exists over a finite range of guest-to-water ratios between a water-rich (or ice-rich) boundary and a gas-rich boundary.
+
+Despite this non-stoichiometry, hydrate phase behavior is most often presented as three-phase dissociation curves ($W + H + F$) in $(P, T)$ or $(P, T, y)$ fluid-composition coordinates~\cite{parrish1972,holder1980,holder1982,john1985,sloan2008}. Throughout this paper, $W \in \{\Ih, \Lw\}$ denotes the stable pure water phase, $H$ denotes the hydrate phase, and $F$ denotes the guest fluid phase (vapor $V$, liquid hydrocarbon $\LHC$, or a supercritical fluid) when no distinction between fluid states is needed. When vapor--liquid phase separation is discussed explicitly, we distinguish $V$ and $\LHC$. These curves identify the onset of hydrate formation when both water and gas are present in excess, but they do not show what happens in a closed vessel once either water or gas is exhausted. Early studies represented hydrates as stoichiometric compounds along vertical lines~\cite{kobayashi1953}, and a subsequent empirical model by Huo \textit{et al.}~\cite{huo2003} proposed a smooth dome for single-phase methane hydrate. Monte Carlo simulations~\cite{wierzchowski2006,wierzchowski2007,waage2017} and the analytical statistical-mechanical theory of Tanaka, Yagasaki, and Matsumoto~\cite{tanaka2018a,tanaka2018b} established the correct single-component phase diagram. Specifically, the water-rich boundary ($W + H$) and the gas-rich boundary ($H + V$) intersect at a sharp cusp at the dissociation temperature $\Tdiss(P)$, and the lower boundary changes slope abruptly at the ice melting point $\Tice(P)$. Recent studies extended this framework to binary $\mathrm{CH_4} + \mathrm{CO_2}$ hydrates within a single structure ($\sI$), investigating two- and three-phase equilibria, guest substitution, guest--guest interactions, and aqueous solubility~\cite{tanaka2023a,tanaka2023b,tanaka2024a,tanaka2024b}. A recent Perspective by Yagasaki, Matsumoto, and Tanaka~\cite{yagasaki2026} reviews these developments.
+
+In mixed-gas systems, guest composition also determines which crystal structure is stable. In the $\mathrm{CH_4} + \mathrm{C_2H_6}$ mixture, pure $\mathrm{CH_4}$ and pure $\mathrm{C_2H_6}$ both form cubic structure~I ($\sI$), whereas mixtures at intermediate composition stabilize cubic structure~II ($\sII$) before returning to $\sI$ at high ethane fractions~\cite{subramanian2000a,subramanian2000b,ballard2000a,ballard2000b,ballard2001,ballard2002}. In the $\mathrm{CH_4} + \mathrm{C_3H_8}$ mixture, even a trace of propane stabilizes $\sII$, and the hydrocarbon fluid readily separates into coexisting vapor ($V$) and liquid ($\LHC$) phases~\cite{holder1982,ballard2001,sloan2008}. When such polymorphic mixtures are viewed only through $(P, T, y_2)$ dissociation curves, where $y_2$ is the mole fraction of the second guest in the fluid, structural transitions appear merely as crossing points between curves. Four fundamental questions remain difficult to see in that representation:
+\begin{enumerate}
+  \item What are the shapes of the three-dimensional (3D) stability volumes of single-phase $\sI$ and $\sII$ hydrates in hydrate composition and temperature, and how wide are the $\sI + \sII$ two-phase regions between them?
+  \item Below a four-phase invariant point ($\Lw + \sI + \sII + F$), does the $\sI/\sII$ transition occur at the same hydrate composition under water-rich conditions ($W + \sI + \sII$) as under fluid-rich conditions ($\sI + \sII + F$)? If the two compositions differ, can changing only the overall water-to-gas ratio in a closed vessel at fixed temperature, pressure, and guest ratio convert equilibrium $\sII$ into equilibrium $\sI$?
+  \item When the hydrocarbon fluid undergoes vapor--liquid condensation ($V + \LHC$), the $(y_2, T)$ dissociation curve develops a wide horizontal plateau. What geometric feature does this plateau produce inside the 3D hydrate composition diagram?
+  \item Do these 3D phase-diagram features depend on the choice of cage-potential model, pressure, or fluid equation of state?
+\end{enumerate}
+
+In this work, we answer these four questions using a grand-potential formulation of van der Waals--Platteeuw (vdWP) theory in effective guest fugacity space. The single-component analysis (Section~\ref{sec:single}) is presented explicitly as a common-tangent reformulation of Tanaka \textit{et al.}~\cite{tanaka2018a,tanaka2018b} to introduce the framework cleanly. The new contributions of this study are the exact 3D isobaric phase diagrams for competing $\sI$ and $\sII$ hydrates across both ice and liquid-water regimes (Sections~\ref{sec:ch4_c2h6} and~\ref{sec:ch4_c3h8}), the demonstration of structural transitions driven solely by the guest-to-water ratio, the geometric analysis of hydrocarbon condensation in hydrate composition space, and a test of model and pressure sensitivity (Section~\ref{sec:sensitivity}).
+
+\section{Thermodynamic Formulation}
+\label{sec:theory}
+
+\subsection{Single-Component Coexistence Boundaries Across \texorpdfstring{$\Tice(P)$}{T\_ice(P)}}
+\label{sec:theory_single}
+
+We consider a binary mixture of water ($w$) and one guest species ($g$) at fixed temperature $T$ and pressure $P$. The number of components is $C = 2$. By the Gibbs phase rule, the number of degrees of freedom at fixed $(T, P)$ is $F_{T,P} = 2 - \Pi$, where $\Pi$ is the number of coexisting phases. Three-phase equilibrium ($W + H + V$, $\Pi = 3$, where $W \in \{\Ih, \Lw\}$ denotes the stable pure water phase) is therefore restricted to a single dissociation curve $T = \Tdiss(P)$. Below $\Tdiss(P)$, increasing the overall guest-to-water molar ratio $r_{\mathrm{tot}} = N_g^{\mathrm{tot}} / N_w^{\mathrm{tot}}$ in a closed container leads through three equilibrium regimes:
+\begin{enumerate}
+  \item \textbf{Water-rich or ice-rich region ($W + H$, $0 < r_{\mathrm{tot}} < r_{\min}$)}: excess ice or liquid water coexists with hydrate of composition $r_{\min}(T, P)$, and no free gas phase is present.
+  \item \textbf{Single-phase hydrate ($H$, $r_{\min} \le r_{\mathrm{tot}} \le r_{\max}$)}: only the hydrate phase is present, and its cage occupancies adjust continuously to match $r_{\mathrm{tot}}$.
+  \item \textbf{Gas-rich region ($H + V$, $r_{\mathrm{tot}} > r_{\max}$)}: hydrate of composition $r_{\max}(T, P)$ coexists with excess guest gas, and no pure water or ice phase remains.
+\end{enumerate}
+Following the standard vdWP approximation, we neglect the small solubility of hydrocarbon guests in water ($a_w = 1$) and the small water content in the compressed gas ($y_g = 1$).
+
+Let a hydrate crystal of structure $\alpha$ contain $N_w^\alpha$ water molecules and $N_i^\alpha$ cages of type $i$ per unit cell, and define $\alpha_i = N_i^\alpha / N_w^\alpha$. For structure~$\sI$, $N_w = 46$, $\alpha_{12} = 2/46$, and $\alpha_{14} = 6/46$. For structure~$\sII$, $N_w = 136$, $\alpha_{12} = 16/136$, and $\alpha_{16} = 8/136$. Let $\mu_g$ be the guest chemical potential, and define the effective guest fugacity $f_g^* = \kB T \exp(\beta \mu_g)$, where $\beta = 1/(RT)$. Even when no free gas phase is present, $f_g^*$ serves as a well-defined internal variable representing $\mu_g$ inside the hydrate. With the single-guest cage free energy $f_i^\alpha(T)$, the Langmuir constant is $C_i^\alpha(T) = (\kB T)^{-1} \exp[-\beta f_i^\alpha(T)]$. According to vdWP theory~\cite{vdwp1959}, the cage occupancy $\theta_i^\alpha$ and the chemical potential of water in the hydrate $\mu_w^\alpha$ are
+\begin{align}
+  \theta_i^\alpha(T, f_g^*) &= \frac{C_i^\alpha(T)\, f_g^*}{1 + C_i^\alpha(T)\, f_g^*}, \label{eq:single_occ} \\
+  \mu_w^\alpha(T, P, f_g^*) &= \mu_w^{\beta,\alpha}(T, P) - RT \sum_{i \in \alpha} \alpha_i \ln\!\left[1 + C_i^\alpha(T)\, f_g^*\right], \label{eq:single_muw}
+\end{align}
+where $\mu_w^{\beta,\alpha}(T, P)$ is the chemical potential of the empty hydrate lattice. The guest-to-water ratio $r$, guest mole fraction $x_g$, and hydration number $n_H$ are given by $r = \sum_i \alpha_i \theta_i^\alpha$, $x_g = r / (1 + r)$, and $n_H = 1 / r$.
+
+Differentiating Eq.~\eqref{eq:single_muw} with respect to $\mu_g$ at constant $(T, P)$ yields the Gibbs--Duhem relation and shows that $r(\mu_g)$ increases strictly with $\mu_g$:
+\begin{equation}
+  \left(\frac{\partial \mu_w^\alpha}{\partial \mu_g}\right)_{T,P} = -r, \qquad
+  \left(\frac{\partial r}{\partial \mu_g}\right)_{T,P} = \beta \sum_{i \in \alpha} \alpha_i \theta_i^\alpha(1 - \theta_i^\alpha) > 0.
+  \label{eq:single_gd}
+\end{equation}
+For the molar Gibbs free energy $g_m(x_g) = (1 - x_g)\mu_w^\alpha + x_g \mu_g$, Eq.~\eqref{eq:single_gd} gives $\partial g_m / \partial x_g = \mu_g - \mu_w^\alpha$ and
+\begin{equation}
+  \frac{\partial^2 g_m}{\partial x_g^2} = \frac{1}{(1 - x_g)^3}\left(\frac{\partial r}{\partial \mu_g}\right)_{T,P}^{-1} > 0
+  \label{eq:single_convex}
+\end{equation}
+for all $0 < x_g < x_{\mathrm{stoich}} = (\sum_i \alpha_i)/(1 + \sum_i \alpha_i)$. Because $g_m(x_g)$ is strictly convex, the tangent line to $g_m(x_g)$ at any point $x_g$, $y(x) = \mu_w^\alpha + (\mu_g - \mu_w^\alpha)x$, has intercepts $y(0) = \mu_w^\alpha$ and $y(1) = \mu_g$. Drawing common tangents from pure water at $(0, \mu_w^W)$ and from pure gas at $(1, \mu_g^V)$ therefore determines the two coexistence bounds uniquely:
+\begin{align}
+  W + H \text{ (lower bound } r_{\min}\text{)}: &\quad \mu_w^\alpha(T, P, f_g^{\min}) = \mu_w^W(T, P), \label{eq:single_wrich} \\
+  H + V \text{ (upper bound } r_{\max}\text{)}: &\quad f_g^{\max}(T, P) = f_g^V(T, P). \label{eq:single_grich}
+\end{align}
+Single-phase hydrate exists if and only if $f_g^{\min}(T, P) \le f_g^V(T, P)$. Equality holds at $\Tdiss(P)$, where the two bounds meet at a cusp.
+
+Equations~\eqref{eq:single_occ}--\eqref{eq:single_grich} are mathematically equivalent to the single-component theory of Tanaka, Yagasaki, and Matsumoto~\cite{tanaka2018a,tanaka2018b}. Their guest mole fraction $y$ is identical to our $x_g$, and their boundary conditions (Eqs.~8, 9, 21, 23, and 25 of Ref.~\cite{tanaka2018a} and Eqs.~19 and 22 of Ref.~\cite{tanaka2018b}) match Eqs.~\eqref{eq:single_gd}--\eqref{eq:single_grich}. Six methodological differences distinguish our implementation from Refs.~\cite{tanaka2018a,tanaka2018b,tanaka2023a,yagasaki2026}: (i) we formulate equilibrium via Legendre duality and the grand potential $\omega^\alpha(\boldsymbol{\mu}) = \mu_w^\alpha$, which extends directly to competing structures; (ii) we use pressure-independent cage free energies $f_i^\alpha(T)$ with explicit $\Delta V_w^{\beta - W} P$ volume work instead of minimizing a volume-dependent Helmholtz free energy $A_c(T, V, N_w, \mathbf{n})$; (iii) empty-hydrate reference potentials are taken from empirical Parrish--Prausnitz/Holder correlations (Model~A) or TIP4P/Ice free-energy differences (Models~B and~C); (iv) cage integrals use 1-shell or 3-shell Lennard-Jones--Devonshire (LJD) potentials rather than 3D all-atom integration; (v) fluid fugacities are computed with the Peng--Robinson EOS~\cite{peng1976} rather than Redlich--Kwong; and (vi) our main focus is structural competition between $\sI$ and $\sII$. The quantitative effect of neglecting lattice compressibility in item~(ii), as well as how constant-pressure lattice relaxation enters the grand-potential solver, is examined in Section~\ref{sec:sensitivity}.
+
+\subsection{Multicomponent Grand Potential in Fugacity Space}
+\label{sec:theory_binary}
+
+When a second guest component is present ($C = 3$: water, guest~1, and guest~2), the Gibbs phase rule gives $F_P = 4 - \Pi$ at fixed pressure and $F_{T,P} = 3 - \Pi$ at fixed $(T, P)$. In an isobaric 3D composition--temperature diagram $(r_1, r_2, T)$, a single-phase hydrate ($\Pi = 1$) occupies a 3D volume, which appears as a 2D area in an isothermal slice. Two-phase equilibria ($W + H_\alpha$, $H_\alpha + F$, or $\sI + \sII$) form 2D surfaces, which appear as 1D curves and tie-line bands in an isothermal slice. Three-phase equilibria ($W + H_\alpha + F$, $W + \sI + \sII$, $\sI + \sII + F$, or $H_\alpha + V + \LHC$) trace 1D curves, which appear as isolated vertices in an isothermal slice. Four-phase equilibria ($W + \sI + \sII + F$ or $W + H_\alpha + V + \LHC$) occur at isolated 0D invariant points.
+
+Constructing common tangent planes directly in composition space $(x_1, x_2)$ across multiple curved free-energy surfaces is numerically tedious and prone to convergence failures when stability regions are narrow. Changing variables to the effective guest fugacity vector $\mathbf{f} = (f_1, f_2) \in \mathbb{R}_{\ge 0}^2$, where $f_k = \kB T \exp(\beta \mu_k)$, removes this difficulty completely and handles the pure-component limits ($f_k = 0$) smoothly.
+
+In multicomponent vdWP theory, the occupancy of cage $i$ by guest $k \in \{1, 2\}$, the water chemical potential, and the hydrate guest-to-water ratios $\mathbf{r}^\alpha = (r_1^\alpha, r_2^\alpha)$ are
+\begin{align}
+  \theta_{i,k}^\alpha(T, \mathbf{f}) &= \frac{C_{i,k}^\alpha(T)\, f_k}{1 + C_{i,1}^\alpha(T)\, f_1 + C_{i,2}^\alpha(T)\, f_2}, \label{eq:bin_occ} \\
+  \mu_w^\alpha(T, P, \mathbf{f}) &= \mu_w^{\beta,\alpha}(T, P) - RT \sum_{i \in \alpha} \alpha_i \ln\!\left[1 + C_{i,1}^\alpha(T)\, f_1 + C_{i,2}^\alpha(T)\, f_2\right], \label{eq:bin_muw} \\
+  r_k^\alpha(T, \mathbf{f}) &= \sum_{i \in \alpha} \alpha_i \theta_{i,k}^\alpha(T, \mathbf{f}), \qquad
+  r^\alpha = r_1^\alpha + r_2^\alpha, \qquad
+  z_2^\alpha = \frac{r_2^\alpha}{r_1^\alpha + r_2^\alpha}. \label{eq:bin_comp}
+\end{align}
+Here $r^\alpha$ is the total guest-to-water molar ratio in the hydrate, and $z_2^\alpha$ is the mole fraction of guest~2 among the encaged guests. The Legendre transform of the Gibbs free energy per water molecule, $\tilde{g}^\alpha(\mathbf{r}) = \mu_w^\alpha + r_1\mu_1 + r_2\mu_2$, is the grand potential per water molecule, which equals $\mu_w^\alpha$:
+\begin{equation}
+  \omega^\alpha(T, P, \mu_1, \mu_2) \equiv \min_{\mathbf{r}} \left[\tilde{g}^\alpha(\mathbf{r}) - r_1 \mu_1 - r_2 \mu_2\right] = \mu_w^\alpha(T, P, \mu_1, \mu_2).
+  \label{eq:grand_pot}
+\end{equation}
+Its first and second derivatives satisfy
+\begin{equation}
+  \frac{\partial \mu_w^\alpha}{\partial \mu_k} = -r_k^\alpha, \qquad
+  -\frac{\partial^2 \mu_w^\alpha}{\partial \mu_k \partial \mu_l} = \frac{\partial r_k^\alpha}{\partial \mu_l} = \beta \sum_{i \in \alpha} \alpha_i \left(\theta_{i,k}^\alpha \delta_{kl} - \theta_{i,k}^\alpha \theta_{i,l}^\alpha\right) \succ 0.
+  \label{eq:bin_hessian}
+\end{equation}
+Because this $2 \times 2$ matrix is strictly positive definite for all $f_1, f_2 > 0$, each structure's free-energy surface $g_m^\alpha(x_1, x_2)$ is strictly convex. By Legendre duality, minimizing the global Gibbs free energy over all combinations of $\{W, \sI, \sII, F\}$ is equivalent to selecting the phase with the lowest scalar value of $\mu_w$ among $\{W, \sI, \sII\}$ at each point $\mathbf{f}$ that lies inside the fluid stability boundary $\CF(T, P)$.
+
+To switch automatically between ice ($\Ih$) and liquid water ($\Lw$) across the melting temperature $\Tice(P)$, we note that the stable pure water phase $W$ has the lower chemical potential, $\mu_w^W(T, P) = \min(\mu_w^L, \mu_w^{\mathrm{ice}})$. Subtracting this value from $\mu_w^{\beta,\alpha}$ yields
+\begin{equation}
+  \Delta\mu_w^{\beta,\alpha - W}(T, P) = \mu_w^{\beta,\alpha}(T, P) - \mu_w^W(T, P) = \max\!\left[\Delta\mu_w^{\beta,\alpha - L}(T, P),\; \Delta\mu_w^{\beta,\alpha - \mathrm{ice}}(T, P)\right].
+  \label{eq:auto_water}
+\end{equation}
+The liquid-water and ice branches follow the Parrish--Prausnitz / Holder integrals~\cite{parrish1972,holder1980} from $T_0 = 273.15\,\mathrm{K}$:
+\begin{align}
+  \frac{\Delta\mu_w^{\beta,\alpha - L}(T, P)}{RT} &= \frac{\Delta\mu_0^\alpha}{R T_0} - \int_{T_0}^{T} \frac{\Delta h_0^{\beta,\alpha - \mathrm{ice}} - \Delta h_{\mathrm{fus}} + \int_{T_0}^{T'} \Delta C_p^{\beta - L}(T'')\,\mathrm{d}T''}{R T'^2}\,\mathrm{d}T' + \frac{\Delta V_w^{\beta,\alpha - L} P}{RT}, \label{eq:dmu_L} \\
+  \frac{\Delta\mu_w^{\beta,\alpha - \mathrm{ice}}(T, P)}{RT} &= \frac{\Delta\mu_0^\alpha}{R T_0} - \frac{\Delta h_0^{\beta,\alpha - \mathrm{ice}}}{R}\left(\frac{1}{T_0} - \frac{1}{T}\right) + \frac{\Delta V_w^{\beta,\alpha - \mathrm{ice}} P}{RT}, \label{eq:dmu_ice}
+\end{align}
+where $\Delta C_p^{\beta - L}(T) = a_{cp} + b_{cp}(T - T_0)$. Because $\Delta V_w^{\beta,\alpha - L} - \Delta V_w^{\beta,\alpha - \mathrm{ice}} = V_{\mathrm{ice}} - V_L = 1.6\,\mathrm{cm^3/mol}$ and $\Delta h_{\mathrm{fus}} = 6.008\,\mathrm{kJ/mol}$ depend only on pure water, the difference $\Delta\mu_w^{\beta,\alpha - L} - \Delta\mu_w^{\beta,\alpha - \mathrm{ice}} = \mu_w^{\mathrm{ice}} - \mu_w^L$ cancels $\Delta\mu_0^\alpha$ and $\Delta h_0^{\beta,\alpha - \mathrm{ice}}$ identically. Equation~\eqref{eq:auto_water} therefore switches between $\Ih$ and $\Lw$ at a single structure-independent melting temperature $\Tice(P)$. At $P = 50.0\,\mathrm{atm}$ ($5.0663\,\mathrm{MPa}$), $\Tice = 272.781\,\mathrm{K}$, which is $0.369\,\mathrm{K}$ lower than $273.15\,\mathrm{K}$.
+
+We define the relative water chemical potential $\Phi^\alpha(T, P, \mathbf{f}) \equiv \mu_w^\alpha(T, P, \mathbf{f}) - \mu_w^W(T, P) = \Delta\mu_w^{\beta,\alpha - W}(T, P) + \Delta\mu_w^{H,\alpha}(T, \mathbf{f})$, so that $\Phi^W \equiv 0$. Let $\DF(T, P)$ be the region of $(f_1, f_2)$ enclosed between the origin and the equilibrium fluid curve $\CF(T, P)$, where no free fluid phase forms. A point $\mathbf{f}$ corresponds to a stable single-phase hydrate $H_\alpha$ if and only if
+\begin{equation}
+  \mathbf{f} \in \DF(T, P), \qquad
+  \Phi^\alpha(T, P, \mathbf{f}) \le 0, \qquad
+  \Phi^\alpha(T, P, \mathbf{f}) \le \Phi^{\alpha'}(T, P, \mathbf{f}) \;\; (\alpha' \ne \alpha).
+  \label{eq:stability_ineq}
+\end{equation}
+Mapping the domain $\Omega_\alpha^{(f)}(T, P)$ defined by Eq.~\eqref{eq:stability_ineq} via Eq.~\eqref{eq:bin_comp} directly yields the single-phase polygon $\Omega_\alpha^{(r)}(T, P)$ and all coexistence boundaries:
+\begin{itemize}
+  \item \textbf{Water-rich or ice-rich boundary ($W + H_\alpha$)}: along each polar ray $(f_1, f_2) = (s\cos\theta, s\sin\theta)$, solving $\min(\Phi^{\sI}, \Phi^{\sII}) = 0$ for the radial distance $s_W(\theta)$ gives the minimum guest fugacity required to stabilize a hydrate against ice or liquid water.
+  \item \textbf{Fluid-rich boundary ($H_\alpha + F$)}: points on $\CF(T, P)$ satisfying $\Phi^\alpha \le 0$ and $\Phi^\alpha \le \Phi^{\alpha'}$ give the maximum hydrate loading in equilibrium with the hydrocarbon fluid.
+  \item \textbf{Two-phase structural coexistence ($\sI + \sII$)}: points inside $\DF$ where $\Phi^{\sI}(\mathbf{f}) = \Phi^{\sII}(\mathbf{f}) \le 0$ have equal water and guest chemical potentials in both structures. Each point $\mathbf{f}^{\mathrm{I\text{-}II}}$ along this coexistence curve maps via Eq.~\eqref{eq:bin_comp} to two distinct compositions, $\mathbf{r}^{\sI}(\mathbf{f}^{\mathrm{I\text{-}II}})$ and $\mathbf{r}^{\sII}(\mathbf{f}^{\mathrm{I\text{-}II}})$. The straight segment connecting these two points is an exact $\sI + \sII$ tie-line.
+  \item \textbf{Three-phase structural transitions}: the two endpoints of the $\sI + \sII$ curve lie on the water-rich boundary ($\Phi^{\sI} = \Phi^{\sII} = 0$, giving $W + \sI + \sII$) and on the fluid-rich boundary ($\mathbf{f} \in \CF$, giving $\sI + \sII + F$). As temperature increases, these two curves approach each other and meet at the four-phase invariant point $Q$ ($W + \sI + \sII + F$).
+\end{itemize}
+
+Equation~\eqref{eq:bin_hessian} also determines how the relative stability of $\sI$ and $\sII$ changes as we move radially outward in $(f_1, f_2)$ space from the water-rich boundary to the fluid-rich boundary at fixed angle $\theta = \arctan(f_2/f_1)$. Along this ray, both guest chemical potentials increase equally: $\mathrm{d}\mu_1 = \mathrm{d}\mu_2 = RT\,\mathrm{d}\ln s$. Using $\partial\Phi^\alpha/\partial\mu_k = -r_k^\alpha$, we obtain
+\begin{equation}
+  \left(\frac{\partial (\Phi^{\sII} - \Phi^{\sI})}{\partial \ln s}\right)_{T,P,\theta}
+  = -RT \left[(r_1^{\sII} + r_2^{\sII}) - (r_1^{\sI} + r_2^{\sI})\right]
+  = RT\left(r^{\sI} - r^{\sII}\right).
+  \label{eq:gd_loading}
+\end{equation}
+The physical meaning of Eq.~\eqref{eq:gd_loading} is analogous to the Clausius--Clapeyron rule that increasing pressure favors the denser phase. Here, increasing the guest chemical potential favors whichever crystal structure incorporates more guest molecules per water molecule. When $r^{\sI} > r^{\sII}$, increasing $s$ makes $\Phi^{\sII} - \Phi^{\sI}$ more positive and stabilizes $\sI$ relative to $\sII$. Conversely, if $r^{\sII} > r^{\sI}$ at high cage occupancy, increasing $s$ stabilizes $\sII$ relative to $\sI$.
+
+\subsection{Binary Fluid Boundary \texorpdfstring{$\CF(T, P)$}{C\_F(T, P)} and Vapor--Liquid Phase Separation}
+\label{sec:theory_eos}
+
+We calculate the fugacities of the binary hydrocarbon fluid $\mathbf{f}^F(T, P, y_2) = (\phi_1(1 - y_2)P,\, \phi_2 y_2 P)$ using the multicomponent Peng--Robinson equation of state (PR-EOS)~\cite{peng1976}:
+\begin{equation}
+  P = \frac{RT}{v - b_m} - \frac{a_m(T)}{v(v + b_m) + b_m(v - b_m)},
+  \label{eq:pr_eos}
+\end{equation}
+with standard mixing rules $a_m = \sum_{k,l} y_k y_l \sqrt{a_k a_l}(1 - k_{kl})$ ($k_{kl} = 0$) and $b_m = \sum_k y_k b_k$, where $a_k(T)$ and $b_k$ are determined by the critical temperature $T_{c,k}$, critical pressure $P_{c,k}$, and acentric factor $\omega_k$ of component $k$~\cite{peng1976}. Whenever Eq.~\eqref{eq:pr_eos} has three real compressibility roots $Z = Pv/(RT) > b_m P/(RT)$, we select the root that gives the lowest residual molar Gibbs free energy $\sum_k y_k \ln\phi_k$.
+
+When $(T, P)$ lies inside the vapor--liquid coexistence region of the hydrocarbon mixture ($V + \LHC$), evaluating the single-phase EOS over $y_2 \in [0, 1]$ produces a loop of metastable and unstable states. To obtain the equilibrium fluid boundary $\CF(T, P)$, we evaluate the dimensionless molar Gibbs free energy of the fluid,
+\begin{equation}
+  \tilde{g}_F(y_2) = (1 - y_2)\ln f_1(y_2) + y_2 \ln f_2(y_2),
+  \label{eq:g_fluid}
+\end{equation}
+on a dense grid of $y_2 \in [0, 1]$ and construct its lower convex hull using Andrew's monotone chain algorithm. Between the equilibrium vapor composition $y_2^V$ and liquid composition $y_2^L$, the lower convex hull is a straight common tangent whose slope equals $\ln(f_2/f_1)$. Because vapor--liquid equilibrium requires equal fugacities for each component in both phases, all overall fluid compositions $y_2 \in [y_2^V, y_2^L]$ share a single pair of fugacities $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$. In the $(f_1, f_2)$ plane, the entire vapor--liquid coexistence interval therefore collapses to a single sharp inward corner on $\CF(T, P)$, where the vapor branch and the liquid branch meet at a finite angle.
+
+\subsection{Molecular Models and Parameter Sets}
+\label{sec:models}
+
+In the multi-shell LJD cell model with spherical averaging~\cite{vdwp1959,john1985}, each cavity $i$ is surrounded by concentric shells of water oxygen atoms $\{(R_{i,m}, z_{i,m})\}$, where $R_{i,m}$ is the shell radius and $z_{i,m}$ is the coordination number. For a guest molecule with Kihara hard-core radius $a$, distance parameter $\sigma$, and well depth $\varepsilon$, the spherically averaged interaction with a single shell of radius $R$ and coordination number $z$ at radial displacement $r$ ($0 < r < R - a$) is
+\begin{equation}
+  w_{\mathrm{Kihara}}(r; R, z, a, \sigma, \varepsilon)
+  = 2 z \varepsilon \left[
+    \frac{\sigma^{12}}{R^{11} r}\left(\delta^{10} + \frac{a}{R}\delta^{11}\right)
+    - \frac{\sigma^{6}}{R^{5} r}\left(\delta^{4} + \frac{a}{R}\delta^{5}\right)
+  \right],
+  \label{eq:kihara_ljd}
+\end{equation}
+where
+\begin{equation}
+  \delta^{N}(r) = \frac{1}{N}\left[
+    \left(1 - \frac{r}{R} - \frac{a}{R}\right)^{-N}
+    - \left(1 + \frac{r}{R} - \frac{a}{R}\right)^{-N}
+  \right].
+  \label{eq:delta_n}
+\end{equation}
+At $r = 0$, Eq.~\eqref{eq:kihara_ljd} reduces smoothly to $w_{\mathrm{Kihara}}(0) = 4 z \varepsilon \left[(\sigma/(R - a))^{12} - (\sigma/(R - a))^{6}\right]$. Summing over all shells gives the total cell potential $w_i(r) = \sum_m w_{\mathrm{Kihara}}(r; R_{i,m}, z_{i,m}, a, \sigma, \varepsilon)$, and the configurational cage free energy is
+\begin{equation}
+  f_i^\alpha(T) = -\frac{1}{\beta}\ln\!\left[4\pi \int_0^{R_{\min} - a} e^{-\beta w_i(r)} r^2\,\mathrm{d}r\right],
+  \label{eq:cage_fe}
+\end{equation}
+where $R_{\min} = \min_m R_{i,m}$. We evaluate Eq.~\eqref{eq:cage_fe} numerically on a 500-point grid by factoring out $w_{\min} = \min_r w_i(r)$ before exponentiation, which prevents numerical overflow or underflow even for sterically excluded guests such as $\mathrm{C_3H_8}$ in small cages.
+
+We use a 1-shell Kihara baseline (\textbf{Model~A}) for the main results in Sections~\ref{sec:single}--\ref{sec:ch4_c3h8}. In Section~\ref{sec:sensitivity}, we test whether the resulting 3D topologies persist in two independent models (\textbf{Model~B} and \textbf{Model~C}):
+\begin{itemize}
+  \item \textbf{Model~A (1-shell Kihara)}: uses the Parrish--Prausnitz (1972)~\cite{parrish1972} empty-hydrate parameters and 1-shell cavity radii for $\sI$ and $\sII$, together with the 1972 Kihara parameters for $\mathrm{CH_4}$ and $\mathrm{C_3H_8}$~\cite{parrish1972}. Because the original 1972 $\mathrm{C_2H_6}$ parameters underestimate the stabilization of $\mathrm{C_2H_6}$ in the large $5^{12}6^4$ cage and do not reproduce the experimental $\mathrm{CH_4} + \mathrm{C_2H_6}$ $\sI \to \sII \to \sI$ transition~\cite{ballard2000a}, we use adjusted 1-shell parameters for $\mathrm{C_2H_6}$ (\texttt{ETHANE\_SII}: $\sigma = 3.3400\,\text{\AA}$, $\varepsilon/\kB = 179.62\,\mathrm{K}$). This parameter set matches both the pure $\mathrm{C_2H_6}$ dissociation pressure $P_{\mathrm{diss}}(273.15\,\mathrm{K}) = 0.488\,\mathrm{MPa}$ and the experimental $\sII$ composition range~\cite{subramanian2000a,subramanian2000b}.
+  \item \textbf{Model~B (3-shell Kihara without parameter fitting)}: uses the first three crystallographic water-oxygen shells ($64$--$98$ water molecules per cage) extracted from \textsc{GenIce}~\cite{matsumoto2018genice} \texttt{CS1} ($a_0 = 12.03\,\text{\AA}$) and \texttt{CS2} ($a_0 = 17.31\,\text{\AA}$). These shells are paired with unmodified Kihara guest parameters from Sloan and Koh~\cite{sloan2008} and Ballard and Sloan~\cite{ballard2002}, together with the TIP4P/Ice empty-hydrate free-energy gap $\Delta\mu_0^{\sI} - \Delta\mu_0^{\sII} = 0.0811\,\mathrm{kJ/mol}$~\cite{matsumoto2022}, which is close to the CSMGem value of $0.0897\,\mathrm{kJ/mol}$~\cite{ballard2002}. No guest parameters are fitted in Model~B.
+  \item \textbf{Model~C (pure 12--6 LJ, $a = 0$)}: sets the hard-core radius $a = 0$ and uses the 1-shell TIP4P/Ice cavity radii ($R_{12} = 3.904\,\text{\AA}$, $R_{14} = 4.228\,\text{\AA}$, $R_{16} = 4.651\,\text{\AA}$) and empty-hydrate gap of Matsumoto and Tanaka~\cite{matsumoto2022}.
+\end{itemize}
+All structure and guest parameters are listed in Tables~\ref{tab:structures} and~\ref{tab:guests}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Empty-hydrate reference parameters and 1-shell cavity geometries used in Models~A, B, and~C ($\Delta h_{\mathrm{fus}} = 6.008\,\mathrm{kJ/mol}$, $a_{cp} = -38.12\,\mathrm{J/(mol\cdot K)}$, $b_{cp} = 0.141\,\mathrm{J/(mol\cdot K^2)}$; $\Delta V_w^{\beta - \mathrm{ice}} = \Delta V_w^{\beta - L} - 1.6\,\mathrm{cm^3/mol}$). In Model~B, 1-shell radii are replaced by 3-shell oxygen subshells from \textsc{GenIce} ($76$ and $80$ waters for $\sI$; $64$ and $98$ waters for $\sII$).}
+\label{tab:structures}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+Model & Structure & $N_w$ & Cages ($R_i\,[\text{\AA}], z_i$) & $\Delta\mu_0$ [kJ/mol] & $\Delta h_0^{\beta-\mathrm{ice}}$ [kJ/mol] & $\Delta V_w^{\beta-L}$ [$\mathrm{cm^3/mol}$] \\
+\midrule
+A (PP72) & $\sI$  & 46  & $2\times(3.95, 20),\; 6\times(4.30, 24)$ & 1.2640 & 1.1500 & 4.6 \\
+A (PP72) & $\sII$ & 136 & $16\times(3.91, 20),\; 8\times(4.73, 28)$ & 0.8838 & 0.8080 & 5.0 \\
+\midrule
+B (3-shell) & $\sI$  & 46  & \textsc{GenIce} \texttt{CS1} (3 shells) & 1.2970 & 1.3890 & 4.6 \\
+B (3-shell) & $\sII$ & 136 & \textsc{GenIce} \texttt{CS2} (3 shells) & 1.2159 & 1.3079 & 5.0 \\
+\midrule
+C (Pure LJ) & $\sI$  & 46  & $2\times(3.904, 20),\; 6\times(4.228, 24)$ & 1.2640 & 1.1500 & 4.6 \\
+C (Pure LJ) & $\sII$ & 136 & $16\times(3.904, 20),\; 8\times(4.651, 28)$ & 1.1829 & 1.0689 & 5.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Guest parameters used in Models~A, B, and~C: (a) model-dependent guest--water interaction parameters ($a, \sigma, \varepsilon/\kB$), and (b) experimental pure-component critical constants ($T_c, P_c$) and Pitzer acentric factors ($\omega$) used in the PR-EOS (common to all models, taken from standard experimental compilations~\cite{sloan2008}).}
+\label{tab:guests}
+\small
+\begin{tabular}{llccc}
+\toprule
+\multicolumn{5}{l}{(a) Model-dependent guest--water interaction parameters} \\
+\midrule
+Model & Guest & $a$ [\AA] & $\sigma$ [\AA] & $\varepsilon/\kB$ [K] \\
+\midrule
+A (PP72)        & $\mathrm{CH_4}$  & 0.3834 & 3.1650 & 154.54 \\
+A (ETHANE\_SII) & $\mathrm{C_2H_6}$ & 0.5651 & 3.3400 & 179.62 \\
+A (PP72)        & $\mathrm{C_3H_8}$ & 0.6502 & 3.4167 & 192.86 \\
+\midrule
+B (SK08)        & $\mathrm{CH_4}$  & 0.3834 & 3.1439 & 155.59 \\
+B (SK08)        & $\mathrm{C_2H_6}$ & 0.5651 & 3.2469 & 188.18 \\
+B (SK08)        & $\mathrm{C_3H_8}$ & 0.6502 & 3.3093 & 203.31 \\
+\midrule
+C (Pure LJ)     & $\mathrm{CH_4}$  & 0.0    & 3.4484 & 153.00 \\
+C (Pure LJ)     & $\mathrm{C_2H_6}$ & 0.0    & 3.8400 & 171.68 \\
+\midrule[\heavyrulewidth]
+\multicolumn{5}{l}{(b) Experimental PR-EOS critical constants (common to Models~A, B, and~C)} \\
+\midrule
+\multicolumn{2}{l}{Guest} & $T_c$ [K] & $P_c$ [MPa] & $\omega$ \\
+\midrule
+\multicolumn{2}{l}{$\mathrm{CH_4}$}  & 190.564 & 4.5992 & 0.0115 \\
+\multicolumn{2}{l}{$\mathrm{C_2H_6}$} & 305.32  & 4.872  & 0.0995 \\
+\multicolumn{2}{l}{$\mathrm{C_3H_8}$} & 369.83  & 4.248  & 0.1523 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Single-Component Methane Hydrate Across the Ice Melting Point}
+\label{sec:single}
+
+Figure~\ref{fig:ch4_single} and Table~\ref{tab:ch4_single} present the isobaric $T$--$r$ phase diagram and cage occupancies of single-component $\mathrm{CH_4}$ ($\sI$) hydrate at $P = 50.0\,\mathrm{atm}$ ($5.0663\,\mathrm{MPa}$) from $250\,\mathrm{K}$ to $\Tdiss = 279.58\,\mathrm{K}$ ($6.43\,^\circ\mathrm{C}$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_ch4_single.pdf}
+  \caption{Coexistence phase diagram of single-component $\mathrm{CH_4}$ ($\sI$) hydrate at $P = 50.0\,\mathrm{atm}$ ($5.066\,\mathrm{MPa}$, Model~A with PR-EOS) across the ice melting temperature $\Tice(P) = 272.78\,\mathrm{K}$. (a) Guest-to-water molar ratio $r = N_g/N_w$ (bottom axis) and hydration number $n_H = 1/r$ (top axis). The shaded single-phase region ($H$) is bounded on the left by $\Ih + H$ (navy) and $\Lw + H$ (blue) and on the right by $H + V$ (red). The dotted blue curve shows the metastable supercooled-liquid boundary below $\Tice(P)$, and the vertical dotted gray line marks the full-occupancy limit $r_{\mathrm{stoich}} = 8/46 = 0.1739$. (b) Corresponding occupancies of the $5^{12}$ small cages and $5^{12}6^2$ large cages.}
+  \label{fig:ch4_single}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Selected coexistence boundary states of single-component $\mathrm{CH_4}$ ($\sI$) hydrate at $P = 50.0\,\mathrm{atm}$ (Model~A, PR-EOS, $\Tice = 272.781\,\mathrm{K}$, $\Tdiss = 279.584\,\mathrm{K}$).}
+\label{tab:ch4_single}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccccc}
+\toprule
+$T$ [K] & Phase $W$ & $f_{\min}$ [MPa] & $f_V$ [MPa] & $\theta_{12}^{\min}$ & $r_{\min}$ ($n_H^{\max}$) & $\theta_{12}^{\max}$ & $r_{\max}$ ($n_H^{\min}$) & $\Delta r = r_{\max}-r_{\min}$ \\
+\midrule
+250.00 & $\Ih$ & 1.1887 & 4.1746 & 0.9022 & 0.16704 (5.987) & 0.9701 & 0.17185 (5.819) & 0.00481 \\
+260.00 & $\Ih$ & 1.6618 & 4.2731 & 0.8902 & 0.16616 (6.018) & 0.9542 & 0.17075 (5.857) & 0.00459 \\
+270.00 & $\Ih$ & 2.2652 & 4.3591 & 0.8778 & 0.16526 (6.051) & 0.9326 & 0.16922 (5.909) & 0.00396 \\
+272.78 & $\Ih/\Lw$ & 2.4589 & 4.3812 & 0.8744 & 0.16500 (6.061) & 0.9254 & 0.16871 (5.927) & 0.00371 \\
+273.15 & $\Lw$ & 2.5399 & 4.3840 & 0.8763 & 0.16514 (6.055) & 0.9244 & 0.16864 (5.930) & 0.00350 \\
+276.00 & $\Lw$ & 3.2561 & 4.4057 & 0.8901 & 0.16616 (6.018) & 0.9165 & 0.16806 (5.950) & 0.00191 \\
+278.00 & $\Lw$ & 3.8694 & 4.4204 & 0.8990 & 0.16680 (5.995) & 0.9104 & 0.16764 (5.965) & 0.00083 \\
+279.58 & $\Lw$ & 4.4318 & 4.4318 & 0.9055 & 0.16728 (5.978) & 0.9055 & 0.16728 (5.978) & 0.00000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Two physical features agree closely with Tanaka \textit{et al.}~\cite{tanaka2018a}. First, in the liquid-water region ($\Tice < T < \Tdiss$), the water-rich bound $r_{\min}(T)$ increases with temperature while the gas-rich bound $r_{\max}(T)$ decreases with temperature. The two curves intersect at a sharp cusp at $\Tdiss = 279.58\,\mathrm{K}$ ($r = 0.16728$, $n_H = 5.978$). As shown in Fig.~\ref{fig:ch4_single}(b), the large $5^{12}6^2$ cages remain more than $97\%$ full throughout the stability region, so nearly all of the composition variation comes from the small $5^{12}$ cages ($\theta_{12}^{\min} = 0.874$ versus $\theta_{12}^{\max} = 0.925$ at $\Tice$).
+
+Second, the lower bound $r_{\min}(T)$ reverses its slope abruptly at $\Tice(50\,\mathrm{atm}) = 272.78\,\mathrm{K}$, where it attains its lowest value $r_{\min} = 0.16500$ ($n_H^{\max} = 6.061$). This reversal is caused by the enthalpy of fusion of ice, $\Delta h_{\mathrm{fus}} = 6.008\,\mathrm{kJ/mol}$. Above $\Tice$, converting liquid water into the empty hydrate lattice is exothermic ($\Delta h_w^{\beta - L} = \Delta h_0^{\beta - \mathrm{ice}} - \Delta h_{\mathrm{fus}} = -4.858\,\mathrm{kJ/mol} < 0$). Cooling therefore decreases $f_{\min}(T)$ faster than $C_i(T)^{-1}$ decreases, which lowers $r_{\min}$. Below $\Tice$, liquid water is replaced by ice and the enthalpy of fusion disappears ($\Delta h_w^{\beta - \mathrm{ice}} = +1.150\,\mathrm{kJ/mol} > 0$). Further cooling then causes $C_i(T) f_{\min}(T)$ to increase, so $r_{\min}$ increases again, reaching $0.16704$ at $250\,\mathrm{K}$. By contrast, the gas-rich bound $r_{\max}(T)$ depends only on hydrate--gas equilibrium and passes smoothly across $\Tice(P)$. Consequently, the composition width $\Delta r = r_{\max} - r_{\min}$ continues to increase below $\Tice(P)$, from $0.00371$ at $272.78\,\mathrm{K}$ to $0.00481$ at $250\,\mathrm{K}$.
+
+\section{Binary \texorpdfstring{$\mathrm{CH_4} + \mathrm{C_2H_6}$}{CH4 + C2H6}: Three-Dimensional sI/sII Coexistence and Transitions Driven by the Guest-to-Water Ratio}
+\label{sec:ch4_c2h6}
+
+\subsection{Re-Entrant \texorpdfstring{$\sI \to \sII \to \sI$}{sI -> sII -> sI} Transition and Isothermal Cross-Sections}
+\label{sec:c2_2d}
+
+Figure~\ref{fig:c2_2d} presents the 2D phase behavior of $\mathrm{CH_4} + \mathrm{C_2H_6} + \mathrm{H_2O}$ at $P = 50.0\,\mathrm{atm}$ (Model~A, PR-EOS). In the three-phase dissociation diagram [Fig.~\ref{fig:c2_2d}(a)], pure $\mathrm{CH_4}$ forms $\sI$ ($\Tdiss = 279.58\,\mathrm{K}$ versus $279.15\,\mathrm{K}$ for metastable $\sII$), and pure $\mathrm{C_2H_6}$ also forms $\sI$ ($\Tdiss = 287.29\,\mathrm{K}$ versus $273.91\,\mathrm{K}$ for $\sII$). At intermediate compositions, $\sII$ becomes more stable than $\sI$ because $\mathrm{C_2H_6}$ fits well into the large $5^{12}6^4$ cages of $\sII$ while $\mathrm{CH_4}$ occupies the numerous $5^{12}$ small cages ($16/136$ per water molecule). Two four-phase invariant points ($\Lw + \sI + \sII + F$) bound this intermediate $\sII$ region:
+\begin{itemize}
+  \item $Q_1$ ($\sI \to \sII$): $y_2 = 0.00436$ and $T = 279.81\,\mathrm{K}$, where the hydrate composition jumps from $\sI$ ($r_1 = 0.1634, r_2 = 0.0039, z_2 = 0.0232$) to $\sII$ ($r_1 = 0.1512, r_2 = 0.0091, z_2 = 0.0567$).
+  \item $Q_2$ ($\sII \to \sI$): $y_2 = 0.27975$ and $T = 287.00\,\mathrm{K}$, where the hydrate composition jumps from $\sII$ ($r_1 = 0.0982, r_2 = 0.0546, z_2 = 0.3575$) back to $\sI$ ($r_1 = 0.0752, r_2 = 0.0905, z_2 = 0.5462$).
+\end{itemize}
+Along the ethane-rich $\sI$ branch, $\Tdiss(y_2)$ reaches a broad maximum of $290.10\,\mathrm{K}$ near $y_2 \approx 0.80$, because small amounts of $\mathrm{CH_4}$ fill the $5^{12}$ cages of $\sI$ that pure $\mathrm{C_2H_6}$ leaves nearly vacant.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_ch4_c2h6_2d.pdf}
+  \caption{Phase behavior of binary $\mathrm{CH_4} + \mathrm{C_2H_6}$ mixed hydrates at $P = 50.0\,\mathrm{atm}$ (Model~A, PR-EOS). (a) Three-phase dissociation curve $\Tdiss(y_2)$ showing the re-entrant $\sI \to \sII \to \sI$ transition, four-phase points $Q_1$ and $Q_2$, and $\Tice(P) = 272.78\,\mathrm{K}$. (b) Stability map in $(f_1, f_2)$ space at $T = 278.0\,\mathrm{K}$, showing the water-rich boundary ($\Lw + H$, green), the fluid boundary $\CF$ ($H + F$, black), the two $\sI + \sII$ coexistence curves (black dashed), and their three-phase endpoints $\Lw + \sI + \sII$ (green squares) and $\sI + \sII + F$ (crimson triangles). The kink on $\CF$ at $(1.81, 1.76)\,\mathrm{MPa}$ marks hydrocarbon vapor--liquid equilibrium ($V + \LHC$, $y_2 \in [0.644, 0.795]$). The dotted gray line from the origin $(0, 0)$ through the upper green square shows a path of constant $f_2 / f_1$; the upper dashed coexistence curve bends below this line as loading increases. (c, d) Hydrate composition cross-sections $(r_1, r_2)$ at $T = 278.0\,\mathrm{K}$ ($\Lw$ region) and $T = 260.0\,\mathrm{K}$ ($\Ih$ region), displaying three separate single-phase regions separated by two $\sI + \sII$ tie-line bands.}
+  \label{fig:c2_2d}
+\end{figure}
+
+Figure~\ref{fig:c2_2d}(b) displays the fugacity-space inequalities~\eqref{eq:stability_ineq} at $T = 278.0\,\mathrm{K}$. Two separate $\sI + \sII$ coexistence curves ($\Phi^{\sI} = \Phi^{\sII}$, black dashed) cross the stability band between the water-rich boundary ($\Lw + H$, green) and the fluid boundary $\CF$ ($H + F$, black), dividing it into low-ethane $\sI$, intermediate $\sII$, and high-ethane $\sI$ regions. Two slope discontinuities appear on the outer boundaries. First, the black fluid curve $\CF$ bends sharply at $(f_1, f_2) = (1.81, 1.76)\,\mathrm{MPa}$ because the $\mathrm{CH_4} + \mathrm{C_2H_6}$ fluid separates into vapor and liquid hydrocarbon ($V + \LHC$) across $y_2 \in [0.644, 0.795]$ at $278.0\,\mathrm{K}$ and $50.0\,\mathrm{atm}$. Because both fluid phases share the same fugacities, the entire $V + \LHC$ interval maps onto this single point, where the gas branch ($y_2 \le 0.644$, right) meets the liquid-hydrocarbon branch ($y_2 \ge 0.795$, left). Second, the green water-rich boundary ($\Lw + H$) bends gently at the $\Lw + \sI + \sII$ transition near $(1.24, 0.43)\,\mathrm{MPa}$ (green square), where the equilibrium curve switches from $\sI$ to $\sII$. Mapping these regions via Eq.~\eqref{eq:bin_comp} into $(r_1, r_2)$ coordinates [Figs.~\ref{fig:c2_2d}(c) and~\ref{fig:c2_2d}(d)] yields three separate single-phase hydrate regions: a narrow $\sI$ region near $r_2 = 0$, an intermediate $\sII$ region bounded above by its large-cage limit $r_2 \le 8/136 = 0.0588$, and a wide $\sI$ region extending to pure $\mathrm{C_2H_6}$ ($r_2 \approx 0.130 \approx 6/46$). Two wide $\sI + \sII$ two-phase regions bridged by straight gray tie-lines separate adjacent single-phase domains. Comparing $T = 278.0\,\mathrm{K}$ (liquid water) with $T = 260.0\,\mathrm{K}$ (ice $\Ih$) shows that cooling below $\Tice(P)$ increases the area of every single-phase region and tilts the $\sI + \sII$ tie-line bands obliquely across the $(r_1, r_2)$ plane.
+
+\subsection{Three-Dimensional Stability Volumes and Equilibrium \texorpdfstring{$\sI + \sII$}{sI + sII} Coexistence}
+\label{sec:c2_3d}
+
+Stacking the isothermal cross-sections from $T = 250\,\mathrm{K}$ across $\Tice(P) = 272.78\,\mathrm{K}$ to $T_{\max} = 290.10\,\mathrm{K}$ produces the complete isobaric 3D stability volumes shown in Fig.~\ref{fig:c2_3d} in $(z_2, r, T)$ and $(r_1, r_2, T)$ coordinates. Three separate single-phase volumes appear: a narrow $\sI$ volume at low ethane fraction ($z_2 \lesssim 0.026$), a central $\sII$ volume ($0.025 \lesssim z_2 \lesssim 0.45$), and a broad $\sI$ volume extending to higher temperatures at high ethane fraction ($0.53 \lesssim z_2 \le 1$). Along the water-rich boundary of every volume, the slope changes discontinuously at $\Tice(P) = 272.78\,\mathrm{K}$ (darkcyan contour). At higher temperatures, each volume narrows to its upper three-phase dissociation curve ($\Lw + H_\alpha + F$), and the two horizontal four-phase tie-lines ($Q_1$ and $Q_2$) connect the tops of adjacent $\sI$ and $\sII$ volumes across the two-phase gaps.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_ch4_c2h6_3d.pdf}
+  \caption{Isobaric 3D hydrate stability volumes and $\sI + \sII$ two-phase coexistence regions of $\mathrm{CH_4} + \mathrm{C_2H_6}$ at $P = 50.0\,\mathrm{atm}$ from $T = 250\,\mathrm{K}$ to $290.1\,\mathrm{K}$, plotted in (a) $(z_2, r, T)$ and (b) $(r_1, r_2, T)$ coordinates. Three separate single-phase volumes ($\sI$ blue, $\sII$ orange) are bridged by two translucent gray $\sI + \sII$ coexistence volumes and topped by three-phase dissociation curves ($\Lw + H_\alpha + F$) and horizontal four-phase tie-lines ($Q_1, Q_2$). The darkcyan contour marks the $\Ih/\Lw$ kink at $\Tice(P) = 272.78\,\mathrm{K}$.}
+  \label{fig:c2_3d}
+\end{figure}
+
+This 3D diagram clarifies the meaning of $\sI + \sII$ coexistence in closed-system experiments. In a conventional $(P, T, y_2)$ plot, $\sI$ and $\sII$ appear to meet at a single point at fixed $P$, which can suggest that $\sI + \sII$ coexistence is only a kinetic intermediate during incomplete conversion. In hydrate composition space, however, the two structures are separated by broad equilibrium $\sI + \sII$ coexistence volumes (gray regions in Fig.~\ref{fig:c2_3d}). On the high-ethane side, this coexistence region spans from $z_2 = 0.36$ to $0.55$ (width $\Delta z_2 = 0.19$) at $Q_2$, and on the water-rich side at $\Tice(P)$ it shifts to $z_2 = 0.45$--$0.67$ (width $\Delta z_2 = 0.22$). Whenever the overall hydrate-forming composition in a closed vessel lies inside either gray volume (for example, $z_2 \approx 0.45$ and $r \approx 0.15$ at $278\,\mathrm{K}$), two-phase coexistence of $\sI$ and $\sII$ is the true equilibrium state.
+
+\subsection{Structural Transitions Driven by the Guest-to-Water Ratio at Fixed \texorpdfstring{$(T, P, z_2)$}{(T, P, z\_2)}}
+\label{sec:c2_split}
+
+In Fig.~\ref{fig:c2_2d}(b), neither of the two $\sI + \sII$ coexistence curves (black dashed lines) lies along a straight line through the origin $(0, 0)$, along which the fugacity ratio $f_2/f_1$ is constant. For the upper dashed curve, the fugacity ratio decreases from $f_2/f_1 = 0.344$ at the water-rich endpoint $(1.24, 0.43)\,\mathrm{MPa}$ (green square) to $f_2/f_1 = 0.235$ at the fluid-rich endpoint $(3.34, 0.79)\,\mathrm{MPa}$ (crimson triangle), deviating clearly below the dotted constant-$f_2/f_1$ line drawn from the origin. For the lower dashed curve near $f_2 \approx 0.01\,\mathrm{MPa}$, the ratio increases from $f_2/f_1 = 0.0027$ at $(3.79, 0.0104)\,\mathrm{MPa}$ to $0.0034$ at $(4.40, 0.0149)\,\mathrm{MPa}$. Because $f_2/f_1$ changes along both curves, the hydrate compositions $z_2$ at which $\sI$ and $\sII$ coexist are different on the water-rich side and on the fluid-rich side.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_water_ratio_transition.pdf}
+  \caption{Separation of the water-rich ($W + \sI + \sII$, green dashed) and fluid-rich ($\sI + \sII + F$, crimson solid) three-phase transition boundaries in $\mathrm{CH_4} + \mathrm{C_2H_6}$ at $50.0\,\mathrm{atm}$, and the resulting structural transition driven by $r$. (a) Low-ethane gap ($Q_1$) in $(z_2, T)$ coordinates, where the two gaps separate completely near $z_2^* = 0.0255$ below $\Tice(P)$. (b) High-ethane gap ($Q_2$), showing a shift of $\Delta z_2 \approx 0.11$--$0.14$ between the two boundaries and a slope kink on $W + \sI + \sII$ at $\Tice(P)$. (c) Enlarged isothermal $(z_2, r)$ slice at $T = 270\,\mathrm{K}$ around the low-ethane gap. Increasing only the total guest-to-water ratio $r$ along the vertical arrow at fixed $z_2^* = 0.0255$ drives the equilibrium sequence $\Ih + \sII \to \sII \to \sI + \sII \to \sI \to \sI + V$.}
+  \label{fig:c2_split}
+\end{figure}
+
+Figure~\ref{fig:c2_split} tracks both three-phase boundaries as temperature decreases below $Q_1$ and $Q_2$, and Table~\ref{tab:ridge_split} lists selected coordinates. Two physical effects emerge.
+
+First, moving from the water-rich boundary ($W + \sI + \sII$) to the fluid-rich boundary ($\sI + \sII + F$) shifts the low-ethane gap ($Q_1$) to higher $z_2$ (at $270\,\mathrm{K}$, from $[0.0089, 0.0248]$ to $[0.0264, 0.0645]$) and shifts the high-ethane gap ($Q_2$) to lower $z_2$ (at $272.78\,\mathrm{K}$, from $[0.4456, 0.6682]$ to $[0.3384, 0.5316]$). Increasing the guest chemical potential therefore narrows the $\sII$ stability region from both sides. Equation~\eqref{eq:gd_loading} explains why this happens. At every coexistence point along both gaps, $\sI$ holds a higher total guest-to-water ratio than $\sII$ ($r^{\sI} = 0.1652$ versus $r^{\sII} = 0.1553$ on the $Q_1$ side, and $0.1561$ versus $0.1265$ on the $Q_2$ side at $\Tice$), because $\sI$ has a larger fraction of large cages ($6/46 = 0.1304$ versus $8/136 = 0.0588$) that stay nearly full even at moderate fugacities. Increasing $s$ therefore always stabilizes $\sI$ relative to $\sII$.
+
+Second, on the low-ethane side below $\Tice(P)$, the shift is large enough that the ice-rich gap ($z_2 \in [0.0089, 0.0248]$ at $270\,\mathrm{K}$) and the fluid-rich gap ($z_2 \in [0.0264, 0.0645]$) do not overlap in $z_2$, leaving a narrow open band around $z_2^* = 0.0255$ [white region in Fig.~\ref{fig:c2_split}(a)]. Consider a closed cell at fixed $T = 270\,\mathrm{K}$, $P = 50\,\mathrm{atm}$, and fixed guest fraction $z_2^* = 0.0255$, in which only the overall guest-to-water ratio $r$ is increased [vertical arrow in Fig.~\ref{fig:c2_split}(c)]. At low $r$ (excess ice), the system lies in $\Ih + \sII$ and then enters pure single-phase $\sII$. Increasing $r$ further crosses the oblique $\sI + \sII$ tie-line band, enters pure single-phase $\sI$, and finally reaches $\sI + V$ (excess gas):
+\begin{equation}
+  \Ih + \sII \;\longrightarrow\; \sII \;\longrightarrow\; \sI + \sII \;\longrightarrow\; \sI \;\longrightarrow\; \sI + V.
+\end{equation}
+Thus, at the exact same temperature, pressure, and $\mathrm{CH_4}/\mathrm{C_2H_6}$ ratio, an ice-rich mixture forms equilibrium $\sII$ hydrate whereas a gas-rich mixture forms equilibrium $\sI$ hydrate. On the high-ethane side [Fig.~\ref{fig:c2_split}(b)], increasing $r$ at fixed $z_2 \in (0.34, 0.44)$ drives $\sII \to \sI + \sII$, and at fixed $z_2 \in (0.54, 0.66)$ drives $\sI + \sII \to \sI$. Only the water-rich boundary ($W + \sI + \sII$) has a kink at $\Tice(P)$, whereas the fluid-rich boundary ($\sI + \sII + F$) passes smoothly across $\Tice(P)$. As we examine in Section~\ref{sec:sensitivity}, the large boundary shift on the high-ethane side ($r^{\sI} > r^{\sII}$) is robust across all models, whereas the direction and width of the non-overlapping window on the low-ethane side are sensitive to the sign of $r^{\sI} - r^{\sII}$ near full occupancy.
+
+\begin{table}[!htbp]
+\centering
+\caption{Selected coordinates of the water-rich ($W + \sI + \sII$) and fluid-rich ($\sI + \sII + F$) three-phase structural transitions in $\mathrm{CH_4} + \mathrm{C_2H_6}$ at $50.0\,\mathrm{atm}$ (Model~A, PR-EOS).}
+\label{tab:ridge_split}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+$T$ [K] & Three-phase boundary & \multicolumn{2}{c}{Low-ethane gap ($Q_1$)} & \multicolumn{2}{c}{High-ethane gap ($Q_2$)} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+ & & $[z_2(\sI),\, z_2(\sII)]$ & $(r_{\sI},\, r_{\sII})$ & $[z_2(\sII),\, z_2(\sI)]$ & $(r_{\sII},\, r_{\sI})$ \\
+\midrule
+250.00 & $\Ih + \sI + \sII$ & $[0.0073,\, 0.0222]$ & $(0.1670, 0.1591)$ & $[0.4208,\, 0.6579]$ & $(0.1346, 0.1595)$ \\
+250.00 & $\sI + \sII + F$   & $[0.0224,\, 0.0593]$ & $(0.1719, 0.1712)$ & $[0.3257,\, 0.5418]$ & $(0.1706, 0.1720)$ \\
+\midrule
+270.00 & $\Ih + \sI + \sII$ & $[0.0089,\, 0.0248]$ & $(0.1652, 0.1553)$ & $[0.4423,\, 0.6665]$ & $(0.1275, 0.1565)$ \\
+270.00 & $\sI + \sII + F$   & $[0.0264,\, 0.0645]$ & $(0.1693, 0.1649)$ & $[0.3359,\, 0.5309]$ & $(0.1633, 0.1695)$ \\
+\midrule
+272.78 & $W + \sI + \sII$   & $[0.0090,\, 0.0248]$ & $(0.1650, 0.1548)$ & $[0.4456,\, 0.6682]$ & $(0.1265, 0.1561)$ \\
+272.78 & $\sI + \sII + F$   & $[0.0259,\, 0.0632]$ & $(0.1688, 0.1637)$ & $[0.3384,\, 0.5316]$ & $(0.1619, 0.1690)$ \\
+\midrule
+278.00 & $\Lw + \sI + \sII$ & $[0.0197,\, 0.0497]$ & $(0.1667, 0.1590)$ & $[0.4020,\, 0.6140]$ & $(0.1387, 0.1606)$ \\
+278.00 & $\sI + \sII + F$   & $[0.0241,\, 0.0588]$ & $(0.1677, 0.1612)$ & $[0.3441,\, 0.5346]$ & $(0.1589, 0.1679)$ \\
+\midrule
+284.00 & $\Lw + \sI + \sII$ & --- & --- & $[0.3695,\, 0.5660]$ & $(0.1489, 0.1643)$ \\
+284.00 & $\sI + \sII + F$   & --- & --- & $[0.3525,\, 0.5414]$ & $(0.1550, 0.1665)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Binary \texorpdfstring{$\mathrm{CH_4} + \mathrm{C_3H_8}$}{CH4 + C3H8}: Monotonic sI/sII Transition and Fluid Condensation}
+\label{sec:ch4_c3h8}
+
+Binary $\mathrm{CH_4} + \mathrm{C_3H_8}$ differs from $\mathrm{CH_4} + \mathrm{C_2H_6}$ in two ways. First, propane is too large to enter either cage of $\sI$, so pure $\mathrm{C_3H_8}$ stabilizes only $\sII$ via the large $5^{12}6^4$ cages. Second, at $50.0\,\mathrm{atm}$, propane is far below its critical temperature ($T_c = 369.83\,\mathrm{K}$), which leads to strong hydrocarbon vapor--liquid condensation ($V + \LHC$). Figure~\ref{fig:c3_matterhorn} shows the calculated phase behavior from $250$ to $295\,\mathrm{K}$ (Model~A, PR-EOS).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_ch4_c3h8_matterhorn.pdf}
+  \caption{Phase behavior of binary $\mathrm{CH_4} + \mathrm{C_3H_8}$ mixed hydrates with hydrocarbon vapor--liquid condensation at $P = 50.0\,\mathrm{atm}$ (Model~A, PR-EOS). (a) Three-phase dissociation curve $\Tdiss(y_2)$ showing the single $\sI \to \sII$ transition $Q_1$ ($y_2 = 3.31 \times 10^{-4}$, inset) and the horizontal four-phase VLE plateau ($\Lw + \sII + V + \LHC$, $y_2 \in [0.276, 0.727]$, $T_{\max} = 294.33\,\mathrm{K}$). (b) Stability map in $(f_1, f_2)$ space at $T = 275.0\,\mathrm{K}$, where the hydrocarbon VLE tie-line collapses to a sharp inward corner on $\CF$ at $(3.70, 0.372)\,\mathrm{MPa}$ (crimson diamond). (c) Composition cross-section $(r_1, r_2)$ at $275.0\,\mathrm{K}$, showing the narrow $\sI$ region, the single $\sI + \sII$ gap, the $\sII$ region capped by $r_2 \le 8/136$, and the sharp $H_{\sII} + V + \LHC$ vertex. (d) 3D stability volumes in $(z_2, r, T)$ from $250$ to $295\,\mathrm{K}$, where the entire four-phase VLE plateau maps onto a single sharp four-phase peak ($z_2 = 0.3894$, $r = 0.1487$, $T = 294.33\,\mathrm{K}$) with a sharp $H_{\sII} + V + \LHC$ crease descending along the fluid-rich surface.}
+  \label{fig:c3_matterhorn}
+\end{figure}
+
+Two qualitative differences from $\mathrm{CH_4} + \mathrm{C_2H_6}$ appear clearly. First, because $\sI$ cannot accommodate $\mathrm{C_3H_8}$, there is no return to $\sI$ at high propane fraction. Only one structural transition $Q_1$ ($\sI \to \sII$) occurs, at $y_2 = 3.31 \times 10^{-4}$ and $T = 279.58\,\mathrm{K}$ [inset of Fig.~\ref{fig:c3_matterhorn}(a)], where the hydrate composition jumps from nearly pure $\mathrm{CH_4}$ $\sI$ ($z_2 = 0.00020$, $r = 0.16728$) to $\sII$ ($z_2 = 0.03580$, $r = 0.16036$). At all higher propane fractions, $\sII$ is the sole stable hydrate up to pure $\mathrm{C_3H_8}$ ($\Tdiss = 279.36\,\mathrm{K}$, $r_2 = 0.05880$, $n_H = 17.008$, where the $8/136$ large cages are nearly full and all $16/136$ small cages are empty).
+
+Second, hydrocarbon vapor--liquid condensation creates a striking geometric contrast between fluid-composition space and hydrate-composition space. In the $(y_2, T)$ diagram [Fig.~\ref{fig:c3_matterhorn}(a)], phase separation into $V + \LHC$ produces a flat horizontal four-phase plateau ($\Lw + \sII + V + \LHC$) spanning $45\,\mathrm{mol\%}$ of overall fluid composition ($y_2 \in [0.276, 0.727]$) at $T_{\max} = 294.33\,\mathrm{K}$. Across this entire interval, changing the overall propane fraction $y_2$ alters only the relative amounts of vapor and liquid without changing the guest fugacities $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$. Because the hydrate composition $\mathbf{r}^{\sII}(\mathbf{f})$ is a single-valued function of $(f_1, f_2)$, the hydrate coexisting with $V + \LHC$ has the exact same composition at every point along the plateau: $z_2 = 0.3894$ and $r = 0.1487$ ($r_1 = 0.0908$, $r_2 = 0.0579$, $n_H = 6.724$). In the 3D $(z_2, r, T)$ diagram [Fig.~\ref{fig:c3_matterhorn}(d)], the vapor-branch dissociation curve ($\Lw + \sII + V$, left) and the liquid-branch curve ($\Lw + \sII + \LHC$, right) therefore meet at a single sharp four-phase peak (crimson diamond). At temperatures below $294.33\,\mathrm{K}$, the VLE corner on $\CF(T, P)$ [Fig.~\ref{fig:c3_matterhorn}(b), at $(3.70, 0.372)\,\mathrm{MPa}$ for $T = 275.0\,\mathrm{K}$] maps onto a sharp vertex on the fluid-rich boundary of every isothermal $\sII$ cross-section [Fig.~\ref{fig:c3_matterhorn}(c)]. As temperature decreases, this vertex traces a sharp three-phase crease ($H_{\sII} + V + \LHC$, crimson curve in Fig.~\ref{fig:c3_matterhorn}(d)) down the fluid-rich surface of the $\sII$ stability volume into the ice region.
+
+\section{Model-Independence and Pressure Sensitivity Tests}
+\label{sec:sensitivity}
+
+Because Model~A uses 1-shell cavity radii and an adjusted parameter set for $\mathrm{C_2H_6}$ (\texttt{ETHANE\_SII}), it is important to test whether the 3D phase-diagram topologies in Sections~\ref{sec:ch4_c2h6} and~\ref{sec:ch4_c3h8} depend on parameter fitting. We therefore repeated the calculations using Model~B (3-shell \textsc{GenIce} oxygen shells, unmodified Sloan--Koh Kihara parameters~\cite{sloan2008}, and the TIP4P/Ice empty-hydrate gap~\cite{matsumoto2022}) and Model~C (pure 12--6 LJ with $a = 0$ and MT2022 radii~\cite{matsumoto2022}). We also tested Model~A across pressures from $30$ to $100\,\mathrm{atm}$ and under the ideal-gas approximation.
+
+\begin{table}[!htbp]
+\centering
+\caption{Model-independence test at $P = 50.0\,\mathrm{atm}$ (PR-EOS). Experimental pure-gas dissociation pressures at $273.15\,\mathrm{K}$ are $\mathrm{CH_4} \approx 2.56\,\mathrm{MPa}$, $\mathrm{C_2H_6} \approx 0.488\,\mathrm{MPa}$, and $\mathrm{C_3H_8} \approx 0.176\,\mathrm{MPa}$~\cite{sloan2008}.}
+\label{tab:sensitivity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & \multicolumn{2}{c}{$P_{\mathrm{diss}}(273.15\,\mathrm{K})$ [MPa]} & $Q_1$ ($y_2$, $T$) & $Q_2$ ($y_2$, $T$) & $T_{\max}$ [K] & 3D Topology \\
+\cmidrule(lr){2-3}
+ & $\mathrm{CH_4}$ ($\sI/\sII$) & Guest~2 & & & & \\
+\midrule
+\multicolumn{7}{l}{\textit{$\mathrm{CH_4} + \mathrm{C_2H_6}$ ($50\,\mathrm{atm}$, PR-EOS)}} \\
+Model~A (1-shell Kihara) & 2.664 / 2.705 & 0.488 ($\sI$) & 0.00436, 279.81 K & 0.27975, 287.00 K & 290.10 & 3 volumes, 2 gaps \\
+Model~B (3-shell, 0-fit) & 2.635 / 2.655 & 0.511 ($\sI$) & 0.00054, 279.84 K & 0.34050, 289.02 K & 291.38 & 3 volumes, 2 gaps \\
+Model~C (Pure LJ, $a=0$) & 2.559 / 2.831 & 0.488 ($\sI$) & 0.01587, 281.11 K & 0.15711, 286.02 K & 291.48 & 3 volumes, 2 gaps \\
+\midrule
+\multicolumn{7}{l}{\textit{$\mathrm{CH_4} + \mathrm{C_3H_8}$ ($50\,\mathrm{atm}$, PR-EOS)}} \\
+Model~A (1-shell Kihara) & 2.664 / 2.705 & 0.141 ($\sII$) & 0.000331, 279.58 K & --- & 294.33 & 2 volumes, VLE peak \\
+Model~B (3-shell, 0-fit) & 2.635 / 2.655 & 0.269 ($\sII$) & 0.000030, 279.80 K & --- & 298.31 & 2 volumes, VLE peak \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{figures/fig6_model_sensitivity.pdf}
+  \caption{Model-independence test of the 3D $\sI/\sII$ phase diagram for $\mathrm{CH_4} + \mathrm{C_2H_6}$ at $50.0\,\mathrm{atm}$ (PR-EOS): Model~A (1-shell Kihara, left), Model~B (3-shell Kihara without parameter fitting, center), and Model~C (pure 12--6 LJ with $a = 0$, right). Top: $\Tdiss(y_2)$; middle: $T = 278.0\,\mathrm{K}$ $(r_1, r_2)$ cross-sections; bottom: 3D single-phase stability volumes ($\sI$ blue, $\sII$ orange) and $\sI + \sII$ coexistence volumes (translucent gray) from $260\,\mathrm{K}$ across $\Tice(P)$ (darkcyan contour) to $T_{\max}$, shown from the same viewpoint as Fig.~\ref{fig:c2_3d}(a). Every model reproduces the same three-volume, two-gap topology.}
+  \label{fig:models}
+\end{figure}
+
+Table~\ref{tab:sensitivity} and Figure~\ref{fig:models} show that all three models produce the exact same qualitative 3D topology for $\mathrm{CH_4} + \mathrm{C_2H_6}$: re-entrant $\sI \to \sII \to \sI$, two four-phase tie-lines ($Q_1$ and $Q_2$), three separate single-phase regions partitioned by two $\sI + \sII$ coexistence gaps across both $\Ih$ and $\Lw$ temperatures, and a high-ethane $\sI$ maximum. Quantitatively, the position of $Q_1$ is sensitive to the small free-energy difference between $\sI$ and $\sII$ for pure $\mathrm{CH_4}$ ($P_{\mathrm{diss}}$ differs by only $0.02$--$0.04\,\mathrm{MPa}$ in Models~A and~B versus $0.27\,\mathrm{MPa}$ in Model~C, which shifts $Q_1$ from $y_2 = 0.00054$ to $0.01587$), while the global 3D topology remains unchanged. Model~B also reproduces the same two-volume, single-gap, sharp VLE-peak topology for $\mathrm{CH_4} + \mathrm{C_3H_8}$ ($Q_1$ at $y_2 = 3.0 \times 10^{-5}$, $T_{\max} = 298.31\,\mathrm{K}$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_pressure_eos_sensitivity.pdf}
+  \caption{Pressure and fluid-EOS test of $\mathrm{CH_4} + \mathrm{C_2H_6}$ $\sI/\sII$ coexistence (Model~A) at $30\,\mathrm{atm}$ (sub-critical $\mathrm{C_2H_6}$), $50\,\mathrm{atm}$ (near-critical $V + \LHC$ dome), $100\,\mathrm{atm}$ (supercritical fluid with no VLE dome), and $50\,\mathrm{atm}$ ideal gas. Top: $\Tdiss(y_2)$; bottom: isothermal $(r_1, r_2)$ slices. The three-region topology persists across all conditions.}
+  \label{fig:pressure}
+\end{figure}
+
+Figure~\ref{fig:pressure} confirms that varying pressure across sub-critical ($30\,\mathrm{atm}$), near-critical ($50\,\mathrm{atm}$), and supercritical ($100\,\mathrm{atm}$, where the hydrocarbon $V + \LHC$ dome vanishes) conditions, or replacing PR-EOS with an ideal-gas mixture at $50\,\mathrm{atm}$, leaves the three-volume topology of $\mathrm{CH_4} + \mathrm{C_2H_6}$ unchanged. Increasing pressure from $30$ to $100\,\mathrm{atm}$ shifts $Q_2$ smoothly from $y_2 = 0.274$ to $0.337$. The three-volume, two-gap structure is therefore a robust consequence of multi-cage vdWP thermodynamics, while the sharp peak and flank crease in $\mathrm{CH_4} + \mathrm{C_3H_8}$ arise directly from hydrocarbon vapor--liquid condensation.
+
+We also tested the sensitivity of two finer effects: the separation between the $W + \sI + \sII$ and $\sI + \sII + F$ boundaries, and the rigid-lattice assumption ($f_i^\alpha$ independent of $P$). On the high-ethane side ($Q_2$), $r^{\sI} > r^{\sII}$ holds in all three models and at both $50$ and $100\,\mathrm{atm}$, producing a consistent shift of the $\sI$ boundary toward lower $z_2$ on the fluid-rich side ($\Delta z_2 = 0.11$--$0.14$ in Model~A, $0.03$--$0.05$ in Model~B, and $0.03$--$0.04$ in Model~C). On the low-ethane side ($Q_1$), however, the stoichiometric limit of $\sII$ ($24/136 = 0.1765$) slightly exceeds that of $\sI$ ($8/46 = 0.1739$). Consequently, the sign of $r^{\sI} - r^{\sII}$ near full methane occupancy depends on the cage model. While Model~A yields $r^{\sI} > r^{\sII}$ and a narrow $\sII \to \sI$ window at $270\,\mathrm{K}$ ($\Delta z_2 = 0.0016$), Model~B at $250\,\mathrm{K}$ and $50\,\mathrm{atm}$ reverses the sign to $r^{\sII} > r^{\sI}$ ($0.1744$ versus $0.1725$ on $\CF$). In agreement with Eq.~\eqref{eq:gd_loading}, this reversal shifts the fluid-rich gap ($z_2 \in [0.0002, 0.0010]$) below the ice-rich gap ($z_2 \in [0.0035, 0.0140]$), opening a non-overlapping window ($0.0010 < z_2 < 0.0035$) in which increasing $r$ drives the opposite complete transition $\sI \to \sI + \sII \to \sII$.
+
+Regarding lattice compressibility, clathrate hydrates have a bulk modulus of $K \approx 9\,\mathrm{GPa}$ ($\kappa_T \approx 0.11\,\mathrm{GPa}^{-1}$). At $50\,\mathrm{atm}$ ($5.07\,\mathrm{MPa}$), hydrostatic compression reduces the cavity radius by only $\Delta R / R \approx -\kappa_T P / 3 \approx -1.9 \times 10^{-4}$ ($\Delta R \approx -0.0008\,\text{\AA}$), and the quadratic elastic term $\frac{1}{2}\kappa_T V P^2 \approx 3.2 \times 10^{-5}\,\mathrm{kJ/mol}$ is negligible compared with $\Delta V_w^{\beta - L} P = 0.0233\,\mathrm{kJ/mol}$. Applying a uniform $\Delta R / R = -1.9 \times 10^{-4}$ compression to Model~A changes $\mathrm{CH_4}$ $\Tdiss$ by only $+0.017\,\mathrm{K}$, $Q_2$ from $y_2 = 0.2798$ to $0.2821$, and leaves the 3D topology unchanged, although the narrow $270\,\mathrm{K}$ window on the low-ethane side ($\Delta z_2 = 0.0016$) closes because $Q_1$ shifts from $y_2 = 0.00436$ to $0.00487$. At much higher pressures ($500$--$1000\,\mathrm{atm}$), where $|\Delta R/R| \sim 2\text{--}4 \times 10^{-3}$, compression destabilizes the tight $5^{12}6^2$ cage relative to the spacious $5^{12}6^4$ cage and shifts $Q_2$ appreciably (to $y_2 = 0.336$ at $-0.38\%$). Including constant-pressure lattice relaxation~\cite{tanaka2018a,tanaka2018b} replaces $\omega^\alpha(T, P, \mathbf{f})$ by $\min_v \hat{\omega}^\alpha(T, P, \mathbf{f}; v)$, where $v = V/N_w$ is the volume per water molecule. By the envelope theorem, $\partial\omega^\alpha/\partial\mu_k = -r_k^\alpha$ and concavity of $\omega^\alpha$ remain exact wherever the lattice is mechanically stable ($\partial^2\hat{\omega}^\alpha/\partial v^2 > 0$). Numerically, this generalization requires only a one-dimensional scalar minimization over $v$ inside each evaluation of $\Phi^\alpha(\mathbf{f})$, while keeping the outer fugacity-space inequality structure intact.
+
+\clearpage
+\section{Conclusions and Outlook}
+\label{sec:conclusions}
+
+We have developed a grand-potential formulation of non-stoichiometric clathrate hydrate phase diagrams in effective guest fugacity space $(f_1, f_2)$, unifying single-component coexistence bounds across $\Tice(P)$ with 3D multi-structure ($\sI/\sII$) phase diagrams for mixed gases. Because the vdWP grand potential is simply the water chemical potential $\mu_w^\alpha(T, P, \mathbf{f})$ and each structure has a strictly convex free-energy surface, common-tangent-plane equilibrium reduces to simple scalar inequalities in $(f_1, f_2)$ space. Combined with automatic ice--liquid switching and convex-hull VLE treatment for the fluid phase, this approach yields exact single-phase stability volumes and multi-phase tie-lines without iterative flash-calculation failures.
+
+Applying this framework to two representative binary gas mixtures reveals three general physical features that are invisible in conventional $(P, T, y)$ dissociation plots:
+\begin{enumerate}
+  \item In $\mathrm{CH_4} + \mathrm{C_2H_6}$, the re-entrant $\sI \to \sII \to \sI$ transition creates three separate single-phase volumes separated by wide $\sI + \sII$ coexistence gaps, showing that $\sI + \sII$ coexistence in closed vessels is a broad equilibrium regime rather than a zero-width boundary.
+  \item By the Gibbs--Duhem relation~\eqref{eq:gd_loading}, moving from water-rich to fluid-rich conditions favors whichever structure holds more guest per water molecule. On the high-ethane side of $\mathrm{CH_4} + \mathrm{C_2H_6}$, $r^{\sI} > r^{\sII}$ holds across all models and pressures, shifting the $\sI + \sII$ gap strongly toward lower $z_2$ at high loading. On the low-ethane side below $\Tice(P)$, the shift can open a non-overlapping window in which increasing only the overall guest-to-water ratio at fixed $(T, P, z_2)$ drives a complete equilibrium transition between single-phase $\sI$ and single-phase $\sII$, with the transition direction ($\sII \to \sI$ in Model~A at $270\,\mathrm{K}$, or $\sI \to \sII$ in Model~B at $250\,\mathrm{K}$) controlled by the sign of $r^{\sI} - r^{\sII}$.
+  \item In $\mathrm{CH_4} + \mathrm{C_3H_8}$, hydrocarbon vapor--liquid condensation fixes $(f_1, f_2)$ across a wide range of fluid compositions, collapsing the broad horizontal four-phase plateau of the $(y_2, T)$ diagram onto a single sharp four-phase peak in 3D hydrate composition space, with a sharp $H_{\sII} + V + \LHC$ crease descending along the fluid-rich surface.
+\end{enumerate}
+Tests with 3-shell Kihara, pure Lennard-Jones, and pressure sweeps from $30$ to $100\,\mathrm{atm}$ confirm that all of these qualitative 3D features are independent of the potential model and pressure regime.
+
+The same formulation extends naturally to higher-order polymorphs such as Structure~H (\texttt{HS3}), to $\mathrm{CH_4} + \mathrm{CO_2}$ mixtures with finite aqueous solubility, and to all-atom 3D cage free-energy integrals with constant-pressure lattice relaxation~\cite{tanaka2018a,yagasaki2026}. Future work will apply these extensions to connect non-stoichiometric coexistence geometry with general principles of structure selectivity~\cite{matsumoto2022}.
+
+\section*{Data and Code Availability}
+
+All thermodynamic solvers are implemented in the open-source Python library \texttt{vdwp} (\url{https://github.com/vitroid/vdwp}), and all analysis scripts and figure-generation routines for this manuscript are publicly available in the companion repository \texttt{M2026} (\url{https://github.com/vitroid/M2026}).
+
+\section*{Acknowledgments and Declaration of Generative AI Use}
+
+The present work was supported by JSPS KAKENHI Grant No.~24K22187, JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS) Grant No.~JPJS00420230010, and the Research Center for Computational Science in providing computational resources (Project No.~26-IMS-C031). The author thanks Hideki Tanaka and Takuma Yagasaki for insightful discussions on clathrate hydrate thermodynamics and phase diagrams. During the preparation of this work, the author collaborated with an AI coding and writing assistant (Google Gemini) for software refactoring, numerical plotting scripts, literature cross-checking, and manuscript drafting. The author conceived the physical formulation, directed all analyses, independently verified every equation, numerical result, figure, and citation, and takes full responsibility for the scientific content of this manuscript.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

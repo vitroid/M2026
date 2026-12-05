@@ -1,0 +1,26 @@
+# arXiv Submission Metadata (copy-paste ready)
+
+## Upload File
+paper/arxiv_submission.tar.gz
+(Contains 9 files, 1.9 MB: main.tex, main.bbl, figures/fig1..fig7.pdf)
+
+## Primary Category
+physics.chem-ph (Chemical Physics)
+
+## Cross-list Categories
+cond-mat.soft (Soft Condensed Matter)
+
+## Title
+Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates
+
+## Authors
+Masakazu Matsumoto
+
+## Comments
+20 pages, 7 figures, 5 tables. Source code available at https://github.com/vitroid/vdwp and https://github.com/vitroid/M2026
+
+## Abstract (1,143 characters; equation-free, strictly under arXiv's 1,920-character limit)
+Conventional phase diagrams of clathrate hydrates show only three-phase dissociation curves, omitting the finite composition width of single-phase hydrates and the gaps between competing crystal structures. We formulate multicomponent van der Waals-Platteeuw theory via the grand potential in guest fugacity space, combining a Peng-Robinson equation of state with automatic switching between ice and liquid water. In this representation, free-energy minimization reduces to simple inequalities that directly yield three-dimensional isobaric phase diagrams for competing structures I (sI) and II (sII). For methane + ethane at 50 atm, re-entrant behavior produces three single-phase volumes bridged by two wide sI + sII coexistence regions. Below the ice melting point, changing only the guest-to-water ratio can drive a complete equilibrium transition between single-phase sI and sII. For methane + propane, hydrocarbon condensation collapses the wide four-phase fluid plateau onto a single sharp peak in hydrate composition space. Tests with three-shell Kihara and pure Lennard-Jones potentials from 30 to 100 atm confirm that these three-dimensional features are robust.
+
+## Recommended License
+arXiv.org perpetual, non-exclusive license (or CC BY 4.0)

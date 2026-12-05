@@ -21,7 +21,9 @@ tie-lines L_w + sI + sII + V) is strictly preserved across:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
+from pathlib import Path
 
 import numpy as np
 
@@ -160,23 +162,60 @@ def safe_pdiss_mpa(guest: GuestParams, struct: StructureParams, T: float = 273.1
         return "unstable"
 
 
+def _split_tieline_branches(
+    tielines_r: Sequence[tuple[tuple[float, float], tuple[float, float]]],
+) -> list[list[tuple[tuple[float, float], tuple[float, float]]]]:
+    """Split slice.tielines_r into low-ethane (Q1) and high-ethane (Q2) branches."""
+    low: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    high: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    for pI, pII in tielines_r:
+        rtI = pI[0] + pI[1]
+        zI = pI[1] / rtI if rtI > 0 else 0.0
+        if zI < 0.30:
+            low.append((pI, pII))
+        else:
+            high.append((pI, pII))
+    branches: list[list[tuple[tuple[float, float], tuple[float, float]]]] = []
+    for br in (low, high):
+        if len(br) >= 2:
+            branches.append(sorted(br, key=lambda pair: pair[0][0] + pair[0][1]))
+    return branches
+
+
+def _tieline_curve_z2r(
+    pA: tuple[float, float], pB: tuple[float, float], n_pts: int = 8
+) -> tuple[np.ndarray, np.ndarray]:
+    """Exact lever-rule tie-line path in (z2, r) coordinates between (r1, r2) endpoints."""
+    w = np.linspace(0.0, 1.0, n_pts)
+    r1 = (1.0 - w) * pA[0] + w * pB[0]
+    r2 = (1.0 - w) * pA[1] + w * pB[1]
+    rt = r1 + r2
+    z2 = np.where(rt > 0, r2 / rt, 0.0)
+    return z2, rt
+
+
 def plot_models_comparison(
     models: list[ModelSpec],
     results: dict[str, tuple[dict[str, list[vdwp.RidgePoint]], list[vdwp.QuadruplePoint]]],
     P_Pa: float,
     T_slice: float,
-    output_path: str,
-    n_T_3d: int = 30,
+    output_paths: Sequence[str],
+    n_T_3d: int = 34,
 ) -> None:
-    """Generate a 3x3 comparison figure (ridge, 2D isothermal slice, 3D mountains) for Models A/B/C."""
+    """Generate a 3x3 comparison figure (ridge, 2D isothermal slice, 3D stability volumes) for Models A/B/C."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+
+    plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 10})
 
     fig = plt.figure(figsize=(16.2, 14.4))
     n_models = len(models)
+    T_ice = vdwp.ice_melting_temperature(P_Pa, SI_PP72)
+    T_min_3d = 260.0
 
     for col_idx, m in enumerate(models):
         ridges, quads = results[m.key]
@@ -254,17 +293,23 @@ def plot_models_comparison(
         ax_mid.legend(loc="upper right", fontsize=7.8)
         ax_mid.grid(True, alpha=0.3)
 
-        # --- Row 3: 3D stability mountains in (z2, r, T) ---
+        # --- Row 3: 3D stability volumes & sI+sII coexistence in (z2, r, T) ---
         ax_3d = fig.add_subplot(3, n_models, 2 * n_models + col_idx + 1, projection="3d")
-        T_ice = 273.15
         T_max = max(max(p.T_diss for p in ridges["sI"]), max(p.T_diss for p in ridges["sII"]))
-        T_levels = np.linspace(T_ice, T_max - 0.05, n_T_3d)
+        T_levels = np.unique(
+            np.concatenate([
+                np.linspace(T_min_3d, T_ice, 10),
+                np.linspace(T_ice, T_max - 0.05, n_T_3d - 9),
+            ])
+        )
 
         colors = {"sI": "#1f77b4", "sII": "#ff7f0e"}
+        coex_fc, coex_ec = "#808080", "#555555"
         for T_val in T_levels:
             sl3 = vdwp.extract_binary_isothermal_domains(
-                float(T_val), P_Pa, m.guests, m.structures, use_eos=True, n_theta=180, n_s=10
+                float(T_val), P_Pa, m.guests, m.structures, use_eos=True, n_theta=180, n_s=10, water_phase="auto"
             )
+            is_ice = abs(sl3.T - T_ice) < 1e-4
             for sname in ("sI", "sII"):
                 col = colors[sname]
                 for loop in sl3.loops_r[sname]:
@@ -275,9 +320,41 @@ def plot_models_comparison(
                     ax_3d.add_collection3d(
                         Poly3DCollection(
                             [list(zip(z2, rt, t_arr))],
-                            facecolor=col, edgecolor=col, alpha=0.22, linewidths=0.7,
+                            facecolor=col,
+                            edgecolor="darkcyan" if is_ice else col,
+                            alpha=0.30 if is_ice else 0.21,
+                            linewidths=1.4 if is_ice else 0.65,
                         )
                     )
+            for br in _split_tieline_branches(sl3.tielines_r):
+                pI_arr = np.array([p[0] for p in br])
+                pII_arr = np.array([p[1] for p in br])
+                rtI = pI_arr[:, 0] + pI_arr[:, 1]
+                zI = pI_arr[:, 1] / rtI
+                rtII = pII_arr[:, 0] + pII_arr[:, 1]
+                zII = pII_arr[:, 1] / rtII
+                z_cap_f, r_cap_f = _tieline_curve_z2r(
+                    (float(pI_arr[-1, 0]), float(pI_arr[-1, 1])),
+                    (float(pII_arr[-1, 0]), float(pII_arr[-1, 1])),
+                    8,
+                )
+                z_cap_w, r_cap_w = _tieline_curve_z2r(
+                    (float(pII_arr[0, 0]), float(pII_arr[0, 1])),
+                    (float(pI_arr[0, 0]), float(pI_arr[0, 1])),
+                    8,
+                )
+                z_poly = np.concatenate([zI, z_cap_f[1:-1], zII[::-1], z_cap_w[1:]])
+                r_poly = np.concatenate([rtI, r_cap_f[1:-1], rtII[::-1], r_cap_w[1:]])
+                t_z = np.full_like(z_poly, sl3.T)
+                ax_3d.add_collection3d(
+                    Poly3DCollection(
+                        [list(zip(z_poly, r_poly, t_z))],
+                        facecolor=coex_fc,
+                        edgecolor="darkcyan" if is_ice else coex_ec,
+                        alpha=0.24 if is_ice else 0.16,
+                        linewidths=1.0 if is_ice else 0.45,
+                    )
+                )
 
         for sname, win_mask, col in [
             ("sI", sI_win, "#0b3d91"),
@@ -299,34 +376,48 @@ def plot_models_comparison(
         for q in quads:
             r1I, r2I = q.r_first
             r1II, r2II = q.r_second
-            rtI, rtII = r1I + r2I, r1II + r2II
-            z2I, z2II = r2I / rtI, r2II / rtII
-            ax_3d.plot([z2I, z2II], [rtI, rtII], [q.T, q.T], "k-o", lw=1.8, ms=4.0)
+            z_q, r_q = _tieline_curve_z2r((r1I, r2I), (r1II, r2II), 16)
+            ax_3d.plot(z_q, r_q, np.full_like(z_q, q.T), "k-o", lw=1.8, ms=4.0, markevery=[0, len(z_q) - 1])
+
+        if col_idx == 0:
+            ax_3d.legend(
+                handles=[
+                    Patch(facecolor="#1f77b4", edgecolor="#1f77b4", alpha=0.35, label="sI single phase"),
+                    Patch(facecolor="#ff7f0e", edgecolor="#ff7f0e", alpha=0.35, label="sII single phase"),
+                    Patch(facecolor=coex_fc, edgecolor=coex_ec, alpha=0.35, label=r"$\mathrm{sI}+\mathrm{sII}$ coexistence"),
+                ],
+                loc="upper left",
+                fontsize=7.6,
+                framealpha=0.92,
+            )
 
         ax_3d.set_xlim(0.0, 1.0)
-        ax_3d.set_ylim(0.125, 0.176)
-        ax_3d.set_zlim(T_ice, T_max + 0.8)
+        ax_3d.set_ylim(0.122, 0.176)
+        ax_3d.set_zlim(T_min_3d, T_max + 0.8)
         ax_3d.set_xlabel(r"$z_2 = r_2 / (r_1+r_2)$", labelpad=5, fontsize=8.5)
         ax_3d.set_ylabel(r"$r = r_1 + r_2$", labelpad=5, fontsize=8.5)
         ax_3d.set_zlabel(r"$T$ [K]", labelpad=4, fontsize=8.5)
         ax_3d.set_title("3D stability volumes $(z_2, r, T)$", fontsize=9.8)
-        ax_3d.view_init(elev=24, azim=-128)
+        ax_3d.view_init(elev=23, azim=-72)
 
     fig.suptitle(
-        f"Model-Independence of 3D sI/sII Coexistence Topology: CH4 + C2H6 at "
+        rf"Model-Independence of 3D sI/sII Coexistence Topology: $\mathrm{{CH_4}} + \mathrm{{C_2H_6}}$ at "
         f"$P = {P_Pa / ATM_TO_PA:.1f}$ atm ({P_Pa / 1e6:.3f} MPa, PR-EOS)",
         fontsize=14.0,
         y=0.995,
     )
     fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.975))
-    fig.savefig(output_path, dpi=160)
+    for out in output_paths:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        dpi = 200 if out.endswith(".png") else None
+        fig.savefig(out, dpi=dpi)
+        print(f"Saved model comparison figure to {out}")
     plt.close(fig)
-    print(f"Saved model comparison figure to {output_path}")
 
 
 def plot_pressure_comparison(
     model: ModelSpec,
-    output_path: str,
+    output_paths: Sequence[str],
 ) -> None:
     """Compare Model A across 30 atm, 50 atm, 100 atm (PR-EOS), and 50 atm (Ideal gas)."""
     import matplotlib
@@ -334,9 +425,11 @@ def plot_pressure_comparison(
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 10})
+
     cases = [
-        (30.0, True, 274.0, "30 atm (3.04 MPa, PR-EOS)\nsub-critical C2H6"),
-        (50.0, True, 278.0, "50 atm (5.07 MPa, PR-EOS)\nnear-critical V+L_HC dome"),
+        (30.0, True, 274.0, "30 atm (3.04 MPa, PR-EOS)\n" r"sub-critical $\mathrm{C_2H_6}$"),
+        (50.0, True, 278.0, "50 atm (5.07 MPa, PR-EOS)\n" r"near-critical $V+L_{\mathrm{HC}}$ dome"),
         (100.0, True, 284.0, "100 atm (10.13 MPa, PR-EOS)\nsupercritical fluid"),
         (50.0, False, 278.0, "50 atm (5.07 MPa, Ideal gas)\nno fluid non-ideality"),
     ]
@@ -407,13 +500,16 @@ def plot_pressure_comparison(
         ax_b.grid(True, alpha=0.3)
 
     fig.suptitle(
-        "Pressure & EOS Robustness of CH4 + C2H6 sI/sII Coexistence Topology (Model A)",
+        r"Pressure & EOS Robustness of $\mathrm{CH_4} + \mathrm{C_2H_6}$ sI/sII Coexistence Topology (Model A)",
         fontsize=13.5,
     )
     fig.tight_layout()
-    fig.savefig(output_path, dpi=160)
+    for out in output_paths:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        dpi = 200 if out.endswith(".png") else None
+        fig.savefig(out, dpi=dpi)
+        print(f"Saved pressure/EOS comparison figure to {out}")
     plt.close(fig)
-    print(f"Saved pressure/EOS comparison figure to {output_path}")
 
 
 def main() -> None:
@@ -423,12 +519,12 @@ def main() -> None:
     parser.add_argument("-p", "--pressure-atm", type=float, default=50.0, help="Reference pressure [atm]")
     parser.add_argument("--slice-T", type=float, default=278.0, help="Isothermal comparison temperature [K]")
     parser.add_argument(
-        "--plot-models", type=str, default=None,
-        help="Output PNG for 3x3 model comparison (Models A, B, C)",
+        "--plot-models", type=str, nargs="+", default=None,
+        help="Output path(s) for 3x3 model comparison (Models A, B, C)",
     )
     parser.add_argument(
-        "--plot-pressure", type=str, default=None,
-        help="Output PNG for pressure & EOS comparison (30/50/100 atm + Ideal gas)",
+        "--plot-pressure", type=str, nargs="+", default=None,
+        help="Output path(s) for pressure & EOS comparison (30/50/100 atm + Ideal gas)",
     )
     args = parser.parse_args()
 
