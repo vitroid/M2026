@@ -2,7 +2,7 @@
 
 ## Upload File
 paper/arxiv_submission.tar.gz
-(Contains 9 files, 1.9 MB: main.tex, main.bbl, figures/fig1..fig7.pdf)
+(Contains 9 files, 1.9 MB: M2026.tex, M2026.bbl, figures/fig1..fig7.pdf)
 
 ## Primary Category
 physics.chem-ph (Chemical Physics)

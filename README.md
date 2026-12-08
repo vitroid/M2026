@@ -9,8 +9,8 @@ Built on the open-source Python library [`vdwp`](https://github.com/vitroid/vdwp
 
 ## Contents
 
-- **[paper/main.tex](paper/main.tex)** / **[paper/main.pdf](paper/main.pdf)** / **[paper/references.bib](paper/references.bib)**:
-  Full English manuscript (20 pages, 7 figures, 5 tables), bibliography, and compiled PDF ([paper/main_ja.md](paper/main_ja.md) provides a synchronized Japanese translation).
+- **[paper/M2026.tex](paper/M2026.tex)** / **[paper/M2026.pdf](paper/M2026.pdf)** / **[paper/references.bib](paper/references.bib)**:
+  Full English manuscript (20 pages, 7 figures, 5 tables), bibliography, and compiled PDF. Synchronized Japanese version: **[paper/M2026-ja.tex](paper/M2026-ja.tex)** / **[paper/M2026-ja.pdf](paper/M2026-ja.pdf)** / **[paper/M2026-ja.md](paper/M2026-ja.md)**.
 - **[coexistence1.py](coexistence1.py)** ([coexistence1.md](coexistence1.md)):
   Single-component methane ($\mathrm{CH_4}$, sI) hydrate coexistence boundaries across the ice melting temperature $T_{\mathrm{ice}}(P) = 272.78\,\mathrm{K}$ at $50\,\mathrm{atm}$ (Fig. 1).
 - **[coexistence2.py](coexistence2.py)** ([coexistence2.md](coexistence2.md)):
@@ -46,8 +46,9 @@ poetry run python model_sensitivity.py \
   --plot-models paper/figures/fig6_model_sensitivity.pdf paper/figures/fig6_model_sensitivity.png model_sensitivity_models.png \
   --plot-pressure paper/figures/fig7_pressure_eos_sensitivity.pdf paper/figures/fig7_pressure_eos_sensitivity.png model_sensitivity_pressure.png
 
-# Compile LaTeX manuscript
-cd paper && latexmk -pdf main.tex
+# Compile LaTeX manuscripts
+cd paper && latexmk -pdf M2026.tex
+cd paper && latexmk -xelatex M2026-ja.tex
 ```
 
 ## Acknowledgments and Transparency Note
