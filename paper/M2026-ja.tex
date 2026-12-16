@@ -523,9 +523,11 @@ Model~B (3-shell ハイブリッド) & 2.64 / 2.66 & 0.269 ($\sII$) & 0.00003, 2
 
 同じ定式化は、構造 H 型（\texttt{HS3}）のようなより高次の多形、水相への有限溶解度を含む $\mathrm{CH_4} + \mathrm{CO_2}$ 混合系、さらには定圧格子緩和を伴う全原子 3D ケージ自由エネルギー積分~\cite{tanaka2018a,yagasaki2026} へ自然に拡張できる。今後はこれらの拡張を用いて、非化学量論的共存幾何と一般的な構造選択性原理~\cite{matsumoto2022} とを結びつける予定である。
 
-\section*{データおよびコードの公開}
+\section*{データ・コードおよび Agent-Native 研究成果物の公開}
 
-すべての熱力学ソルバーはオープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}、リリースタグ \texttt{M2026}、コミット \texttt{f658851}）に実装されており、本稿の解析スクリプトおよび図作成ルーチンはすべて関連リポジトリ \texttt{M2026}（\url{https://github.com/vitroid/M2026}）にて公開している。
+すべての熱力学ソルバーはオープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}、リリースタグ \texttt{M2026}、コミット \texttt{f658851}、Software Heritage 永久アーカイブ：\href{https://archive.softwareheritage.org/swh:1:rel:6b8d9ffd1b5e5cab2705887da71890502b08850e;origin=https://github.com/vitroid/vdwp;visit=swh:1:snp:c917edc978109fd11ca2d87d334edfc825768131}{\nolinkurl{swh:1:rel:6b8d9ffd1b5e5cab2705887da71890502b08850e}}）に実装されており、本稿の解析スクリプトおよび図作成ルーチンはすべて関連リポジトリ \texttt{M2026}（\url{https://github.com/vitroid/M2026}、リリース \texttt{v2.0} 永久アーカイブ：\href{https://archive.softwareheritage.org/swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047;origin=https://github.com/vitroid/M2026;visit=swh:1:snp:a59b6e23800b36882bc7ab0b3c97f9cfe6f4d239}{\nolinkurl{swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047}}）にて公開している。
+
+通常のコード・データ公開にとどまらず、\texttt{M2026} リポジトリは人間と AI エージェントの双方が直接検証・批判・拡張できるよう構造化した \textbf{Agent-Native 研究成果物（Agent-Native Research Artifact）} としてパッケージ化している。この構成では、実行可能なコード・自動検証テスト・機械可読仕様を研究の正本（source of truth）とし、LaTeX/PDF 論文はその内容を人間向けに同期レンダリングしたものとして位置づけている。具体的には、(i)~正本の優先順位・物理的仮定・明示的な非主張（non-claims）・拡張フック（構造~H、水相溶解度、定圧格子緩和など）を記した \texttt{AGENTS.md}、(ii)~主要な定量的主張・パラメータの出自・数値不変量を記述した \texttt{claims.yaml}、(iii)~熱力学的主張とコード--論文間のパラメータ一致を自動検証する単体テスト \texttt{tests/test\_claims.py}、(iv)~行き止まり・パラメータ閾値・v1$\to$v2 査読対応履歴を記録した \texttt{EXPLORATION.md}、および (v)~\texttt{CITATION.cff}・MIT/CC-BY-4.0 デュアルライセンス・構造化オープン査読用 GitHub Issue テンプレート（\texttt{.github/ISSUE\_TEMPLATE/peer-review.yml}）を備えており、人間および AI 査読者からの検証報告・反例・フォークによる発展を歓迎する。
 
 \section*{謝辞および生成 AI 使用の開示}
 
