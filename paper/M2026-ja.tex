@@ -63,7 +63,7 @@
 \maketitle
 
 \begin{abstract}
-従来のクラスレート水和物相図は三相分解曲線のみを示しており、単相水和物の有限の組成幅や競合する結晶構造同士の間のギャップを表さない。本研究では、多成分 van der Waals--Platteeuw 理論をゲストフガシティー空間のグランドポテンシャルとして定式化し、Peng--Robinson 状態方程式および氷と液相水の自動切替と組み合わせる。この表現では、自由エネルギー最小化が単純な不等式へ帰着し、競合する構造 I 型（sI）と II 型（sII）の定圧三次元相図が直接得られる。50~atm のメタン＋エタン系では、再帰的転移によって 2 つの広い sI + sII 共存領域で橋渡しされた 3 つの単相体積が生じる。氷融点以下では、ゲスト/水比だけを変えることで単相 sI と sII の間の完全な平衡転移を駆動できる。メタン＋プロパン系では、炭化水素の凝縮によって流体組成図の広い四相プラトーが水和物組成空間の単一の鋭い頂点へ集約される。3-shell Kihara ポテンシャルおよび純 Lennard-Jones ポテンシャルを用いた 30〜100~atm の検証により、これらの三次元的特徴が頑健であることを確認した。
+従来のクラスレート水和物相図は三相分解曲線のみを示しており、単相水和物の有限の組成幅や競合する結晶構造同士の間のギャップを表さない。本研究では、多成分 van der Waals--Platteeuw（vdWP）理論をゲストフガシティー空間のグランドポテンシャルとして定式化し、Peng--Robinson 状態方程式および氷と液相水の自動切替と組み合わせる。このルジャンドル双対表現では、自由エネルギー最小化がスカラー不等式へ帰着し、競合する構造 I 型（sI）と II 型（sII）の定圧三次元相図が水和物組成空間上で直接得られる。50~atm のメタン＋エタン系では、再帰的転移によって 2 つの広い平衡 sI + sII 共存領域で橋渡しされた 3 つの単相体積が生じる。2 次元クラペイロン関係式により、両ギャップではゲスト充填量の増加に伴って sI/sII 境界が移動し、特に高エタン側ではすべてのモデルで頑健な大きいシフトが生じる；氷融点以下の低エタン側では、このシフトによって原理的にはゲスト/水比のみの変化で単相 sI と sII の完全平衡転移を駆動し得る狭くモデル依存の窓が開く。メタン＋プロパン系では、炭化水素の気液凝縮によって流体組成図の広い四相プラトーが、ギブズの相律の幾何学的帰結として水和物組成空間の単一の鋭い不変頂点へ集約される。1-shell Kihara、3-shell Kihara、純 Lennard-Jones セルポテンシャルの比較、空格子エネルギー差およびゲストサイズの連続掃引、ならびに 30〜100~atm の圧力検証により、vdWP 枠組み内でこれらの三次元トポロジーが維持されるパラメータ領域を明確にした。
 \end{abstract}
 
 \section{序論}
@@ -76,12 +76,12 @@
 混合ガス系では、ゲスト組成によって安定な結晶構造も決まる。$\mathrm{CH_4} + \mathrm{C_2H_6}$ 混合系では、純 $\mathrm{CH_4}$ も純 $\mathrm{C_2H_6}$ も立方構造 I 型（$\sI$）を形成するが、中間組成の混合物は立方構造 II 型（$\sII$）を安定化させた後、高エタン分率で再び $\sI$ に戻る~\cite{subramanian2000a,subramanian2000b,ballard2000a,ballard2000b,ballard2001,ballard2002}。$\mathrm{CH_4} + \mathrm{C_3H_8}$ 混合系では、微量のプロパンでも $\sII$ が安定になり、炭化水素流体は気相（$V$）と液相（$\LHC$）に容易に分離する~\cite{holder1982,ballard2001,sloan2008}。こうした多形を示す混合系を、流体中の第 2 ゲストモル分率 $y_2$ を用いた $(P, T, y_2)$ 分解曲線だけで見ると、構造転移は単なる曲線の交点にしか見えない。その表示では次の 4 つの基本的な問いが見えにくい。
 \begin{enumerate}
   \item 水和物組成と温度の空間において、単相 $\sI$・$\sII$ 水和物の三次元（3D）安定体積はどのような形をしており、それらの間の $\sI + \sII$ 二相領域はどの程度の幅をもつのか？
-  \item 四相不変点（$\Lw + \sI + \sII + F$）より低温側で、水リッチ条件の $\sI/\sII$ 転移（$W + \sI + \sII$）と流体リッチ条件の転移（$\sI + \sII + F$）は同じ水和物組成で起こるのか？ もし両者が異なるならば、温度・圧力・ゲスト比を固定した密閉容器の中で水/ガス比だけを変えることで、平衡 $\sII$ を平衡 $\sI$ へ転換できるのか？
-  \item 炭化水素流体が気液凝縮（$V + \LHC$）を起こすと、$(y_2, T)$ 分解曲線には広い水平プラトーが生じる。このプラトーは 3D 水和物組成相図の内部ではどのような幾何学的特徴を作るのか？
-  \item これらの 3D 相図の特徴は、ケージポテンシャルモデル、圧力、あるいは流体状態方程式の選び方に依存するのか？
+  \item 四相不変点（$\Lw + \sI + \sII + F$）より低温側で、水リッチ条件の $\sI/\sII$ 転移（$W + \sI + \sII$）と流体リッチ条件の転移（$\sI + \sII + F$）の間で水和物組成はどの程度シフトし、温度・圧力・ゲスト比を固定した密閉容器の中で水/ガス比だけを変えることで部分的あるいは完全な構造転換を駆動できるのか？
+  \item 炭化水素流体が気液凝縮（$V + \LHC$）を起こすと、$(y_2, T)$ 分解曲線には広い水平プラトーが生じる。このギブズの相律による不変条件は、3D 水和物組成相図の内部ではどのような幾何学的特徴として現れるのか？
+  \item これらの 3D 相図トポロジーは、vdWP 枠組みの中でどの程度のケージポテンシャル・パラメータ、空格子自由エネルギー差、圧力、および流体状態方程式の範囲にわたって維持されるのか？
 \end{enumerate}
 
-本研究では、有効ゲストフガシティー空間における van der Waals--Platteeuw（vdWP）理論のグランドポテンシャル定式化を用いて、これら 4 つの問いに答える。単成分系の解析（第~\ref{sec:single} 節）は、枠組みを分かりやすく導入するため、Tanaka ら~\cite{tanaka2018a,tanaka2018b} の共通接線による再定式化として明示的に位置づける。本研究の新しい貢献は、氷および液相水領域にわたる競合 $\sI$・$\sII$ 水和物の厳密な 3D 定圧相図（第~\ref{sec:ch4_c2h6}・\ref{sec:ch4_c3h8} 節）、ゲスト/水比のみによって駆動される構造転移の実証、水和物組成空間における炭化水素凝縮の幾何学的解析、およびモデルと圧力に対する感度検証（第~\ref{sec:sensitivity} 節）である。
+本研究では、有効ゲストフガシティー空間における van der Waals--Platteeuw（vdWP）理論のグランドポテンシャル定式化を用いて、これら 4 つの問いに答える。多構造のギブズ自由エネルギー最小化自体は CSMGem のような工学的水和物計算パッケージで既に確立されている~\cite{ballard2002,ballard2004}。本定式化の貢献は新しい熱力学原理の提案ではなく、$(f_1, f_2)$ 空間上のルジャンドル双対表現によって多構造の安定不等式を代数的に見通しよくし、水和物組成空間での 3D 相図構成を直接可能にする点にある。単成分系の解析（第~\ref{sec:single} 節）は、枠組みを分かりやすく導入するため、Tanaka ら~\cite{tanaka2018a,tanaka2018b} の共通接線による再定式化として明示的に位置づける。本研究の新しい貢献は、氷および液相水領域にわたる競合 $\sI$・$\sII$ 水和物のモデル厳密な 3D 定圧相図（第~\ref{sec:ch4_c2h6}・\ref{sec:ch4_c3h8} 節）、充填量に伴う構造境界シフトの 2 次元クラペイロン解析、水和物組成空間における炭化水素凝縮の幾何学的可視化、およびセルポテンシャル・空格子基準差・圧力領域にわたる定量的感度解析（第~\ref{sec:sensitivity} 節）である。
 
 \section{熱力学的定式化}
 \label{sec:theory}
@@ -95,7 +95,7 @@
   \item \textbf{単相水和物（$H$、$r_{\min} \le r_{\mathrm{tot}} \le r_{\max}$）}: 水和物相のみが存在し、ケージ占有率が $r_{\mathrm{tot}}$ に合わせて連続的に調整される。
   \item \textbf{ガスリッチ領域（$H + V$、$r_{\mathrm{tot}} > r_{\max}$）}: 組成 $r_{\max}(T, P)$ の水和物が余剰のゲスト気相と共存し、純水相や氷相は残らない。
 \end{enumerate}
-標準的な vdWP 近似に従い、炭化水素ゲストの水への微量溶解（$a_w = 1$）および圧縮気相中の微量水蒸気（$y_g = 1$）は無視する。
+標準的な vdWP 近似に従い、ケージ単一占有を仮定し、ゲスト間相互作用、炭化水素ゲストの水への微量溶解（$a_w = 1$）、および圧縮気相中の微量水蒸気（$y_g = 1$）は無視する。$50\,\mathrm{atm}$・$278\,\mathrm{K}$ の液相水におけるメタンの平衡溶解モル分率は $x_{\mathrm{CH_4}}^{\Lw} \approx 1.3 \times 10^{-3}$ である。ラウールの法則による水活量補正 $-RT\ln a_w \approx 0.003\,\mathrm{kJ/mol}$ が水和物境界 $r_{\min}$ に及ぼすシフトは $\sim 2 \times 10^{-5}$ にとどまり（$\Delta r = 8.3 \times 10^{-4}$ に比べて無視小）、一方、容器全体の仕込み組成としては $\Lw + H$ 二相領域の手前に狭い均一水溶液相（$\Lw$、$0 \le r_{\mathrm{tot}} \lesssim 0.0013$）が現れる~\cite{tanaka2018b,tanaka2024b}。
 
 構造 $\alpha$ の単位胞あたりの水分子数を $N_w^\alpha$、$i$ 種ケージの個数を $N_i^\alpha$ とし、$\alpha_i = N_i^\alpha / N_w^\alpha$ とおく。構造 $\sI$ では $N_w = 46$、$\alpha_{12} = 2/46$、$\alpha_{14} = 6/46$ であり、構造 $\sII$ では $N_w = 136$、$\alpha_{12} = 16/136$、$\alpha_{16} = 8/136$ である。ゲスト化学ポテンシャルを $\mu_g$ とし、$\beta = 1/(RT)$ を用いて有効ゲストフガシティー $f_g^* = \kB T \exp(\beta \mu_g)$ を定義する。自由気相が存在しない状態でも、$f_g^*$ は水和物内部の $\mu_g$ を表す明確な内部変数である。単一ゲストのケージ自由エネルギー $f_i^\alpha(T)$ に対して Langmuir 定数は $C_i^\alpha(T) = (\kB T)^{-1} \exp[-\beta f_i^\alpha(T)]$ となる。vdWP 理論~\cite{vdwp1959} によれば、ケージ占有率 $\theta_i^\alpha$ と水和物中の水の化学ポテンシャル $\mu_w^\alpha$ は次式で与えられる。
 \begin{align}
@@ -162,7 +162,7 @@
   \frac{\Delta\mu_w^{\beta,\alpha - L}(T, P)}{RT} &= \frac{\Delta\mu_0^\alpha}{R T_0} - \int_{T_0}^{T} \frac{\Delta h_0^{\beta,\alpha - \mathrm{ice}} - \Delta h_{\mathrm{fus}} + \int_{T_0}^{T'} \Delta C_p^{\beta - L}(T'')\,\mathrm{d}T''}{R T'^2}\,\mathrm{d}T' + \frac{\Delta V_w^{\beta,\alpha - L} P}{RT}, \label{eq:dmu_L} \\
   \frac{\Delta\mu_w^{\beta,\alpha - \mathrm{ice}}(T, P)}{RT} &= \frac{\Delta\mu_0^\alpha}{R T_0} - \frac{\Delta h_0^{\beta,\alpha - \mathrm{ice}}}{R}\left(\frac{1}{T_0} - \frac{1}{T}\right) + \frac{\Delta V_w^{\beta,\alpha - \mathrm{ice}} P}{RT}, \label{eq:dmu_ice}
 \end{align}
-ここで $\Delta C_p^{\beta - L}(T) = a_{cp} + b_{cp}(T - T_0)$ である。$\Delta V_w^{\beta,\alpha - L} - \Delta V_w^{\beta,\alpha - \mathrm{ice}} = V_{\mathrm{ice}} - V_L = 1.6\,\mathrm{cm^3/mol}$ と $\Delta h_{\mathrm{fus}} = 6.008\,\mathrm{kJ/mol}$ は純水のみに依存するため、差 $\Delta\mu_w^{\beta,\alpha - L} - \Delta\mu_w^{\beta,\alpha - \mathrm{ice}} = \mu_w^{\mathrm{ice}} - \mu_w^L$ からは $\Delta\mu_0^\alpha$ と $\Delta h_0^{\beta,\alpha - \mathrm{ice}}$ が恒等的に相殺される。したがって式~\eqref{eq:auto_water} は構造非依存の単一の融点 $\Tice(P)$ で $\Ih$ と $\Lw$ を切り替える。$P = 50.0\,\mathrm{atm}$（$5.0663\,\mathrm{MPa}$）では $\Tice = 272.781\,\mathrm{K}$ となり、$273.15\,\mathrm{K}$ より $0.369\,\mathrm{K}$ 低い。
+ここで $\Delta C_p^{\beta - L}(T) = a_{cp} + b_{cp}(T - T_0)$ であり、式~\eqref{eq:dmu_ice} では $T_0$ 以下で標準的な Holder--Sloan 近似 $\Delta C_p^{\beta - \mathrm{ice}} \approx 0$ を採用している~\cite{holder1980,sloan2008}。$\Delta V_w^{\beta,\alpha - L} - \Delta V_w^{\beta,\alpha - \mathrm{ice}} = V_{\mathrm{ice}} - V_L = 1.6\,\mathrm{cm^3/mol}$ と $\Delta h_{\mathrm{fus}} = 6.008\,\mathrm{kJ/mol}$ は純水のみに依存するため、差 $\Delta\mu_w^{\beta,\alpha - L} - \Delta\mu_w^{\beta,\alpha - \mathrm{ice}} = \mu_w^{\mathrm{ice}} - \mu_w^L$ からは $\Delta\mu_0^\alpha$ と $\Delta h_0^{\beta,\alpha - \mathrm{ice}}$ が恒等的に相殺される。したがって式~\eqref{eq:auto_water} は構造非依存の単一の融点 $\Tice(P)$ で $\Ih$ と $\Lw$ を切り替える。$P = 50.0\,\mathrm{atm}$（$5.0663\,\mathrm{MPa}$）では $\Tice = 272.781\,\mathrm{K}$ となり、$273.15\,\mathrm{K}$ より $0.369\,\mathrm{K}$ 低い。
 
 相対的な水の化学ポテンシャル $\Phi^\alpha(T, P, \mathbf{f}) \equiv \mu_w^\alpha(T, P, \mathbf{f}) - \mu_w^W(T, P) = \Delta\mu_w^{\beta,\alpha - W}(T, P) + \Delta\mu_w^{H,\alpha}(T, \mathbf{f})$ を定義すると $\Phi^W \equiv 0$ である。また原点と平衡流体曲線 $\CF(T, P)$ に囲まれた領域（自由流体相が生じない領域）を $\DF(T, P)$ とおく。点 $\mathbf{f}$ が安定な単相水和物 $H_\alpha$ に対応するための必要十分条件は次式である。
 \begin{equation}
@@ -175,18 +175,26 @@
 \begin{itemize}
   \item \textbf{水リッチまたは氷リッチ境界（$W + H_\alpha$）}: 各極角レイ $(f_1, f_2) = (s\cos\theta, s\sin\theta)$ に沿って $\min(\Phi^{\sI}, \Phi^{\sII}) = 0$ を動径距離 $s_W(\theta)$ について解くと、氷または液相水に対して水和物を安定化する最小のゲストフガシティーが求まる。
   \item \textbf{流体リッチ境界（$H_\alpha + F$）}: $\CF(T, P)$ 上で $\Phi^\alpha \le 0$ かつ $\Phi^\alpha \le \Phi^{\alpha'}$ を満たす点が、炭化水素流体と平衡共存するときの最大充填状態を与える。
-  \item \textbf{二相構造共存（$\sI + \sII$）}: $\DF$ 内で $\Phi^{\sI}(\mathbf{f}) = \Phi^{\sII}(\mathbf{f}) \le 0$ を満たす点では、両構造の水およびゲストの化学ポテンシャルが等しい。この共存曲線上の各点 $\mathbf{f}^{\mathrm{I\text{-}II}}$ は式~\eqref{eq:bin_comp} により異なる 2 組成 $\mathbf{r}^{\sI}(\mathbf{f}^{\mathrm{I\text{-}II}})$ と $\mathbf{r}^{\sII}(\mathbf{f}^{\mathrm{I\text{-}II}})$ へ写像され、両者を結ぶ線分が厳密な $\sI + \sII$ タイラインとなる。
+  \item \textbf{二相構造共存（$\sI + \sII$）}: $\DF$ 内で $\Phi^{\sI}(\mathbf{f}) = \Phi^{\sII}(\mathbf{f}) \le 0$ を満たす点では、両構造の水およびゲストの化学ポテンシャルが等しい。この共存曲線上の各点 $\mathbf{f}^{\mathrm{I\text{-}II}}$ は式~\eqref{eq:bin_comp} により異なる 2 組成 $\mathbf{r}^{\sI}(\mathbf{f}^{\mathrm{I\text{-}II}})$ と $\mathbf{r}^{\sII}(\mathbf{f}^{\mathrm{I\text{-}II}})$ へ写像され、両者を結ぶ線分がモデル厳密な $\sI + \sII$ タイラインとなる。
   \item \textbf{三相構造転移}: $\sI + \sII$ 曲線の 2 つの端点は、水リッチ境界上（$\Phi^{\sI} = \Phi^{\sII} = 0$、すなわち $W + \sI + \sII$）と流体リッチ境界上（$\mathbf{f} \in \CF$、すなわち $\sI + \sII + F$）にある。温度を上げると両曲線は互いに近づき、四相不変点 $Q$（$W + \sI + \sII + F$）で出会う。
 \end{itemize}
 
-式~\eqref{eq:bin_hessian} はまた、固定角 $\theta = \arctan(f_2/f_1)$ に沿って $(f_1, f_2)$ 空間を水リッチ境界から流体リッチ境界へ動径方向に外向きへ動くときの $\sI$ と $\sII$ の相対安定性の変化を決める。このレイ上では両ゲストの化学ポテンシャルが等しく $\mathrm{d}\mu_1 = \mathrm{d}\mu_2 = RT\,\mathrm{d}\ln s$ だけ増加する。$\partial\Phi^\alpha/\partial\mu_k = -r_k^\alpha$ を用いると次式を得る。
+式~\eqref{eq:bin_hessian} はまた、水リッチ境界と流体リッチ境界の間で $\sI + \sII$ 共存曲線が $(f_1, f_2)$ 空間をどのように曲がるかを決定する。固定角 $\theta = \arctan(f_2/f_1)$ のレイ上では両ゲストの化学ポテンシャルが等しく増加するため（$\mathrm{d}\mu_1 = \mathrm{d}\mu_2 = RT\,\mathrm{d}\ln s$）、$\partial\Phi^\alpha/\partial\mu_k = -r_k^\alpha$ より次式を得る。
 \begin{equation}
   \left(\frac{\partial (\Phi^{\sII} - \Phi^{\sI})}{\partial \ln s}\right)_{T,P,\theta}
   = -RT \left[(r_1^{\sII} + r_2^{\sII}) - (r_1^{\sI} + r_2^{\sI})\right]
   = RT\left(r^{\sI} - r^{\sII}\right).
   \label{eq:gd_loading}
 \end{equation}
-式~\eqref{eq:gd_loading} の物理的意味は、圧力を上げると密度の高い相が有利になるというクラウジウス--クラペイロンの規則と同じである。ここでは、ゲストの化学ポテンシャルを上げると、水 1 分子あたりより多くのゲスト分子を収容する結晶構造が有利になる。$r^{\sI} > r^{\sII}$ のときは $s$ を大きくすると $\Phi^{\sII} - \Phi^{\sI}$ がより正になり、$\sII$ に対して $\sI$ が安定化される。逆に高いケージ占有率で $r^{\sII} > r^{\sI}$ となれば、$s$ を大きくすると $\sI$ に対して $\sII$ が安定化される。
+圧力を上げると密度の高い相が有利になるクラウジウス--クラペイロン則と同様に、$f_2/f_1$ 固定でゲストの化学ポテンシャルを上げると、水 1 分子あたりより多くのゲスト分子を収容する構造が有利になる。さらに直接的に、定温・定圧の $\sI + \sII$ 共存曲線 $\Phi^{\sI}(T, P, \mu_1, \mu_2) = \Phi^{\sII}(T, P, \mu_1, \mu_2)$ に沿って $\mathrm{d}(\Phi^{\sII} - \Phi^{\sI}) = -(r_1^{\sII} - r_1^{\sI})\,\mathrm{d}\mu_1 - (r_2^{\sII} - r_2^{\sI})\,\mathrm{d}\mu_2 = 0$ とおくと、厳密な 2 次元クラペイロン勾配
+\begin{equation}
+  \left(\frac{\partial \ln f_2}{\partial \ln f_1}\right)_{T,P,\mathrm{I\text{-}II}}
+  = -\frac{r_1^{\sII} - r_1^{\sI}}{r_2^{\sII} - r_2^{\sI}}, \qquad
+  \left(\frac{\partial \ln(f_2/f_1)}{\partial \ln f_1}\right)_{T,P,\mathrm{I\text{-}II}}
+  = \frac{r^{\sI} - r^{\sII}}{r_2^{\sII} - r_2^{\sI}}
+  \label{eq:clapeyron_2d}
+\end{equation}
+が得られる。式~\eqref{eq:clapeyron_2d} は、$\sI + \sII$ 共存曲線に沿ってフガシティー比 $f_2/f_1$ がどちら向きに曲がるかが、全充填比の差 $r^{\sI} - r^{\sII}$ と成分 2 の分配差 $r_2^{\sII} - r_2^{\sI}$ の双方によって決まることを示している。なお、個々のケージ占有率 $\theta_{i,k}^\alpha$ は $f_2/f_1$ だけでなく全充填量 $s$ にも依存するため、水リッチ端点と流体リッチ端点の間の水和物組成 $z_2$ のシフトには、式~\eqref{eq:clapeyron_2d} による $f_2/f_1$ の変化と大小ケージの飽和速度差の双方が寄与する。
 
 \subsection{2 成分流体境界 \texorpdfstring{$\CF(T, P)$}{C\_F(T, P)} と気液相分離}
 \label{sec:theory_eos}
@@ -232,13 +240,16 @@ $(T, P)$ が炭化水素混合物の気液共存領域（$V + \LHC$）内にあ�
 \end{equation}
 （$R_{\min} = \min_m R_{i,m}$）で与えられる。式~\eqref{eq:cage_fe} は 500 点格子上で指数計算の前に最小値 $w_{\min} = \min_r w_i(r)$ を括り出して数値積分するため、小ケージから立体排除される $\mathrm{C_3H_8}$ などのゲストでもオーバーフローやアンダーフローを起こさない。
 
-第~\ref{sec:single}--\ref{sec:ch4_c3h8} 節の主結果には 1-shell Kihara 基準（\textbf{Model~A}）を用い、第~\ref{sec:sensitivity} 節で 2 つの独立なモデル（\textbf{Model~B} および \textbf{Model~C}）において 3D トポロジーが保存されるかを検証する。
+第~\ref{sec:single}--\ref{sec:ch4_c3h8} 節の主結果には 1-shell Kihara 基準（\textbf{Model~A}）を用い、第~\ref{sec:sensitivity} 節で 2 つの別セルポテンシャル・パラメータ化（\textbf{Model~B} および \textbf{Model~C}）と連続パラメータ掃引に対する 3D トポロジーの応答を検証する。なお、3 モデルはいずれも vdWP の基本近似（剛体または弱摂動のホスト格子、単一ケージ占有、球面平均セルポテンシャル、ゲスト間相互作用無視）を共有している点に留意する。
 \begin{itemize}
-  \item \textbf{Model~A（1-shell Kihara）}: $\sI$・$\sII$ について Parrish--Prausnitz（1972）~\cite{parrish1972} の空格子パラメータと 1-shell 空洞半径を用い、$\mathrm{CH_4}$ と $\mathrm{C_3H_8}$ にも 1972 年の Kihara パラメータ~\cite{parrish1972} を用いる。1972 年の原 $\mathrm{C_2H_6}$ パラメータは大きい $5^{12}6^4$ ケージにおける $\mathrm{C_2H_6}$ の安定化を過小評価して実験の $\mathrm{CH_4} + \mathrm{C_2H_6}$ $\sI \to \sII \to \sI$ 転移を再現できないため~\cite{ballard2000a}、$\mathrm{C_2H_6}$ には調整した 1-shell パラメータ（\texttt{ETHANE\_SII}: $\sigma = 3.3400\,\text{\AA}$、$\varepsilon/\kB = 179.62\,\mathrm{K}$）を用いる。この組は純 $\mathrm{C_2H_6}$ の解離圧 $P_{\mathrm{diss}}(273.15\,\mathrm{K}) = 0.488\,\mathrm{MPa}$ と実験の $\sII$ 組成範囲~\cite{subramanian2000a,subramanian2000b} の両方を再現する。
-  \item \textbf{Model~B（パラメータ調整を行わない 3-shell Kihara）}: GenIce~\cite{matsumoto2018genice} の \texttt{CS1}（$a_0 = 12.03\,\text{\AA}$）と \texttt{CS2}（$a_0 = 17.31\,\text{\AA}$）から抽出した結晶学的第 1--3 水酸素殻（1 ケージあたり $64$--$98$ 水分子）を用いる。これらに Sloan--Koh~\cite{sloan2008}・Ballard--Sloan~\cite{ballard2002} の無修正 Kihara パラメータと、TIP4P/Ice 空格子自由エネルギー差 $\Delta\mu_0^{\sI} - \Delta\mu_0^{\sII} = 0.0811\,\mathrm{kJ/mol}$~\cite{matsumoto2022}（CSMGem の $0.0897\,\mathrm{kJ/mol}$~\cite{ballard2002} に近い）を組み合わせる。Model~B ではゲストパラメータの調整を一切行わない。
-  \item \textbf{Model~C（純 12--6 LJ、$a = 0$）}: ハードコア半径を $a = 0$ とし、Matsumoto・Tanaka~\cite{matsumoto2022} の 1-shell TIP4P/Ice 空洞半径（$R_{12} = 3.904\,\text{\AA}$、$R_{14} = 4.228\,\text{\AA}$、$R_{16} = 4.651\,\text{\AA}$）と空格子差を用いる。
+  \item \textbf{Model~A（1-shell Kihara）}: $\sI$・$\sII$ について Parrish--Prausnitz（1972）~\cite{parrish1972} の空格子パラメータと 1-shell 空洞半径を用い、$\mathrm{CH_4}$ と $\mathrm{C_3H_8}$ にも 1972 年の Kihara パラメータ~\cite{parrish1972} を用いる。1972 年の原 $\mathrm{C_2H_6}$ パラメータは大きい $5^{12}6^4$ ケージにおける $\mathrm{C_2H_6}$ の安定化を過小評価して実験の $\mathrm{CH_4} + \mathrm{C_2H_6}$ $\sI \to \sII \to \sI$ 転移を再現できないため~\cite{ballard2000a}、$\mathrm{C_2H_6}$ には純 $\mathrm{C_2H_6}$ 解離圧 $P_{\mathrm{diss}}(273.15\,\mathrm{K}) = 0.488\,\mathrm{MPa}$ と実験の $\sII$ 組成範囲~\cite{subramanian2000a,subramanian2000b} の両方を再現するよう調整した 1-shell パラメータ（\texttt{ETHANE\_SII}: $\sigma = 3.3400\,\text{\AA}$、$\varepsilon/\kB = 179.62\,\mathrm{K}$）を用いる。
+  \item \textbf{Model~B（ゲスト再調整なしのハイブリッド 3-shell Kihara）}: GenIce~\cite{matsumoto2018genice} の \texttt{CS1}（$a_0 = 12.03\,\text{\AA}$）と \texttt{CS2}（$a_0 = 17.31\,\text{\AA}$）から抽出した結晶学的第 1--3 水酸素殻（1 ケージあたり $64$--$98$ 水分子）に、Sloan--Koh~\cite{sloan2008}・Ballard--Sloan~\cite{ballard2002} の無修正 Kihara パラメータと TIP4P/Ice 空格子自由エネルギー差 $\Delta\mu_0^{\sI} - \Delta\mu_0^{\sII} = 0.0811\,\mathrm{kJ/mol}$~\cite{matsumoto2022} を組み合わせる（$\sI$ 基準は Holder--Sloan の $\Delta\mu_0^{\sI} = 1.297\,\mathrm{kJ/mol}$、$\Delta h_0^{\beta,\sI-\mathrm{ice}} = 1.389\,\mathrm{kJ/mol}$ とし、$T_0$ で $\sI/\sII$ 間の空格子エントロピー差がゼロになるよう $\Delta h_0^{\sI} - \Delta h_0^{\sII}$ にも同じ $0.0811\,\mathrm{kJ/mol}$ を与えた）。Model~B は異なる出典の要素をゲスト再調整なしで組み合わせたハイブリッド構成であるため、純成分解離圧に一定のずれを伴う（第~\ref{sec:sensitivity} 節）が、高精度な予測相関式ではなく非再調整 multi-shell 比較モデルとして位置づける。
+  \item \textbf{Model~C（純 12--6 LJ、$a = 0$）}: ハードコア半径を $a = 0$ とし、Matsumoto・Tanaka~\cite{matsumoto2022} の 1-shell TIP4P/Ice 平均空洞半径（$R_{12} = 3.988\,\text{\AA}$、$R_{14} = 4.331\,\text{\AA}$、$R_{16} = 4.587\,\text{\AA}$）と空格子差 $0.0811\,\mathrm{kJ/mol}$（$\sI$ 基準は PP72 の $\Delta\mu_0^{\sI} = 1.264\,\mathrm{kJ/mol}$、$\Delta h_0^{\beta,\sI-\mathrm{ice}} = 1.150\,\mathrm{kJ/mol}$）を用いる。$\mathrm{CH_4}$（$\sigma = 3.4484\,\text{\AA}$）と $\mathrm{C_2H_6}$ の $\varepsilon/\kB$ は純ガス $P_{\mathrm{diss}}(273.15\,\mathrm{K})$ に合わせ、$\sigma_{\mathrm{C_2H_6}} = 3.8400\,\text{\AA}$ は第~\ref{sec:sensitivity} 節で明示的に示す再帰転移領域内から選定した。
 \end{itemize}
 全構造・ゲストパラメータを表~\ref{tab:structures} および表~\ref{tab:guests} に示す。
+
+\paragraph{数値計算手続き。}
+動径ケージ積分［式~\eqref{eq:cage_fe}］には 500 点の台形公式を用いる。2 成分流体 VLE の下凸包［式~\eqref{eq:g_fluid}］は、一様 200 点と両端の $10^{-5}$ までの対数 35 点を合わせた複合 $y_2$ 格子上で評価する。三相分解温度は $n_y = 141$--$201$ 組成点上で Brent 法（\texttt{xtol} $= 10^{-8}\,\mathrm{K}$、\texttt{rtol} $= 10^{-9}$）により求め、水リッチ動径境界 $s_W(\theta)$ は $n_\theta = 180$--$300$ 本の極角レイ上で Brent 法（\texttt{xtol} $= 10^{-6}\,\mathrm{Pa}$、\texttt{rtol} $= 10^{-11}$）で解く。三相構造転移頂点（$W + \sI + \sII$ および $\sI + \sII + F$）は粗い角度格子から拾うのではなく極角 $\theta$ に関する厳密な 1 次元 Brent 求根で精密化しており、初期走査格子を $n_\theta = 180, 360, 720$ と増やしても $270\,\mathrm{K}$ の低エタン側転移座標および窓幅（$\Delta z_2 = 0.001560$）は小数第 6 位まで完全に不変であることを確認している。
 
 \begin{table}[!htbp]
 \centering
@@ -255,8 +266,8 @@ A (PP72) & $\sII$ & 136 & $16\times(3.91, 20),\; 8\times(4.73, 28)$ & 0.8838 & 0
 B (3-shell) & $\sI$  & 46  & GenIce \texttt{CS1} (3 shells) & 1.2970 & 1.3890 & 4.6 \\
 B (3-shell) & $\sII$ & 136 & GenIce \texttt{CS2} (3 shells) & 1.2159 & 1.3079 & 5.0 \\
 \midrule
-C (Pure LJ) & $\sI$  & 46  & $2\times(3.904, 20),\; 6\times(4.228, 24)$ & 1.2640 & 1.1500 & 4.6 \\
-C (Pure LJ) & $\sII$ & 136 & $16\times(3.904, 20),\; 8\times(4.651, 28)$ & 1.1829 & 1.0689 & 5.0 \\
+C (Pure LJ) & $\sI$  & 46  & $2\times(3.988, 20),\; 6\times(4.331, 24)$ & 1.2640 & 1.1500 & 4.6 \\
+C (Pure LJ) & $\sII$ & 136 & $16\times(3.988, 20),\; 8\times(4.587, 28)$ & 1.1829 & 1.0689 & 5.0 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -311,18 +322,18 @@ C (Pure LJ)     & $\mathrm{C_2H_6}$ & 0.0    & 3.8400 & 171.68 \\
 \caption{単成分 $\mathrm{CH_4}$（$\sI$）水和物の $P = 50.0\,\mathrm{atm}$ における代表共存境界状態（Model~A、PR-EOS、$\Tice = 272.781\,\mathrm{K}$、$\Tdiss = 279.584\,\mathrm{K}$）。}
 \label{tab:ch4_single}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{ccccccccc}
+\begin{tabular}{ccccccccccc}
 \toprule
-$T$ [K] & 水相 $W$ & $f_{\min}$ [MPa] & $f_V$ [MPa] & $\theta_{12}^{\min}$ & $r_{\min}$ ($n_H^{\max}$) & $\theta_{12}^{\max}$ & $r_{\max}$ ($n_H^{\min}$) & $\Delta r = r_{\max}-r_{\min}$ \\
+$T$ [K] & 水相 $W$ & $f_{\min}$ [MPa] & $f_V$ [MPa] & $\theta_{12}^{\min}$ & $\theta_{14}^{\min}$ & $r_{\min}$ ($n_H^{\max}$) & $\theta_{12}^{\max}$ & $\theta_{14}^{\max}$ & $r_{\max}$ ($n_H^{\min}$) & $\Delta r = r_{\max}-r_{\min}$ \\
 \midrule
-250.00 & $\Ih$ & 1.1887 & 4.1746 & 0.9022 & 0.16704 (5.987) & 0.9701 & 0.17185 (5.819) & 0.00481 \\
-260.00 & $\Ih$ & 1.6618 & 4.2731 & 0.8902 & 0.16616 (6.018) & 0.9542 & 0.17075 (5.857) & 0.00459 \\
-270.00 & $\Ih$ & 2.2652 & 4.3591 & 0.8778 & 0.16526 (6.051) & 0.9326 & 0.16922 (5.909) & 0.00396 \\
-272.78 & $\Ih/\Lw$ & 2.4589 & 4.3812 & 0.8744 & 0.16500 (6.061) & 0.9254 & 0.16871 (5.927) & 0.00371 \\
-273.15 & $\Lw$ & 2.5399 & 4.3840 & 0.8763 & 0.16514 (6.055) & 0.9244 & 0.16864 (5.930) & 0.00350 \\
-276.00 & $\Lw$ & 3.2561 & 4.4057 & 0.8901 & 0.16616 (6.018) & 0.9165 & 0.16806 (5.950) & 0.00191 \\
-278.00 & $\Lw$ & 3.8694 & 4.4204 & 0.8990 & 0.16680 (5.995) & 0.9104 & 0.16764 (5.965) & 0.00083 \\
-279.58 & $\Lw$ & 4.4318 & 4.4318 & 0.9055 & 0.16728 (5.978) & 0.9055 & 0.16728 (5.978) & 0.00000 \\
+250.00 & $\Ih$ & 1.1887 & 4.1746 & 0.9022 & 0.9799 & 0.16704 (5.987) & 0.9701 & 0.9942 & 0.17185 (5.819) & 0.00481 \\
+260.00 & $\Ih$ & 1.6618 & 4.2731 & 0.8902 & 0.9772 & 0.16616 (6.018) & 0.9542 & 0.9910 & 0.17075 (5.857) & 0.00459 \\
+270.00 & $\Ih$ & 2.2652 & 4.3591 & 0.8778 & 0.9744 & 0.16526 (6.051) & 0.9326 & 0.9865 & 0.16922 (5.909) & 0.00396 \\
+272.78 & $\Ih/\Lw$ & 2.4589 & 4.3812 & 0.8744 & 0.9735 & 0.16500 (6.061) & 0.9254 & 0.9850 & 0.16871 (5.927) & 0.00371 \\
+273.15 & $\Lw$ & 2.5399 & 4.3840 & 0.8763 & 0.9740 & 0.16514 (6.055) & 0.9244 & 0.9848 & 0.16864 (5.930) & 0.00350 \\
+276.00 & $\Lw$ & 3.2561 & 4.4057 & 0.8901 & 0.9772 & 0.16616 (6.018) & 0.9164 & 0.9830 & 0.16806 (5.950) & 0.00191 \\
+278.00 & $\Lw$ & 3.8694 & 4.4204 & 0.8990 & 0.9792 & 0.16680 (5.995) & 0.9104 & 0.9817 & 0.16764 (5.965) & 0.00083 \\
+279.58 & $\Lw$ & 4.4318 & 4.4318 & 0.9055 & 0.9806 & 0.16728 (5.978) & 0.9055 & 0.9806 & 0.16728 (5.978) & 0.00000 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -339,10 +350,10 @@ Tanaka ら~\cite{tanaka2018a} とよく一致する 2 つの物理的特徴が�
 
 図~\ref{fig:c2_2d} に、$P = 50.0\,\mathrm{atm}$（Model~A、PR-EOS）における $\mathrm{CH_4} + \mathrm{C_2H_6} + \mathrm{H_2O}$ 系の 2D 相挙動を示す。三相分解図［図~\ref{fig:c2_2d}(a)］では、純 $\mathrm{CH_4}$ が $\sI$ を形成し（$\Tdiss = 279.58\,\mathrm{K}$ 対準安定 $\sII$ の $279.15\,\mathrm{K}$）、純 $\mathrm{C_2H_6}$ も $\sI$ を形成する（$\Tdiss = 287.29\,\mathrm{K}$ 対 $\sII$ の $273.91\,\mathrm{K}$）。中間組成では、$\mathrm{C_2H_6}$ が $\sII$ の大きい $5^{12}6^4$ ケージによく適合し、$\mathrm{CH_4}$ が豊富な $5^{12}$ 小ケージ（水 1 分子あたり $16/136$）を占有するため、$\sII$ の方が $\sI$ より安定になる。この中間 $\sII$ 領域は 2 つの四相不変点（$\Lw + \sI + \sII + F$）で区切られる：
 \begin{itemize}
-  \item $Q_1$（$\sI \to \sII$）: $y_2 = 0.00436$、$T = 279.81\,\mathrm{K}$。水和物組成は $\sI$（$r_1 = 0.1634, r_2 = 0.0039, z_2 = 0.0232$）から $\sII$（$r_1 = 0.1512, r_2 = 0.0091, z_2 = 0.0567$）へジャンプする。
-  \item $Q_2$（$\sII \to \sI$）: $y_2 = 0.27975$、$T = 287.00\,\mathrm{K}$。水和物組成は $\sII$（$r_1 = 0.0982, r_2 = 0.0546, z_2 = 0.3575$）から再び $\sI$（$r_1 = 0.0752, r_2 = 0.0905, z_2 = 0.5462$）へジャンプする。
+  \item $Q_1$（$\sI \to \sII$）: $y_2 = 0.0044$、$T = 279.81\,\mathrm{K}$。水和物組成は $\sI$（$r_1 = 0.1634, r_2 = 0.0039, z_2 = 0.023$）から $\sII$（$r_1 = 0.1512, r_2 = 0.0091, z_2 = 0.057$）へジャンプする。
+  \item $Q_2$（$\sII \to \sI$）: $y_2 = 0.280$、$T = 287.00\,\mathrm{K}$。水和物組成は $\sII$（$r_1 = 0.0982, r_2 = 0.0546, z_2 = 0.358$）から再び $\sI$（$r_1 = 0.0752, r_2 = 0.0905, z_2 = 0.546$）へジャンプする。
 \end{itemize}
-高エタン側の $\sI$ 枝では、少量の $\mathrm{CH_4}$ が純 $\mathrm{C_2H_6}$ でほぼ空になる $5^{12}$ ケージを埋めるため、$\Tdiss(y_2)$ は $y_2 \approx 0.80$ 付近で幅広い最大値 $290.10\,\mathrm{K}$ に達する。
+高エタン側の $\sI$ 枝では、少量の $\mathrm{CH_4}$ が純 $\mathrm{C_2H_6}$ でほぼ空になる $5^{12}$ ケージを埋めるため、$\Tdiss(y_2)$ は $y_2 \approx 0.770$ 付近で滑らかな気相枝極大 $290.10\,\mathrm{K}$（$z_2 = 0.769, r = 0.1576$）に達する（この極大は炭化水素凝縮が起こらない $100\,\mathrm{atm}$ 超臨界条件や理想気体条件でも維持される）。$50.0\,\mathrm{atm}$ ではそのすぐ右側で流体が残存気液共存ドーム（$y_2 \in [0.795, 0.870]$）に入るため、曲線は $T = 290.09\,\mathrm{K}$ の短い水平四相プラトー（$\Lw + \sI + V + \LHC$）へと切り取られ、単一の固定水和物組成（$z_2 = 0.7785, r = 0.1568$）へ写像される。準安定 $\sII$ 枝上の対応する四相 VLE プラトーは $285.1\,\mathrm{K}$・$y_2 \in [0.728, 0.837]$ により明瞭に現れており［図~\ref{fig:c2_2d}(a) の橙破線］、第~\ref{sec:ch4_c3h8} 節で扱う $\mathrm{CH_4} + \mathrm{C_3H_8}$ 系の広い凝縮プラトーの先駆けとなっている。
 
 \begin{figure}[!htbp]
   \centering
@@ -365,29 +376,29 @@ $T = 250\,\mathrm{K}$ から $\Tice(P) = 272.78\,\mathrm{K}$ を経て $T_{\max}
   \label{fig:c2_3d}
 \end{figure}
 
-この 3D 相図は密閉系実験における $\sI + \sII$ 共存の意味を明確にする。従来の $(P, T, y_2)$ 図では固定圧力下で $\sI$ と $\sII$ が 1 点で接しているように見えるため、$\sI + \sII$ 共存は転移途中の速度論的中間状態にすぎないと思われがちである。しかし水和物組成空間では、両構造は広い平衡 $\sI + \sII$ 共存体積（図~\ref{fig:c2_3d} の灰色領域）で隔てられている。高エタン側では、この共存領域は $Q_2$ において $z_2 = 0.36$〜$0.55$（幅 $\Delta z_2 = 0.19$）にわたり、$\Tice(P)$ の水リッチ側では $z_2 = 0.45$〜$0.67$（幅 $\Delta z_2 = 0.22$）へ広がる。密閉容器内の全体組成がいずれかの灰色体積内にあるとき（例えば $278\,\mathrm{K}$ で $z_2 \approx 0.45$、$r \approx 0.15$）、$\sI$ と $\sII$ の二相共存が真の平衡状態である。
+この 3D 相図は密閉系実験における $\sI + \sII$ 共存の意味を明確にする。従来の $(P, T, y_2)$ 図では固定圧力下で $\sI$ と $\sII$ が 1 点で接しているように見えるため、$\sI + \sII$ 共存は転移途中の速度論的中間状態にすぎないと思われがちである。しかし水和物組成空間では、両構造は広い平衡 $\sI + \sII$ 共存体積（図~\ref{fig:c2_3d} の灰色領域）で隔てられている。高エタン側では、この共存領域は $Q_2$ において $z_2 = 0.36$〜$0.55$（幅 $\Delta z_2 = 0.19$）にわたり、$\Tice(P)$ の水リッチ側では $z_2 = 0.45$〜$0.67$（幅 $\Delta z_2 = 0.22$）へ広がる。密閉容器内の全体組成がいずれかの灰色体積内にあるとき（例えば $278\,\mathrm{K}$ で $z_2 \approx 0.45$、$r \approx 0.15$）、$\sI$ と $\sII$ の二相共存が熱力学的平衡状態である（ただし実際の実験室系では、平衡外で核生成障壁や速度論的トラップが付加的に関与し得る）。
 
-\subsection{\texorpdfstring{$(T, P, z_2)$}{(T, P, z\_2)} 固定でゲスト/水比によって駆動される構造転移}
+\subsection{\texorpdfstring{$(T, P, z_2)$}{(T, P, z\_2)} 固定における充填量に伴う \texorpdfstring{$\sI/\sII$}{sI/sII} 境界シフト}
 \label{sec:c2_split}
 
-図~\ref{fig:c2_2d}(b) では、2 本の $\sI + \sII$ 共存曲線（黒破線）のいずれも、フガシティー比 $f_2/f_1$ が一定となる原点 $(0, 0)$ を通る直線には沿っていない。上側の黒破線では、水リッチ端点 $(1.24, 0.43)\,\mathrm{MPa}$（緑四角）で $f_2/f_1 = 0.344$ であった比が、流体リッチ端点 $(3.34, 0.79)\,\mathrm{MPa}$（赤三角）では $f_2/f_1 = 0.235$ へ減少し、原点から引いた $f_2/f_1$ 一定の灰色点線より明確に下側へ外れている。$f_2 \approx 0.01\,\mathrm{MPa}$ 付近にある下側の黒破線でも、比は $(3.79, 0.0104)\,\mathrm{MPa}$ の $f_2/f_1 = 0.0027$ から $(4.40, 0.0149)\,\mathrm{MPa}$ の $0.0034$ へ増加している。このように両曲線上で $f_2/f_1$ が変化するため、$\sI$ と $\sII$ が共存する水和物組成 $z_2$ は水リッチ側と流体リッチ側で異なる。
+図~\ref{fig:c2_2d}(b) では、2 本の $\sI + \sII$ 共存曲線（黒破線）のいずれも、フガシティー比 $f_2/f_1$ が一定となる原点 $(0, 0)$ を通る直線には沿っていない。両曲線の曲がる向きは 2 次元クラペイロン関係式~\eqref{eq:clapeyron_2d} によって決まる。上側の黒破線（$Q_2$ 枝）では、$\sI$ の方が $\sII$ よりエタンに富み（$r_2^{\sII} - r_2^{\sI} < 0$）かつ全ゲスト/水比も大きい（$r^{\sI} - r^{\sII} > 0$）ため、式~\eqref{eq:clapeyron_2d} は $\partial\ln(f_2/f_1)/\partial\ln f_1 < 0$ を与える。実際、$f_2/f_1$ は水リッチ端点 $(1.24, 0.43)\,\mathrm{MPa}$（緑四角）の $0.344$ から流体リッチ端点 $(3.34, 0.79)\,\mathrm{MPa}$（赤三角）の $0.235$ へ減少し、$f_2/f_1$ 一定の灰色点線の下側へ曲がる。逆に $f_2 \approx 0.01\,\mathrm{MPa}$ 付近の下側の黒破線（$Q_1$ 枝）では、$\sII$ の方がエタンに富む（$r_2^{\sII} - r_2^{\sI} > 0$）一方で Model~A では依然として $r^{\sI} - r^{\sII} > 0$ が成り立つため、式~\eqref{eq:clapeyron_2d} より $\partial\ln(f_2/f_1)/\partial\ln f_1 > 0$ となり、$f_2/f_1$ は $(3.79, 0.0104)\,\mathrm{MPa}$ の $0.0027$ から $(4.40, 0.0149)\,\mathrm{MPa}$ の $0.0034$ へ増加する。充填量増加に伴う大小ケージの飽和速度差とあわせ、これらの共存曲線勾配によって水リッチ端点と流体リッチ端点で異なる水和物組成 $z_2$ が生じる。
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig4_water_ratio_transition.pdf}
-  \caption{$50.0\,\mathrm{atm}$ の $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系における水リッチ（$W + \sI + \sII$、緑破線）および流体リッチ（$\sI + \sII + F$、赤実線）三相転移境界の分離と、$r$ による構造転移。(a) $(z_2, T)$ 座標の低エタン側ギャップ（$Q_1$）：$\Tice(P)$ 以下では $z_2^* = 0.0255$ 付近で両ギャップが完全に分離する。(b) 高エタン側ギャップ（$Q_2$）：両境界間に $\Delta z_2 \approx 0.11$--$0.14$ のシフトがあり、$W + \sI + \sII$ 上に $\Tice(P)$ での屈曲が現れる。(c) 低エタン側ギャップ付近を拡大した $T = 270\,\mathrm{K}$ の等温 $(z_2, r)$ 断面：$z_2^* = 0.0255$ 固定で垂直矢印に沿って全ゲスト/水比 $r$ のみを増やすと、平衡系列 $\Ih + \sII \to \sII \to \sI + \sII \to \sI \to \sI + V$ が駆動される。}
+  \caption{$50.0\,\mathrm{atm}$ の $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系（Model~A）における水リッチ（$W + \sI + \sII$、緑破線）および流体リッチ（$\sI + \sII + F$、赤実線）三相転移境界の分離と、充填量に伴う $z_2$ シフト。(a) $(z_2, T)$ 座標の低エタン側ギャップ（$Q_1$）：$\Tice(P)$ 以下では $z_2^* = 0.0255$ 付近に狭くモデル依存の非重複窓が開く。(b) 高エタン側ギャップ（$Q_2$）：両境界間に頑健で大きい $\Delta z_2 \approx 0.11$--$0.14$ のシフトがあり、$W + \sI + \sII$ 上に $\Tice(P)$ での屈曲が現れる。(c) 低エタン側ギャップ付近を拡大した $T = 270\,\mathrm{K}$ の等温 $(z_2, r)$ 断面：Model~A 内では $z_2^* = 0.0255$ 固定で垂直矢印に沿って $r$ を増やすと $\Ih + \sII \to \sII \to \sI + \sII \to \sI \to \sI + V$ をたどる。}
   \label{fig:c2_split}
 \end{figure}
 
-図~\ref{fig:c2_split} は $Q_1, Q_2$ より低温での両三相境界の推移を示し、表~\ref{tab:ridge_split} に代表座標を挙げる。ここから 2 つの物理的効果が現れる。
+図~\ref{fig:c2_split} は $Q_1, Q_2$ より低温での両三相境界の推移を示し、表~\ref{tab:ridge_split} に代表座標を挙げる。ここから頑健性の度合いが大きく異なる 2 つの物理的効果が現れる。
 
-第 1 に、水リッチ境界（$W + \sI + \sII$）から流体リッチ境界（$\sI + \sII + F$）へ移ると、低エタン側ギャップ（$Q_1$）は高い $z_2$ 側へ（$270\,\mathrm{K}$ で $[0.0089, 0.0248]$ から $[0.0264, 0.0645]$ へ）、高エタン側ギャップ（$Q_2$）は低い $z_2$ 側へ（$272.78\,\mathrm{K}$ で $[0.4456, 0.6682]$ から $[0.3384, 0.5316]$ へ）移動する。すなわち、ゲストの化学ポテンシャルを上げると $\sII$ 安定領域は両側から狭められる。この理由は式~\eqref{eq:gd_loading} で説明できる。両ギャップ上のどの共存点でも $\sI$ は $\sII$ より高い全ゲスト/水比をもつ（$\Tice$ において $Q_1$ 側で $r^{\sI} = 0.1652$ 対 $r^{\sII} = 0.1553$、$Q_2$ 側で $0.1561$ 対 $0.1265$）。これは $\sI$ が中程度のフガシティーでもほぼ満杯になる大ケージを多くもつためである（$6/46 = 0.1304$ 対 $8/136 = 0.0588$）。したがって $s$ を大きくすると常に $\sII$ に対して $\sI$ が安定化される。
+第 1 に、そして最も頑健な結果として、高エタン側（$Q_2$）で水リッチ境界（$W + \sI + \sII$）から流体リッチ境界（$\sI + \sII + F$）へ移ると、$\sI + \sII$ 共存ギャップが低 $z_2$ 側へ大きくシフトする［図~\ref{fig:c2_split}(b)］。$\Tice = 272.78\,\mathrm{K}$ では水リッチ側の $z_2 \in [0.446, 0.668]$ から流体リッチ側の $[0.338, 0.532]$ へ移動する（$\Delta z_2 \approx 0.11$--$0.14$）。この枝では $\sI$ が中程度のエタンフガシティーでもほぼ満杯になる大ケージを多くもつ（$6/46 = 0.1304$ 対 $8/136 = 0.0588$）ため、$\sI$ の全ゲスト/水比が $\sII$ を大きく上回る（$\Tice$ で $r^{\sI} = 0.1561$ 対 $r^{\sII} = 0.1265$）。式~\eqref{eq:gd_loading}・\eqref{eq:clapeyron_2d} により、高エタン側では検証したすべてのモデルと圧力で充填量の増加が $\sII$ に対して $\sI$ を安定化する。その結果、$z_2 \in (0.34, 0.44)$ 固定で全ゲスト/水比 $r$ のみを増やすと単相 $\sII$ が二相 $\sI + \sII$ へ、$z_2 \in (0.54, 0.66)$ 固定では二相 $\sI + \sII$ が単相 $\sI$ へ転換する。$\Tice(P)$ で屈曲するのは水リッチ境界（$W + \sI + \sII$）のみであり、流体リッチ境界（$\sI + \sII + F$）は $\Tice(P)$ を滑らかに通過する。
 
-第 2 に、$\Tice(P)$ 以下の低エタン側では、このシフトが十分に大きいため氷リッチ側ギャップ（$270\,\mathrm{K}$ で $z_2 \in [0.0089, 0.0248]$）と流体リッチ側ギャップ（$z_2 \in [0.0264, 0.0645]$）が $z_2$ で重ならず、$z_2^* = 0.0255$ 付近に細い隙間が開く［図~\ref{fig:c2_split}(a) の白色領域］。$T = 270\,\mathrm{K}$、$P = 50\,\mathrm{atm}$、ゲスト分率 $z_2^* = 0.0255$ を固定した密閉セルで、全体のゲスト/水比 $r$ のみを増やす操作を考える［図~\ref{fig:c2_split}(c) の垂直矢印］。低い $r$（氷過剰）では系は $\Ih + \sII$ にあり、次いで純粋な単相 $\sII$ に入る。さらに $r$ を増やすと斜めの $\sI + \sII$ タイライン帯を横切り、純粋な単相 $\sI$ を経て最終的に $\sI + V$（ガス過剰）に至る：
+第 2 に、同じ機構のより繊細な極限的帰結として、Model~A の低エタン側（$Q_1$）では $\Tice(P)$ 以下で高 $z_2$ 側へのシフト（$270\,\mathrm{K}$ で $[0.009, 0.025]$ から $[0.026, 0.065]$）がギャップ幅自体をわずかに上回り、$z_2^* = 0.0255$ 付近に幅 $\Delta z_2 = 0.0016$ の細い非重複帯が開く［図~\ref{fig:c2_split}(a) の白色領域；$n_\theta = 180$--$720$ にわたり小数第 6 位まで収束］。Model~A において $T = 270\,\mathrm{K}$、$P = 50\,\mathrm{atm}$、$z_2^* = 0.0255$ 固定で $r$ のみを増やすと［図~\ref{fig:c2_split}(c) の垂直矢印］、単相から単相への完全な平衡系列
 \begin{equation}
-  \Ih + \sII \;\longrightarrow\; \sII \;\longrightarrow\; \sI + \sII \;\longrightarrow\; \sI \;\longrightarrow\; \sI + V.
+  \Ih + \sII \;\longrightarrow\; \sII \;\longrightarrow\; \sI + \sII \;\longrightarrow\; \sI \;\longrightarrow\; \sI + V
 \end{equation}
-したがって、同一の温度・圧力・$\mathrm{CH_4}/\mathrm{C_2H_6}$ 比であっても、氷リッチな混合物は平衡 $\sII$ 水和物を形成し、ガスリッチな混合物は平衡 $\sI$ 水和物を形成する。高エタン側［図~\ref{fig:c2_split}(b)］でも同様に、$z_2 \in (0.34, 0.44)$ 固定で $r$ を増やすと $\sII \to \sI + \sII$ が、$z_2 \in (0.54, 0.66)$ 固定では $\sI + \sII \to \sI$ が起こる。$\Tice(P)$ で屈曲するのは水リッチ境界（$W + \sI + \sII$）のみであり、流体リッチ境界（$\sI + \sII + F$）は $\Tice(P)$ を滑らかに通過する。第~\ref{sec:sensitivity} 節で検討するように、高エタン側の大きな境界シフト（$r^{\sI} > r^{\sII}$）はすべてのモデルで頑健であるのに対し、低エタン側の非重複窓の向きと幅は満充填近傍での $r^{\sI} - r^{\sII}$ の符号に敏感である。
+をたどる。ただし、上述の広い高エタン側シフトとは対照的に、この低エタン側の非重複窓は極めて狭く（$\Delta z_2 \approx 1.6 \times 10^{-3}$）、メタン満充填近傍での $r^{\sI} - r^{\sII}$ の符号や静水圧による格子圧縮に強く依存する（第~\ref{sec:sensitivity} 節）。したがってこの窓は、定量的で頑健な実験予測としてではなく、水/ガス比のみによる完全な多形転換が vdWP 相平衡の原理上許容されることを示す証明例として位置づけるべきである。
 
 \begin{table}[!htbp]
 \centering
@@ -400,20 +411,20 @@ $T$ [K] & 三相境界 & \multicolumn{2}{c}{低エタン側ギャップ ($Q_1$)}
 \cmidrule(lr){3-4} \cmidrule(lr){5-6}
  & & $[z_2(\sI),\, z_2(\sII)]$ & $(r_{\sI},\, r_{\sII})$ & $[z_2(\sII),\, z_2(\sI)]$ & $(r_{\sII},\, r_{\sI})$ \\
 \midrule
-250.00 & $\Ih + \sI + \sII$ & $[0.0073,\, 0.0222]$ & $(0.1670, 0.1591)$ & $[0.4208,\, 0.6579]$ & $(0.1346, 0.1595)$ \\
-250.00 & $\sI + \sII + F$   & $[0.0224,\, 0.0593]$ & $(0.1719, 0.1712)$ & $[0.3257,\, 0.5418]$ & $(0.1706, 0.1720)$ \\
+250.00 & $\Ih + \sI + \sII$ & $[0.007,\, 0.022]$ & $(0.1670, 0.1591)$ & $[0.421,\, 0.658]$ & $(0.1346, 0.1595)$ \\
+250.00 & $\sI + \sII + F$   & $[0.022,\, 0.059]$ & $(0.1719, 0.1712)$ & $[0.326,\, 0.542]$ & $(0.1706, 0.1720)$ \\
 \midrule
-270.00 & $\Ih + \sI + \sII$ & $[0.0089,\, 0.0248]$ & $(0.1652, 0.1553)$ & $[0.4423,\, 0.6665]$ & $(0.1275, 0.1565)$ \\
-270.00 & $\sI + \sII + F$   & $[0.0264,\, 0.0645]$ & $(0.1693, 0.1649)$ & $[0.3359,\, 0.5309]$ & $(0.1633, 0.1695)$ \\
+270.00 & $\Ih + \sI + \sII$ & $[0.009,\, 0.025]$ & $(0.1652, 0.1553)$ & $[0.442,\, 0.667]$ & $(0.1275, 0.1565)$ \\
+270.00 & $\sI + \sII + F$   & $[0.026,\, 0.065]$ & $(0.1693, 0.1649)$ & $[0.336,\, 0.531]$ & $(0.1633, 0.1695)$ \\
 \midrule
-272.78 & $W + \sI + \sII$   & $[0.0090,\, 0.0248]$ & $(0.1650, 0.1548)$ & $[0.4456,\, 0.6682]$ & $(0.1265, 0.1561)$ \\
-272.78 & $\sI + \sII + F$   & $[0.0259,\, 0.0632]$ & $(0.1688, 0.1637)$ & $[0.3384,\, 0.5316]$ & $(0.1619, 0.1690)$ \\
+272.78 & $W + \sI + \sII$   & $[0.009,\, 0.025]$ & $(0.1650, 0.1548)$ & $[0.446,\, 0.668]$ & $(0.1265, 0.1561)$ \\
+272.78 & $\sI + \sII + F$   & $[0.026,\, 0.063]$ & $(0.1688, 0.1637)$ & $[0.338,\, 0.532]$ & $(0.1619, 0.1690)$ \\
 \midrule
-278.00 & $\Lw + \sI + \sII$ & $[0.0197,\, 0.0497]$ & $(0.1667, 0.1590)$ & $[0.4020,\, 0.6140]$ & $(0.1387, 0.1606)$ \\
-278.00 & $\sI + \sII + F$   & $[0.0241,\, 0.0588]$ & $(0.1677, 0.1612)$ & $[0.3441,\, 0.5346]$ & $(0.1589, 0.1679)$ \\
+278.00 & $\Lw + \sI + \sII$ & $[0.020,\, 0.050]$ & $(0.1667, 0.1590)$ & $[0.402,\, 0.614]$ & $(0.1387, 0.1606)$ \\
+278.00 & $\sI + \sII + F$   & $[0.024,\, 0.059]$ & $(0.1677, 0.1612)$ & $[0.344,\, 0.535]$ & $(0.1589, 0.1679)$ \\
 \midrule
-284.00 & $\Lw + \sI + \sII$ & --- & --- & $[0.3695,\, 0.5660]$ & $(0.1489, 0.1643)$ \\
-284.00 & $\sI + \sII + F$   & --- & --- & $[0.3525,\, 0.5414]$ & $(0.1550, 0.1665)$ \\
+284.00 & $\Lw + \sI + \sII$ & --- & --- & $[0.370,\, 0.566]$ & $(0.1489, 0.1643)$ \\
+284.00 & $\sI + \sII + F$   & --- & --- & $[0.353,\, 0.541]$ & $(0.1550, 0.1665)$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -432,32 +443,35 @@ $T$ [K] & 三相境界 & \multicolumn{2}{c}{低エタン側ギャップ ($Q_1$)}
 
 $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系との定性的な違いが 2 つ明瞭に現れる。第 1 に、$\sI$ は $\mathrm{C_3H_8}$ を収容できないため、高プロパン分率で $\sI$ へ戻ることはない。構造転移 $Q_1$（$\sI \to \sII$）は $y_2 = 3.31 \times 10^{-4}$、$T = 279.58\,\mathrm{K}$［図~\ref{fig:c3_matterhorn}(a) 挿入図］で一度だけ起こり、ほぼ純 $\mathrm{CH_4}$ の $\sI$（$z_2 = 0.00020$、$r = 0.16728$）から $\sII$（$z_2 = 0.03580$、$r = 0.16036$）へジャンプする。これより高いプロパン分率ではすべて純 $\mathrm{C_3H_8}$（$\Tdiss = 279.36\,\mathrm{K}$、$r_2 = 0.05880$、$n_H = 17.008$；$8/136$ 大ケージがほぼ満杯で $16/136$ 小ケージがすべて空）まで $\sII$ のみが安定である。
 
-第 2 に、炭化水素の気液凝縮は流体組成空間と水和物組成空間の間に際立った幾何学的対比を生む。$(y_2, T)$ 図［図~\ref{fig:c3_matterhorn}(a)］では、$V + \LHC$ への相分離が $T_{\max} = 294.33\,\mathrm{K}$ において全体流体組成の $45\,\mathrm{mol\%}$（$y_2 \in [0.276, 0.727]$）にわたる平坦な水平の四相プラトー（$\Lw + \sII + V + \LHC$）を作る。この全区間にわたって全体のプロパン分率 $y_2$ を変えても、気相と液相の相対量が変わるだけでゲストフガシティー $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$ は変化しない。水和物組成 $\mathbf{r}^{\sII}(\mathbf{f})$ は $(f_1, f_2)$ の一価関数であるため、$V + \LHC$ と共存する水和物はプラトー上のどの点でも完全に同一の組成 $z_2 = 0.3894$、$r = 0.1487$（$r_1 = 0.0908$、$r_2 = 0.0579$、$n_H = 6.724$）をとる。したがって 3D $(z_2, r, T)$ 図［図~\ref{fig:c3_matterhorn}(d)］では、気相枝分解曲線（$\Lw + \sII + V$、左）と液相枝曲線（$\Lw + \sII + \LHC$、右）が単一の鋭い四相頂点（赤菱形）で出会う。$294.33\,\mathrm{K}$ より低温側では、$\CF(T, P)$ 上の VLE 角［図~\ref{fig:c3_matterhorn}(b)、$T = 275.0\,\mathrm{K}$ で $(3.70, 0.372)\,\mathrm{MPa}$］が各等温 $\sII$ 断面の流体リッチ境界上の鋭い頂点へ写像される［図~\ref{fig:c3_matterhorn}(c)］。温度が下がるにつれ、この頂点は $\sII$ 安定体積の流体リッチ面を氷領域まで下る鋭い三相折り目（$H_{\sII} + V + \LHC$、図~\ref{fig:c3_matterhorn}(d) の赤線）を描く。
+第 2 に、炭化水素の気液凝縮は、流体組成空間から水和物組成空間へ写像したときのギブズの相律の直接的な幾何学的帰結を示している。3 成分系の定圧条件では四相共存（$\Lw + \sII + V + \LHC$）の自由度が $F_P = 0$ となるため、すべての相組成とフガシティーが一意に固定される（2 成分共晶図の不変水平線と同じ構造である）。そのため $(y_2, T)$ 図［図~\ref{fig:c3_matterhorn}(a)］では、$V + \LHC$ への相分離が $T_{\max} = 294.33\,\mathrm{K}$ において全体流体組成の $45\,\mathrm{mol\%}$（$y_2 \in [0.276, 0.727]$）にわたる平坦な水平四相プラトーとして現れる。この全区間にわたって全体のプロパン分率 $y_2$ を変えても、気相と液相の相対量が変わるだけでゲストフガシティー $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$ は変化しない。水和物組成 $\mathbf{r}^{\sII}(\mathbf{f})$ は $(f_1, f_2)$ の一価関数であるため、$V + \LHC$ と共存する水和物はプラトー上のどの点でも完全に同一の組成 $z_2 = 0.389$、$r = 0.1487$（$r_1 = 0.0908$、$r_2 = 0.0579$、$n_H = 6.724$）をとる。この不変点を 3D $(z_2, r, T)$ 図［図~\ref{fig:c3_matterhorn}(d)］として可視化すると、気相枝分解曲線（$\Lw + \sII + V$、左）と液相枝曲線（$\Lw + \sII + \LHC$、右）が単一の鋭い四相頂点（赤菱形）で出会う。$294.33\,\mathrm{K}$ より低温側では、$\CF(T, P)$ 上の VLE 角［図~\ref{fig:c3_matterhorn}(b)、$T = 275.0\,\mathrm{K}$ で $(3.70, 0.372)\,\mathrm{MPa}$］が各等温 $\sII$ 断面の流体リッチ境界上の鋭い頂点へ写像される［図~\ref{fig:c3_matterhorn}(c)］。温度が下がるにつれ、この頂点は $\sII$ 安定体積の流体リッチ面を氷領域まで下る鋭い三相折り目（$H_{\sII} + V + \LHC$、図~\ref{fig:c3_matterhorn}(d) の赤線）を描く。
 
-\section{モデル独立性および圧力感度の検証}
+\section{ポテンシャルモデル・空格子基準・圧力に対する感度解析}
 \label{sec:sensitivity}
 
-Model~A は 1-shell 空洞半径と調整済み $\mathrm{C_2H_6}$ パラメータ（\texttt{ETHANE\_SII}）を用いているため、第~\ref{sec:ch4_c2h6}・\ref{sec:ch4_c3h8} 節の 3D 相図トポロジーがパラメータ調整に依存していないかを検証することが重要である。そこで Model~B（GenIce の 3-shell 酸素殻、無修正の Sloan--Koh Kihara パラメータ~\cite{sloan2008}、TIP4P/Ice 空格子差~\cite{matsumoto2022}）および Model~C（$a = 0$ の純 12--6 LJ＋MT2022 半径~\cite{matsumoto2022}）で計算を繰り返し、さらに Model~A を $30$--$100\,\mathrm{atm}$ の圧力範囲および理想気体近似で検証した。
+Model~A は 1-shell 空洞半径と調整済み $\mathrm{C_2H_6}$ パラメータ（\texttt{ETHANE\_SII}）を用いているため、第~\ref{sec:ch4_c2h6}・\ref{sec:ch4_c3h8} 節の 3D 相図トポロジーがセルポテンシャル・パラメータ化、空格子自由エネルギー差、圧力、および流体状態方程式に対してどの程度敏感であるかを検証する。Model~A を Model~B（GenIce の 3-shell 酸素殻・無修正 Sloan--Koh Kihara パラメータ~\cite{sloan2008}・TIP4P/Ice 空格子差~\cite{matsumoto2022} のハイブリッド）および Model~C（$a = 0$ の純 12--6 LJ＋MT2022 空洞半径~\cite{matsumoto2022}）と比較し、3 モデルすべてを実験データ~\cite{subramanian2000a,subramanian2000b,sloan2008} および CSMGem 系モデル予測~\cite{ballard2000a,ballard2000b,ballard2002} と対照したうえで、再帰転移が存在する連続パラメータ領域を地図化する。なお 3 モデルは vdWP 理論の基本近似（単一ケージ占有、球面平均セルポテンシャル、ゲスト間相互作用および水相溶解度の無視）を共有しているため、vdWP 理論自体に内在する不確かさはこの比較の範囲外である。
 
 \begin{table}[!htbp]
 \centering
-\caption{$P = 50.0\,\mathrm{atm}$（PR-EOS）におけるモデル独立性検証。$273.15\,\mathrm{K}$ での純ガス解離圧の実験値は $\mathrm{CH_4} \approx 2.56\,\mathrm{MPa}$、$\mathrm{C_2H_6} \approx 0.488\,\mathrm{MPa}$、$\mathrm{C_3H_8} \approx 0.176\,\mathrm{MPa}$~\cite{sloan2008}。}
+\caption{$P = 50.0\,\mathrm{atm}$（PR-EOS）における Model~A, B, C と実験データ~\cite{sloan2008,subramanian2000a,subramanian2000b}・最適化ギブズ最小化モデル~\cite{ballard2000a,ballard2000b,ballard2002} の比較。実験の $\mathrm{CH_4} + \mathrm{C_2H_6}$ 転移は $274$--$285\,\mathrm{K}$ における Raman/$^{13}\mathrm{C}$ NMR 測定値（$y_2 = 1 - y_{\mathrm{CH_4}}$）。}
 \label{tab:sensitivity}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-モデル & \multicolumn{2}{c}{$P_{\mathrm{diss}}(273.15\,\mathrm{K})$ [MPa]} & $Q_1$ ($y_2$, $T$) & $Q_2$ ($y_2$, $T$) & $T_{\max}$ [K] & 3D トポロジー \\
+モデル / 比較基準 & \multicolumn{2}{c}{$P_{\mathrm{diss}}(273.15\,\mathrm{K})$ [MPa]} & $Q_1$ ($y_2$, $T$) & $Q_2$ ($y_2$, $T$) & $T_{\max}$ [K] & 3D トポロジー \\
 \cmidrule(lr){2-3}
  & $\mathrm{CH_4}$ ($\sI/\sII$) & Guest~2 & & & & \\
 \midrule
 \multicolumn{7}{l}{\textbf{$\mathrm{CH_4} + \mathrm{C_2H_6}$ ($50\,\mathrm{atm}$, PR-EOS)}} \\
-Model~A (1-shell Kihara) & 2.664 / 2.705 & 0.488 ($\sI$) & 0.00436, 279.81 K & 0.27975, 287.00 K & 290.10 & 3 体積・2 ギャップ \\
-Model~B (3-shell, 無調整) & 2.635 / 2.655 & 0.511 ($\sI$) & 0.00054, 279.84 K & 0.34050, 289.02 K & 291.38 & 3 体積・2 ギャップ \\
-Model~C (Pure LJ, $a=0$) & 2.559 / 2.831 & 0.488 ($\sI$) & 0.01587, 281.11 K & 0.15711, 286.02 K & 291.48 & 3 体積・2 ギャップ \\
+実験値~\cite{sloan2008,subramanian2000a,subramanian2000b} & $\approx 2.56$ ($\sI$) & $\approx 0.488$ ($\sI$) & $0.006$--$0.008$ & $0.25$--$0.278$ & --- & 再帰的 ($\sI\to\sII\to\sI$) \\
+CSMGem 系~\cite{ballard2000a,ballard2000b,ballard2002} & $\approx 2.56$ ($\sI$) & $\approx 0.488$ ($\sI$) & $\approx 0.006$--$0.01$ & $\approx 0.25$--$0.26$ & --- & 再帰的 ($\sI\to\sII\to\sI$) \\
+Model~A (1-shell Kihara) & 2.66 / 2.71 & 0.488 ($\sI$) & 0.0044, 279.8 K & 0.280, 287.0 K & 290.1 & 3 体積・2 ギャップ \\
+Model~B (3-shell ハイブリッド) & 2.64 / 2.66 & 0.511 ($\sI$) & 0.0005, 279.8 K & 0.341, 289.0 K & 291.4 & 3 体積・2 ギャップ \\
+Model~C (Pure LJ, $a=0$) & 2.56 / 2.83 & 0.488 ($\sI$) & 0.016, 281.1 K & 0.157, 286.0 K & 291.5 & 3 体積・2 ギャップ \\
 \midrule
 \multicolumn{7}{l}{\textbf{$\mathrm{CH_4} + \mathrm{C_3H_8}$ ($50\,\mathrm{atm}$, PR-EOS)}} \\
-Model~A (1-shell Kihara) & 2.664 / 2.705 & 0.141 ($\sII$) & 0.000331, 279.58 K & --- & 294.33 & 2 体積・VLE 頂点 \\
-Model~B (3-shell, 無調整) & 2.635 / 2.655 & 0.269 ($\sII$) & 0.000030, 279.80 K & --- & 298.31 & 2 体積・VLE 頂点 \\
+実験値~\cite{sloan2008} & $\approx 2.56$ ($\sI$) & $\approx 0.176$ ($\sII$) & $< 0.005$ & --- & --- & 単調 ($\sI\to\sII$) \\
+Model~A (1-shell Kihara) & 2.66 / 2.71 & 0.141 ($\sII$) & 0.00033, 279.6 K & --- & 294.3 & 2 体積・VLE 頂点 \\
+Model~B (3-shell ハイブリッド) & 2.64 / 2.66 & 0.269 ($\sII$) & 0.00003, 279.8 K & --- & 298.3 & 2 体積・VLE 頂点 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -465,11 +479,11 @@ Model~B (3-shell, 無調整) & 2.635 / 2.655 & 0.269 ($\sII$) & 0.000030, 279.80
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{figures/fig6_model_sensitivity.pdf}
-  \caption{$50.0\,\mathrm{atm}$（PR-EOS）における $\mathrm{CH_4} + \mathrm{C_2H_6}$ 3D $\sI/\sII$ 相図のモデル独立性検証。左：Model~A（1-shell Kihara）、中央：Model~B（パラメータ調整なしの 3-shell Kihara）、右：Model~C（$a = 0$ 純 12--6 LJ）。上段：$\Tdiss(y_2)$；中段：$T = 278.0\,\mathrm{K}$ の $(r_1, r_2)$ 断面；下段：図~\ref{fig:c2_3d}(a) と同一視点から見た、$260\,\mathrm{K}$ から $\Tice(P)$（暗シアン輪郭）をまたぎ $T_{\max}$ に至る 3D 単相安定体積（$\sI$ 青、$\sII$ 橙）および $\sI + \sII$ 共存体積（半透明グレー）。どのモデルも同一の 3 体積・2 ギャップトポロジーを再現する。}
+  \caption{$50.0\,\mathrm{atm}$（PR-EOS）における $\mathrm{CH_4} + \mathrm{C_2H_6}$ 3D $\sI/\sII$ 相図のセルポテンシャル比較。左：Model~A（1-shell Kihara）、中央：Model~B（ゲスト再調整なしのハイブリッド 3-shell Kihara）、右：Model~C（$a = 0$ 純 12--6 LJ）。上段：$\Tdiss(y_2)$；中段：$T = 278.0\,\mathrm{K}$ の $(r_1, r_2)$ 断面；下段：図~\ref{fig:c2_3d}(a) と同一視点から見た、$260\,\mathrm{K}$ から $\Tice(P)$（暗シアン輪郭）をまたぎ $T_{\max}$ に至る 3D 単相安定体積（$\sI$ 青、$\sII$ 橙）および $\sI + \sII$ 共存体積（半透明グレー）。それぞれの再帰転移パラメータ領域内において、3 モデルすべてが同一の 3 体積・2 ギャップトポロジーを与える。}
   \label{fig:models}
 \end{figure}
 
-表~\ref{tab:sensitivity} と図~\ref{fig:models} は、3 つのモデルすべてが $\mathrm{CH_4} + \mathrm{C_2H_6}$ に対して完全に同じ定性的 3D トポロジー（再帰的 $\sI \to \sII \to \sI$、2 本の四相タイライン $Q_1, Q_2$、$\Ih$・$\Lw$ 両温度域にわたる 3 つの独立した単相領域と 2 つの $\sI + \sII$ 共存ギャップ、および高エタン $\sI$ の極大）を与えることを示している。定量的には、$Q_1$ の位置は純 $\mathrm{CH_4}$ における $\sI$ と $\sII$ の小さな自由エネルギー差に敏感である（Model~A, B では $P_{\mathrm{diss}}$ 差が $0.02$--$0.04\,\mathrm{MPa}$ であるのに対し Model~C では $0.27\,\mathrm{MPa}$ となり、$Q_1$ が $y_2 = 0.00054$ から $0.01587$ へ移動する）が、大域的な 3D トポロジーは変わらない。Model~B は $\mathrm{CH_4} + \mathrm{C_3H_8}$ に対しても同一の 2 体積・1 ギャップ・鋭い VLE 頂点トポロジー（$Q_1: y_2 = 3.0 \times 10^{-5}$、$T_{\max} = 298.31\,\mathrm{K}$）を再現する。
+表~\ref{tab:sensitivity} と図~\ref{fig:models} は、3 つのパラメータ化の間における定量的ばらつきと定性的不変性の双方を明らかにしている。定量的には、予測される転移モル分率は実験範囲（$Q_1 \approx 0.006$--$0.008$、$Q_2 \approx 0.25$--$0.278$~\cite{subramanian2000a,subramanian2000b}）に対して大きく変動する（$Q_1: y_2 = 0.0005$--$0.016$、$Q_2: y_2 = 0.157$--$0.341$）。さらに Model~B は無修正 Sloan--Koh パラメータと GenIce 殻・TIP4P/Ice 空格子差をそのまま組み合わせたハイブリッドであるため、純成分解離圧に $+3\%$（$\mathrm{CH_4}$）、$+5\%$（$\mathrm{C_2H_6}$）、$+53\%$（$\mathrm{C_3H_8}$、$0.269$ 対 $0.176\,\mathrm{MPa}$）のずれが生じる。したがって相境界の定量的予測には CSMGem~\cite{ballard2002,ballard2004} のような専用パラメータ回帰が依然不可欠である。しかし定性的には、3 モデルすべてが $\mathrm{CH_4} + \mathrm{C_2H_6}$ に対して同一の 3D 相図トポロジー（$\Ih$・$\Lw$ 両温度域にわたる 3 つの単相体積と 2 つの $\sI + \sII$ 共存ギャップ、2 本の四相タイライン $Q_1, Q_2$、および高エタン $\sI$ 極大）を与え、$\mathrm{CH_4} + \mathrm{C_3H_8}$ に対しても同一の 2 体積・1 ギャップ・鋭い VLE 頂点トポロジーを与える。
 
 \begin{figure}[!htbp]
   \centering
@@ -478,31 +492,40 @@ Model~B (3-shell, 無調整) & 2.635 / 2.655 & 0.269 ($\sII$) & 0.000030, 279.80
   \label{fig:pressure}
 \end{figure}
 
-図~\ref{fig:pressure} は、圧力を亜臨界（$30\,\mathrm{atm}$）・臨界近傍（$50\,\mathrm{atm}$）・超臨界（$100\,\mathrm{atm}$、炭化水素の $V + \LHC$ ドームが消滅）へ変化させても、あるいは $50\,\mathrm{atm}$ で PR-EOS を理想気体混合に置き換えても、$\mathrm{CH_4} + \mathrm{C_2H_6}$ の 3 体積トポロジーが変わらないことを確認している。圧力を $30$ から $100\,\mathrm{atm}$ へ上げると $Q_2$ は $y_2 = 0.274$ から $0.337$ へ滑らかに移動する。したがって 3 体積・2 ギャップ構造は多ケージ vdWP 熱力学の頑健な帰結であり、$\mathrm{CH_4} + \mathrm{C_3H_8}$ の鋭い頂点と側面の折り目は炭化水素の気液凝縮から直接生じる。
+図~\ref{fig:pressure} は、圧力を亜臨界（$30\,\mathrm{atm}$）・臨界近傍（$50\,\mathrm{atm}$）・超臨界（$100\,\mathrm{atm}$、炭化水素の $V + \LHC$ ドームが消滅）へ変化させても、あるいは $50\,\mathrm{atm}$ で PR-EOS を理想気体混合に置き換えても、$\mathrm{CH_4} + \mathrm{C_2H_6}$ の 3 体積トポロジーが変わらないことを示している。圧力を $30$ から $100\,\mathrm{atm}$ へ上げると $Q_2$ は $y_2 = 0.274$ から $0.337$ へ滑らかに移動する。また、高エタン側の $\sI$ 極大は $100\,\mathrm{atm}$ および理想気体条件でも維持されることから、この極大は炭化水素凝縮とは独立に $\mathrm{CH_4}$ の小ケージ占有によって生じる一方、図~\ref{fig:c2_2d}(a) や図~\ref{fig:c3_matterhorn}(a) の水平四相 VLE プラトーは流体が $V + \LHC$ 共存ドームに入るときに特異的に生じることが分かる。
 
-さらに、より繊細な 2 つの効果（$W + \sI + \sII$ 境界と $\sI + \sII + F$ 境界の分離、および剛体格子仮定：$f_i^\alpha$ が $P$ 非依存）の感度を検証した。高エタン側（$Q_2$）では 3 モデルすべて、かつ $50$・$100\,\mathrm{atm}$ の双方で $r^{\sI} > r^{\sII}$ が成り立ち、流体リッチ側の $\sI$ 境界は一貫して低 $z_2$ 側へシフトする（Model~A で $\Delta z_2 = 0.11$--$0.14$、Model~B で $0.03$--$0.05$、Model~C で $0.03$--$0.04$）。しかし低エタン側（$Q_1$）では、$\sII$ の化学量論上限（$24/136 = 0.1765$）が $\sI$（$8/46 = 0.1739$）をわずかに上回るため、メタン満充填近傍での $r^{\sI} - r^{\sII}$ の符号がケージモデルに依存する。Model~A では $r^{\sI} > r^{\sII}$ により $270\,\mathrm{K}$ で狭い $\sII \to \sI$ 窓（$\Delta z_2 = 0.0016$）が開くのに対し、Model~B の $250\,\mathrm{K}$・$50\,\mathrm{atm}$ では符号が逆転して $r^{\sII} > r^{\sI}$（$\CF$ 上で $0.1744$ 対 $0.1725$）となる。式~\eqref{eq:gd_loading} と完全に一致して、この符号反転により流体リッチ側ギャップ（$z_2 \in [0.0002, 0.0010]$）が氷リッチ側ギャップ（$z_2 \in [0.0035, 0.0140]$）より低 $z_2$ 側へずれ、非重複窓（$0.0010 < z_2 < 0.0035$）において $r$ を増やすと逆向きの完全転移 $\sI \to \sI + \sII \to \sII$ が駆動される。
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig8_param_sweep.pdf}
+  \caption{$50.0\,\mathrm{atm}$（PR-EOS）の $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系における再帰的 $\sI \to \sII \to \sI$ 転移の連続パラメータ存在領域。(a) Model~B（3-shell SK08、$\Delta h_0^{\sI} - \Delta h_0^{\sII} = \Delta\mu_0^{\sI} - \Delta\mu_0^{\sII}$）における空格子自由エネルギー差 $\Delta\mu_0^{\sI} - \Delta\mu_0^{\sII}$ に対する $Q_1$（青）と $Q_2$（橙）の変化。$-0.010$ から $+0.0845\,\mathrm{kJ/mol}$ の約 $95\,\mathrm{J/mol}$ 幅で再帰的 3 体積挙動が存在する；これより下では全組成で $\sI$ が安定、$+0.0845\,\mathrm{kJ/mol}$（赤破線）より上では純 $\mathrm{CH_4}$ が $\sII$ に切り替わり単調な $\sII \to \sI$（2 体積）になる。(b) Model~C（$a = 0$ 純 LJ、各 $\sigma$ で $\varepsilon_{\mathrm{C_2H_6}}$ を純 $\mathrm{C_2H_6}$ $P_{\mathrm{diss}}(273.15\,\mathrm{K}) = 0.488\,\mathrm{MPa}$ に再フィット）における $\sigma_{\mathrm{C_2H_6}}$ 掃引。$\sigma^* \approx 3.815\,\text{\AA}$ を超えると急激に再帰転移が現れる。水平な緑帯は実験の $Q_2$ 範囲~\cite{subramanian2000a,subramanian2000b}を示す。}
+  \label{fig:param_sweep}
+\end{figure}
 
-格子の圧縮性について、クラスレート水和物の体積弾性率は $K \approx 9\,\mathrm{GPa}$（$\kappa_T \approx 0.11\,\mathrm{GPa}^{-1}$）である。$50\,\mathrm{atm}$（$5.07\,\mathrm{MPa}$）での静水圧圧縮による空洞半径の収縮はわずか $\Delta R/R \approx -\kappa_T P / 3 \approx -1.9 \times 10^{-4}$（$\Delta R \approx -0.0008\,\text{\AA}$）であり、2 次弾性エネルギー項 $\frac{1}{2}\kappa_T V P^2 \approx 3.2 \times 10^{-5}\,\mathrm{kJ/mol}$ は線形項 $\Delta V_w^{\beta - L} P = 0.0233\,\mathrm{kJ/mol}$ に比べて無視できる。Model~A に一様な $\Delta R/R = -1.9 \times 10^{-4}$ 圧縮を適用しても、$\mathrm{CH_4}$ の $\Tdiss$ 変化は $+0.017\,\mathrm{K}$、$Q_2$ は $y_2 = 0.2798 \to 0.2821$ に留まり 3D トポロジーは不変であるが、低エタン側の狭い $270\,\mathrm{K}$ 窓（$\Delta z_2 = 0.0016$）は $Q_1$ の $y_2 = 0.00436 \to 0.00487$ シフトによって閉じる。はるかに高圧な $500$--$1000\,\mathrm{atm}$（$|\Delta R/R| \sim 2\text{--}4 \times 10^{-3}$）では、圧縮が窮屈な $5^{12}6^2$ ケージを広い $5^{12}6^4$ ケージより不安定化させるため $Q_2$ が顕著に移動する（$-0.38\%$ で $y_2 = 0.336$）。定圧格子緩和~\cite{tanaka2018a,tanaka2018b} を組み込む場合、$\omega^\alpha(T, P, \mathbf{f})$ は水 1 分子あたりの体積 $v = V/N_w$ に関する最小化 $\min_v \hat{\omega}^\alpha(T, P, \mathbf{f}; v)$ に置き換わる。包絡線定理により、格子が力学的に安定（$\partial^2\hat{\omega}^\alpha/\partial v^2 > 0$）である限り $\partial\omega^\alpha/\partial\mu_k = -r_k^\alpha$ と $\omega^\alpha$ の凹性は厳密に保たれる。数値計算上は、各 $\Phi^\alpha(\mathbf{f})$ の評価の内側に $v$ に関する 1 次元スカラー最小化を 1 層加えるだけでよく、外側のフガシティー空間不等式の構造自体はそのまま維持される。
+パラメータ選定による循環論法を避けるため、図~\ref{fig:param_sweep} では再帰的 3 体積トポロジーがパラメータ空間のどこに存在するかを連続的に地図化した。Model~B［図~\ref{fig:param_sweep}(a)］では空格子差 $\Delta\mu_0^{\sI} - \Delta\mu_0^{\sII}$ に応じて 3 つのトポロジー領域が現れる：$-0.010\,\mathrm{kJ/mol}$ 未満では全組成で $\sI$ のみ；$-0.010$〜$+0.0845\,\mathrm{kJ/mol}$ の約 $95\,\mathrm{J/mol}$ 区間では再帰的 3 体積トポロジーが滑らかに維持され（$\Delta\mu_0^{\sI} - \Delta\mu_0^{\sII} \approx 0.05\,\mathrm{kJ/mol}$ 付近で実験の $Q_2$ 帯を通過）；$+0.0845\,\mathrm{kJ/mol}$ を超えると（GenIce 殻に無修正で組み合わせた場合の CSMGem 値 $0.0897\,\mathrm{kJ/mol}$ を含む）純 $\mathrm{CH_4}$ が $\sII$ へ切り替わって 2 体積（$\sII \to \sI$）へ単純化する。同様に Model~C［図~\ref{fig:param_sweep}(b)］では、各 $\sigma_{\mathrm{C_2H_6}}$ で $\varepsilon_{\mathrm{C_2H_6}}$ を純 $\mathrm{C_2H_6}$ $P_{\mathrm{diss}} = 0.488\,\mathrm{MPa}$ に合わせると $\sigma_{\mathrm{C_2H_6}} \lesssim 3.815\,\text{\AA}$ では全組成で $\sI$ のみとなり、閾値 $\sigma^* \approx 3.815\,\text{\AA}$ を超えて初めて $5^{12}6^4$ に対する $5^{12}6^2$ ケージでの $\mathrm{C_2H_6}$ の立体反発差が再帰的 $\sI \to \sII \to \sI$ 窓を開く。このように、3 体積・2 ギャップ幾何は任意のパラメータで普遍的なわけではないが、再帰安定領域内に位置する vdWP パラメータ化であればセルポテンシャルの形式によらず頑健に現れる構造的帰結である。
+
+さらに、より繊細な 2 つの効果（$W + \sI + \sII$ 境界と $\sI + \sII + F$ 境界の分離、および剛体格子仮定：$f_i^\alpha$ が $P$ 非依存）の感度を検証した。高エタン側（$Q_2$）では 3 モデルすべて、かつ $50$・$100\,\mathrm{atm}$ の双方で $r^{\sI} > r^{\sII}$ が成り立ち、流体リッチ側の $\sI$ 境界は一貫して低 $z_2$ 側へシフトする（Model~A で $\Delta z_2 = 0.11$--$0.14$、Model~B で $0.03$--$0.05$、Model~C で $0.03$--$0.04$）。しかし低エタン側（$Q_1$）では、$\sII$ の化学量論上限（$24/136 = 0.1765$）が $\sI$（$8/46 = 0.1739$）をわずかに上回るため、メタン満充填近傍での $r^{\sI} - r^{\sII}$ の符号がケージモデルに依存する。Model~A では $r^{\sI} > r^{\sII}$ により $270\,\mathrm{K}$ で狭い $\sII \to \sI$ 窓（$\Delta z_2 = 0.0016$）が開くのに対し、Model~B の $250\,\mathrm{K}$・$50\,\mathrm{atm}$ では符号が逆転して $r^{\sII} > r^{\sI}$（$\CF$ 上で $0.1744$ 対 $0.1725$）となる。式~\eqref{eq:gd_loading}・\eqref{eq:clapeyron_2d} と完全に一致して、この符号反転により流体リッチ側ギャップ（$z_2 \in [0.0002, 0.0010]$）が氷リッチ側ギャップ（$z_2 \in [0.0035, 0.0140]$）より低 $z_2$ 側へずれ、非重複窓（$0.0010 < z_2 < 0.0035$）において $r$ を増やすと逆向きの完全転移 $\sI \to \sI + \sII \to \sII$ が駆動される。
+
+格子の圧縮性について、クラスレート水和物の体積弾性率は $K \approx 9\,\mathrm{GPa}$（$\kappa_T \approx 0.11\,\mathrm{GPa}^{-1}$）である。$50\,\mathrm{atm}$（$5.07\,\mathrm{MPa}$）での静水圧圧縮による空洞半径の収縮はわずか $\Delta R/R \approx -\kappa_T P / 3 \approx -1.9 \times 10^{-4}$（$\Delta R \approx -0.0008\,\text{\AA}$）であり、2 次弾性エネルギー項 $\frac{1}{2}\kappa_T V P^2 \approx 3.2 \times 10^{-5}\,\mathrm{kJ/mol}$ は線形項 $\Delta V_w^{\beta - L} P = 0.0233\,\mathrm{kJ/mol}$ に比べて無視できる。Model~A に一様な $\Delta R/R = -1.9 \times 10^{-4}$ 圧縮を適用しても、$\mathrm{CH_4}$ の $\Tdiss$ 変化は $+0.017\,\mathrm{K}$、$Q_2$ は $y_2 = 0.280 \to 0.282$ に留まり 3D トポロジーは不変であるが、低エタン側の狭い $270\,\mathrm{K}$ 窓（$\Delta z_2 = 0.0016$）は $Q_1$ の $y_2 = 0.0044 \to 0.0049$ シフトによって閉じる。はるかに高圧な $500$--$1000\,\mathrm{atm}$（$|\Delta R/R| \sim 2\text{--}4 \times 10^{-3}$）では、圧縮が窮屈な $5^{12}6^2$ ケージを広い $5^{12}6^4$ ケージより不安定化させるため $Q_2$ が顕著に移動する（$-0.38\%$ で $y_2 = 0.336$）。定圧格子緩和~\cite{tanaka2018a,tanaka2018b} を組み込む場合、$\omega^\alpha(T, P, \mathbf{f})$ は水 1 分子あたりの体積 $v = V/N_w$ に関する最小化 $\min_v \hat{\omega}^\alpha(T, P, \mathbf{f}; v)$ に置き換わる。包絡線定理により、格子が力学的に安定（$\partial^2\hat{\omega}^\alpha/\partial v^2 > 0$）である限り $\partial\omega^\alpha/\partial\mu_k = -r_k^\alpha$ と $\omega^\alpha$ の凹性は厳密に保たれる。数値計算上は、各 $\Phi^\alpha(\mathbf{f})$ の評価の内側に $v$ に関する 1 次元スカラー最小化を 1 層加えるだけでよく、外側のフガシティー空間不等式の構造自体はそのまま維持される。
 
 \clearpage
 \section{結論と展望}
 \label{sec:conclusions}
 
-本研究では、$\Tice(P)$ をまたぐ単成分共存境界と混合ガスの 3D 多構造（$\sI/\sII$）相図を統一する、有効ゲストフガシティー空間 $(f_1, f_2)$ での非化学量論的クラスレート水和物相図のグランドポテンシャル定式化を開発した。vdWP グランドポテンシャルは水の化学ポテンシャル $\mu_w^\alpha(T, P, \mathbf{f})$ そのものであり、各構造が厳密に下に凸な自由エネルギー曲面をもつため、共通接平面による平衡条件は $(f_1, f_2)$ 空間上の単純なスカラー不等式に帰着する。自動氷--液相水切替および流体相の下凸包 VLE 処理を組み合わせることで、反復フラッシュ計算の収束破綻なしに厳密な単相安定体積と多相タイラインが得られる。
+本研究では、$\Tice(P)$ をまたぐ単成分共存境界と混合ガスの 3D 多構造（$\sI/\sII$）相図を統一する、有効ゲストフガシティー空間 $(f_1, f_2)$ での非化学量論的クラスレート水和物相図のグランドポテンシャル定式化を開発した。vdWP グランドポテンシャルは水の化学ポテンシャル $\mu_w^\alpha(T, P, \mathbf{f})$ そのものであり、各構造が厳密に下に凸な自由エネルギー曲面をもつため、共通接平面による平衡条件は $(f_1, f_2)$ 空間上の単純なスカラー不等式に帰着する。自動氷--液相水切替および流体相の下凸包 VLE 処理を組み合わせることで、反復フラッシュ計算の収束破綻なしにモデル厳密な単相安定体積と多相タイラインを水和物組成空間上に直接得られる。
 
-この枠組みを 2 つの代表的な 2 成分ガス混合系へ適用することにより、従来の $(P, T, y)$ 分解図では見えない 3 つの一般的な物理的特徴が明らかになった。
+この枠組みを 2 つの代表的な 2 成分ガス混合系へ適用することにより、従来の $(P, T, y)$ 分解図では見えにくい 3 つの幾何学的特徴が明確になった。
 \begin{enumerate}
-  \item $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系では、再帰的 $\sI \to \sII \to \sI$ 転移が広い $\sI + \sII$ 共存ギャップで隔てられた 3 つの独立した単相体積を作り、密閉容器内の $\sI + \sII$ 共存が幅ゼロの境界ではなく広い平衡領域であることを示す。
-  \item ギブズ--デュエム関係式~\eqref{eq:gd_loading} により、水リッチ条件から流体リッチ条件へ移ると、水 1 分子あたりのゲスト充填比が大きい構造が有利になる。$\mathrm{CH_4} + \mathrm{C_2H_6}$ 系の高エタン側ではすべてのモデルと圧力で $r^{\sI} > r^{\sII}$ が成り立ち、高充填側で $\sI + \sII$ ギャップが低 $z_2$ 側へ大きくシフトする。$\Tice(P)$ 以下の低エタン側では、このシフトによって非重複窓が開き、$(T, P, z_2)$ 固定のまま全体のゲスト/水比のみを増やすことで単相 $\sI$ と単相 $\sII$ の間の完全な平衡構造転移が起こる。転移の向き（$270\,\mathrm{K}$ の Model~A では $\sII \to \sI$、$250\,\mathrm{K}$ の Model~B では $\sI \to \sII$）は $r^{\sI} - r^{\sII}$ の符号によって決まる。
-  \item $\mathrm{CH_4} + \mathrm{C_3H_8}$ 系では、炭化水素の気液凝縮が広い流体組成範囲にわたって $(f_1, f_2)$ を一定に固定するため、$(y_2, T)$ 図の広い水平の四相プラトーが 3D 水和物組成空間の単一の鋭い四相頂点へ集約され、流体リッチ面に沿って鋭い $H_{\sII} + V + \LHC$ の折り目が現れる。
+  \item $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系では、再帰的 $\sI \to \sII \to \sI$ 転移が広い平衡 $\sI + \sII$ 共存ギャップで隔てられた 3 つの独立した単相体積を作り、密閉容器内の $\sI + \sII$ 共存が幅ゼロの境界ではなく広い平衡領域にわたることを示す。
+  \item ギブズ--デュエムおよび 2 次元クラペイロン関係式~\eqref{eq:gd_loading}--\eqref{eq:clapeyron_2d} により、水リッチ条件から流体リッチ条件へ移ると $\sI + \sII$ 共存曲線は $(r^{\sI} - r^{\sII})/(r_2^{\sII} - r_2^{\sI})$ に従って傾く。$\mathrm{CH_4} + \mathrm{C_2H_6}$ 系の高エタン側では検証したすべてのモデルと圧力で $r^{\sI} > r^{\sII}$ が成り立ち、高充填側で $\sI + \sII$ ギャップが低 $z_2$ 側へ頑健にシフトするため（$\Delta z_2 \approx 0.03$--$0.14$）、ゲスト/水比のみを変えることで部分転換（$\sII \to \sI + \sII$ や $\sI + \sII \to \sI$）が起こる。$\Tice(P)$ 以下の低エタン側では、このシフトによって原理的には狭くモデル依存の非重複窓（$270\,\mathrm{K}$ の Model~A で $\Delta z_2 \approx 1.6 \times 10^{-3}$、$250\,\mathrm{K}$ の Model~B で逆向き）が開き、$r$ の変化だけで単相 $\sI$ と $\sII$ の完全平衡転移が生じ得る。
+  \item $\mathrm{CH_4} + \mathrm{C_3H_8}$ 系（および $50\,\mathrm{atm}$ の $\mathrm{CH_4} + \mathrm{C_2H_6}$ 系のより短い区間）では、ギブズの相律（$F_P = 0$）が要求する通り炭化水素の気液凝縮が広い流体組成範囲にわたって $(f_1, f_2)$ を一定に固定する。この四相不変点を 3D 水和物組成空間へ写像すると、$(y_2, T)$ 図の水平プラトーが単一の鋭い頂点へ集約され、流体リッチ面に沿って鋭い $H_{\sII} + V + \LHC$ の折り目が現れる。
 \end{enumerate}
-3-shell Kihara、純 Lennard-Jones、および $30$--$100\,\mathrm{atm}$ の圧力掃引による検証により、これらの定性的な 3D 特徴はすべてポテンシャルモデルや圧力領域に依存しないことが確認された。
+1-shell Kihara、ハイブリッド 3-shell Kihara、純 Lennard-Jones セルポテンシャルの比較、空格子エネルギー差およびゲストサイズの連続掃引、ならびに $30$--$100\,\mathrm{atm}$ の圧力検証により、vdWP 枠組み内でこれらの定性的 3D トポロジーが維持されるパラメータ領域を明確にするとともに、転移組成の定量的位置が空格子自由エネルギー差とゲストサイズに敏感であることを示した。
 
 同じ定式化は、構造 H 型（\texttt{HS3}）のようなより高次の多形、水相への有限溶解度を含む $\mathrm{CH_4} + \mathrm{CO_2}$ 混合系、さらには定圧格子緩和を伴う全原子 3D ケージ自由エネルギー積分~\cite{tanaka2018a,yagasaki2026} へ自然に拡張できる。今後はこれらの拡張を用いて、非化学量論的共存幾何と一般的な構造選択性原理~\cite{matsumoto2022} とを結びつける予定である。
 
 \section*{データおよびコードの公開}
 
-すべての熱力学ソルバーはオープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}）に実装されており、本稿の解析スクリプトおよび図作成ルーチンはすべて関連リポジトリ \texttt{M2026}（\url{https://github.com/vitroid/M2026}）にて公開している。
+すべての熱力学ソルバーはオープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}、リリースタグ \texttt{M2026}、コミット \texttt{f658851}）に実装されており、本稿の解析スクリプトおよび図作成ルーチンはすべて関連リポジトリ \texttt{M2026}（\url{https://github.com/vitroid/M2026}）にて公開している。
 
 \section*{謝辞および生成 AI 使用の開示}
 

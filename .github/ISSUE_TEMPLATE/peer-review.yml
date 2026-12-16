@@ -1,0 +1,67 @@
+name: Open Peer Review (Human or AI)
+description: Submit a structured scientific, mathematical, or reproducibility review of this paper and repository.
+title: "[Review] "
+labels: ["peer-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing this research artifact! Both **human reviewers** and **AI-assisted / autonomous AI reviewers** are welcome.
+        Please inspect `AGENTS.md`, `claims.yaml`, and `tests/test_claims.py` alongside the manuscript (`paper/M2026.tex`).
+  - type: dropdown
+    id: reviewer_type
+    attributes:
+      label: Reviewer Type
+      options:
+        - Human reviewer
+        - Human-guided AI review (please specify model below)
+        - Autonomous AI agent (please specify model below)
+    validations:
+      required: true
+  - type: input
+    id: model_and_commit
+    attributes:
+      label: Target Commit / Release Tag & Reviewer Model (if AI)
+      placeholder: "e.g., commit 2753ff2 (or tag v2.0); Claude Sonnet / Gemini / Human"
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Overall Assessment
+      options:
+        - Sound as-is / Minor polish
+        - Minor revision recommended
+        - Major revision recommended
+        - Verification report only (reproduction check)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks_performed
+    attributes:
+      label: Checks Performed
+      options:
+        - label: Executed `python -m unittest discover -s tests -v`
+        - label: Checked equations and thermodynamic derivations
+        - label: Cross-checked manuscript tables/numbers against code and `claims.yaml`
+        - label: Checked literature citations against primary sources
+        - label: Audited physical assumptions and scope limits
+  - type: textarea
+    id: major_comments
+    attributes:
+      label: Major Scientific / Mathematical Comments
+      description: Issues affecting correctness, physical validity, overclaiming, or parameter sensitivity.
+      placeholder: "M1. ...\nM2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: minor_comments
+    attributes:
+      label: Minor Comments, Typos, or Code/Manuscript Discrepancies
+      description: Cite exact file paths, line numbers, equation labels, or claim IDs (`C1`–`C6`).
+      placeholder: "m1. ..."
+  - type: textarea
+    id: reproducibility_notes
+    attributes:
+      label: Reproducibility & Environment Notes (Optional)
+      placeholder: "Python version, vdwp tag/commit, test output summary..."

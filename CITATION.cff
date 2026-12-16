@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+title: "M2026: Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates"
+message: "If you use this code, data, or theoretical analysis, please cite the ChemRxiv preprint and this repository."
+type: software
+version: "2.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: Matsumoto
+    given-names: Masakazu
+    email: vitroid@gmail.com
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+repository-code: "https://github.com/vitroid/M2026"
+url: "https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8"
+abstract: >-
+  Executable thermodynamic analysis, verification tests, machine-readable claims,
+  and LaTeX manuscript for a grand-potential formulation of non-stoichiometric
+  single- and mixed-gas clathrate hydrate phase diagrams (sI/sII competition,
+  automatic ice/liquid-water switching, and Peng-Robinson VLE convex-hull
+  treatment), built on the vdwp library (tag M2026, commit f658851).
+keywords:
+  - clathrate hydrate
+  - phase diagram
+  - van der Waals-Platteeuw theory
+  - grand potential
+  - structure I
+  - structure II
+  - vapor-liquid equilibrium
+  - mixed-gas hydrate
+  - agent-native research artifact
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Matsumoto
+      given-names: Masakazu
+      affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+  title: "Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates"
+  year: 2026
+  journal: "ChemRxiv"
+  url: "https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8"

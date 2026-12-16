@@ -5,12 +5,23 @@ Thermodynamic analysis scripts, publication figures, and LaTeX manuscript for:
 > **Masakazu Matsumoto**, *Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates* (2026).  
 > Preprint (ChemRxiv): https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8
 
-Built on the open-source Python library [`vdwp`](https://github.com/vitroid/vdwp).
+Built on the open-source Python library [`vdwp`](https://github.com/vitroid/vdwp) (tag `M2026`, commit `f658851`).
+
+## Agent-Native Research Artifact & Open Peer Review
+
+This repository packages the **executable logic, machine-readable claims, exploration history, and verification tests** as primary research assets (with the LaTeX/PDF manuscripts serving as human-readable renderings):
+
+- **[AGENTS.md](AGENTS.md)**: Entry point for AI agents (source-of-truth hierarchy, assumptions, non-claims, and extension hooks).
+- **[claims.yaml](claims.yaml)**: Structured scientific claims (`C1`–`C5`), parameter provenance (`literature` vs `fitted` vs `hybrid`), and expected numerical invariants.
+- **[tests/test_claims.py](tests/test_claims.py)**: Automated verification suite (`python -m unittest discover -s tests -v`, ~5 s) checking all claims and preventing code-vs-LaTeX drift.
+- **[EXPLORATION.md](EXPLORATION.md)**: Dead ends, parameter thresholds, and v1 → v2 adversarial peer-review audit log.
+- **[CITATION.cff](CITATION.cff)**: Standard machine-readable citation metadata (GitHub / Zenodo / Software Heritage).
+- **Open Peer Review**: Human and AI reviewers are invited to submit structured verification reports or critiques via [GitHub Issues](https://github.com/vitroid/M2026/issues/new/choose) (using the `Open Peer Review` template).
 
 ## Contents
 
 - **[paper/M2026.tex](paper/M2026.tex)** / **[paper/M2026.pdf](paper/M2026.pdf)** / **[paper/references.bib](paper/references.bib)**:
-  Full English manuscript (20 pages, 7 figures, 5 tables), bibliography, and compiled PDF. Synchronized Japanese version: **[paper/M2026-ja.tex](paper/M2026-ja.tex)** / **[paper/M2026-ja.pdf](paper/M2026-ja.pdf)** / **[paper/M2026-ja.md](paper/M2026-ja.md)**.
+  Full English manuscript (23 pages, 8 figures, 5 tables), bibliography, and compiled PDF. Synchronized Japanese version: **[paper/M2026-ja.tex](paper/M2026-ja.tex)** / **[paper/M2026-ja.pdf](paper/M2026-ja.pdf)**.
 - **[coexistence1.py](coexistence1.py)** ([coexistence1.md](coexistence1.md)):
   Single-component methane ($\mathrm{CH_4}$, sI) hydrate coexistence boundaries across the ice melting temperature $T_{\mathrm{ice}}(P) = 272.78\,\mathrm{K}$ at $50\,\mathrm{atm}$ (Fig. 1).
 - **[coexistence2.py](coexistence2.py)** ([coexistence2.md](coexistence2.md)):
@@ -18,14 +29,17 @@ Built on the open-source Python library [`vdwp`](https://github.com/vitroid/vdwp
 - **[coexistence_ch4_c3h8.py](coexistence_ch4_c3h8.py)**:
   Binary $\mathrm{CH_4} + \mathrm{C_3H_8}$ mixed hydrate with monotonic $\mathrm{sI} \to \mathrm{sII}$ transition and hydrocarbon vapor–liquid condensation ($V + L_{\mathrm{HC}}$) collapsing the 4-phase plateau into a single sharp peak in 3D hydrate composition space (Fig. 5).
 - **[model_sensitivity.py](model_sensitivity.py)**:
-  Model-independence tests comparing 1-shell Kihara (Model A), zero-fitting crystallographic 3-shell Kihara (Model B, Sloan & Koh 2008 + `genice2` `CS1`/`CS2`), and pure 12–6 LJ with MT2022 parameters (Model C) (Fig. 6), plus pressure ($30\text{–}100\,\mathrm{atm}$) and ideal-gas sensitivity tests (Fig. 7).
+  Sensitivity tests comparing 1-shell Kihara (Model A), hybrid 3-shell Kihara (Model B, Sloan & Koh 2008 + `genice2` `CS1`/`CS2`), and pure 12–6 LJ with MT2022 parameters (Model C) (Fig. 6), pressure ($30\text{–}100\,\mathrm{atm}$) and ideal-gas sensitivity tests (Fig. 7), and continuous parameter-space existence sweeps ($\Delta\mu_0^{\mathrm{sI}}-\Delta\mu_0^{\mathrm{sII}}$ and $\sigma_{\mathrm{C_2H_6}}$, Fig. 8).
 
 ## Setup & Reproduction
 
-Assuming [`vdwp`](https://github.com/vitroid/vdwp) is cloned as a sibling directory (`../vdwp`):
+Assuming [`vdwp`](https://github.com/vitroid/vdwp) (release tag `M2026`, commit `f658851`) is cloned as a sibling directory (`../vdwp`):
 
 ```bash
 poetry install
+
+# Verify all claims and code-vs-LaTeX parameter consistency (~5 s)
+poetry run python -m unittest discover -s tests -v
 
 # Fig. 1: Single-component CH4 hydrate across T_ice(P) at 50 atm
 poetry run python coexistence1.py -p 50 \
@@ -41,10 +55,11 @@ poetry run python coexistence2.py -p 50 \
 poetry run python coexistence_ch4_c3h8.py -p 50 \
   --plot paper/figures/fig5_ch4_c3h8_matterhorn.pdf paper/figures/fig5_ch4_c3h8_matterhorn.png coexistence_ch4_c3h8_50atm.png
 
-# Figs. 6–7: Model-independence (Models A/B/C) and pressure/EOS sensitivity
+# Figs. 6–8: Cell-potential comparison, pressure/EOS sensitivity, and continuous parameter sweeps
 poetry run python model_sensitivity.py \
   --plot-models paper/figures/fig6_model_sensitivity.pdf paper/figures/fig6_model_sensitivity.png model_sensitivity_models.png \
-  --plot-pressure paper/figures/fig7_pressure_eos_sensitivity.pdf paper/figures/fig7_pressure_eos_sensitivity.png model_sensitivity_pressure.png
+  --plot-pressure paper/figures/fig7_pressure_eos_sensitivity.pdf paper/figures/fig7_pressure_eos_sensitivity.png model_sensitivity_pressure.png \
+  --plot-param-sweep paper/figures/fig8_param_sweep.pdf paper/figures/fig8_param_sweep.png
 
 # Compile LaTeX manuscripts
 cd paper && latexmk -pdf M2026.tex

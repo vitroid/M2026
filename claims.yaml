@@ -1,0 +1,178 @@
+schema_version: "1.0"
+artifact_type: "agent-native-research-artifact"
+
+paper:
+  id: "M2026"
+  title: "Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates"
+  author: "Masakazu Matsumoto"
+  affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+  preprint_url: "https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8"
+  repository: "https://github.com/vitroid/M2026"
+  manuscript_en: "paper/M2026.tex"
+  manuscript_ja: "paper/M2026-ja.tex"
+
+dependencies:
+  core_library:
+    name: "vdwp"
+    repository: "https://github.com/vitroid/vdwp"
+    git_tag: "M2026"
+    git_commit: "f6588512c0970afae8523f56040e1f1358256c9e"
+
+assumptions:
+  - id: A1
+    description: "Standard van der Waals-Platteeuw (vdWP) single cage occupancy and negligible guest-guest interactions."
+  - id: A2
+    description: "Spherically averaged 1-shell or 3-shell Lennard-Jones-Devonshire (LJD) cell potentials with rigid host lattice (perturbative compressibility evaluated separately in Sec. 6)."
+  - id: A3
+    description: "Pure condensed water phase (a_w = 1; aqueous CH4 solubility x_CH4 ~ 1.3e-3 at 50 atm, 278 K shifts r_min by ~2e-5) and water-free hydrocarbon fluid (y_w = 0)."
+  - id: A4
+    description: "Holder-Sloan approximation Delta C_p^(beta - ice) = 0 below T_0 = 273.15 K."
+  - id: A5
+    description: "Multicomponent Peng-Robinson EOS with binary interaction parameter k_12 = 0 and Andrew monotone-chain lower convex hull for hydrocarbon VLE."
+  - id: A6
+    description: "Equilibrium thermodynamics only; nucleation barriers and kinetic trapping are excluded."
+
+models:
+  Model_A:
+    label: "1-shell Kihara (PP72 + ETHANE_SII)"
+    provenance: "literature_plus_fitted_ethane"
+    structures:
+      sI:  { nw: 46,  radii_AA: {12: 3.95, 14: 4.30}, nmemb: {12: 20, 14: 24}, dmu0_kJmol: 1.2640, dh0_ice_kJmol: 1.1500, dV_beta_L_cm3mol: 4.6 }
+      sII: { nw: 136, radii_AA: {12: 3.91, 16: 4.73}, nmemb: {12: 20, 16: 28}, dmu0_kJmol: 0.8838, dh0_ice_kJmol: 0.8080, dV_beta_L_cm3mol: 5.0 }
+    guests:
+      CH4:  { a_AA: 0.3834, sigma_AA: 3.1650, eps_k_K: 154.54, provenance: "literature (Parrish & Prausnitz 1972)" }
+      C2H6: { a_AA: 0.5651, sigma_AA: 3.3400, eps_k_K: 179.62, provenance: "fitted to pure C2H6 P_diss=0.488 MPa and experimental sI->sII->sI window" }
+      C3H8: { a_AA: 0.6502, sigma_AA: 3.4167, eps_k_K: 192.86, provenance: "literature (Parrish & Prausnitz 1972)" }
+
+  Model_B:
+    label: "Hybrid 3-shell Kihara (SK08 + GenIce CS1/CS2 + TIP4P/Ice gap)"
+    provenance: "hybrid_unfitted_guests"
+    structures:
+      sI:  { nw: 46,  shells_source: "GenIce CS1 (a0=12.03 AA, 76/80 waters)", dmu0_kJmol: 1.2970, dh0_ice_kJmol: 1.3890, dV_beta_L_cm3mol: 4.6 }
+      sII: { nw: 136, shells_source: "GenIce CS2 (a0=17.31 AA, 64/98 waters)", dmu0_kJmol: 1.2159, dh0_ice_kJmol: 1.3079, dV_beta_L_cm3mol: 5.0 }
+    guests:
+      CH4:  { a_AA: 0.3834, sigma_AA: 3.1439, eps_k_K: 155.59, provenance: "literature (Sloan & Koh 2008)" }
+      C2H6: { a_AA: 0.5651, sigma_AA: 3.2469, eps_k_K: 188.18, provenance: "literature (Sloan & Koh 2008)" }
+      C3H8: { a_AA: 0.6502, sigma_AA: 3.3093, eps_k_K: 203.31, provenance: "literature (Sloan & Koh 2008)" }
+
+  Model_C:
+    label: "Pure 12-6 LJ (a=0, MT2022 TIP4P/Ice radii & gap)"
+    provenance: "fitted_in_reentrant_window"
+    structures:
+      sI:  { nw: 46,  radii_AA: {12: 3.988, 14: 4.331}, nmemb: {12: 20, 14: 24}, dmu0_kJmol: 1.2640, dh0_ice_kJmol: 1.1500, dV_beta_L_cm3mol: 4.6 }
+      sII: { nw: 136, radii_AA: {12: 3.988, 16: 4.587}, nmemb: {12: 20, 16: 28}, dmu0_kJmol: 1.1829, dh0_ice_kJmol: 1.0689, dV_beta_L_cm3mol: 5.0 }
+    guests:
+      CH4:  { a_AA: 0.0, sigma_AA: 3.4484, eps_k_K: 153.00, provenance: "TraPPE-TIP4P/Ice LB sigma; eps fitted to P_diss=2.56 MPa" }
+      C2H6: { a_AA: 0.0, sigma_AA: 3.8400, eps_k_K: 171.68, provenance: "sigma selected above onset 3.815 AA; eps fitted to P_diss=0.488 MPa" }
+
+claims:
+  - id: C1
+    title: "Single-component CH4 (sI) non-stoichiometric wedge across T_ice(P)"
+    status: "robust"
+    statement: >-
+      At P = 50.0 atm (Model A, PR-EOS), single-phase CH4 sI hydrate spans a finite
+      guest-to-water ratio [r_min, r_max] whose lower bound r_min(T) reverses slope
+      abruptly at T_ice(50 atm) = 272.781 K (minimum r_min = 0.16500) and meets r_max(T)
+      at a sharp cusp at T_diss = 279.584 K, while large-cage occupancy theta_14 exceeds 0.97 throughout.
+    evidence_script: "coexistence1.py"
+    figures: ["paper/figures/fig1_ch4_single.pdf"]
+    verified_by: "tests/test_claims.py::TestM2026Claims::test_C1_single_component_ch4"
+    metrics:
+      P_atm: 50.0
+      T_ice_K: 272.781
+      T_diss_K: 279.584
+      r_min_at_T_ice: 0.16500
+      r_max_at_T_ice: 0.16871
+      width_at_250K: 0.00481
+      width_at_278K: 0.00083
+      theta14_min_floor: 0.9735
+
+  - id: C2
+    title: "CH4 + C2H6 3-volume / 2-canyon 3D coexistence topology and high-ethane VLE plateau"
+    status: "robust_within_reentrant_domain"
+    statement: >-
+      For CH4 + C2H6 at 50 atm (Model A), re-entrant sI -> sII -> sI behavior generates
+      three disjoint single-phase volumes separated by two wide equilibrium sI + sII
+      coexistence gaps, bounded above by four-phase invariant tie-lines Q1 and Q2.
+      Along the ethane-rich sI ridge, small-cage CH4 filling produces a smooth vapor-branch
+      maximum at 290.10 K (y2 ~ 0.770), immediately adjacent to a short four-phase VLE
+      plateau (Lw + sI + V + L_HC) at 290.09 K across y2 in [0.795, 0.870].
+    evidence_script: "coexistence2.py"
+    figures: ["paper/figures/fig2_ch4_c2h6_2d.pdf", "paper/figures/fig3_ch4_c2h6_3d.pdf"]
+    verified_by: "tests/test_claims.py::TestM2026Claims::test_C2_binary_ch4_c2h6_topology"
+    metrics:
+      Q1_y2: 0.00436
+      Q1_T_K: 279.81
+      Q2_y2: 0.27975
+      Q2_T_K: 287.00
+      T_max_sI_K: 290.10
+      isothermal_278K_sI_islands: 2
+      isothermal_278K_sII_islands: 1
+
+  - id: C3
+    title: "2D Clapeyron slope and loading-driven sI/sII boundary shifts"
+    status: "high_ethane_robust__low_ethane_proof_of_principle"
+    statement: >-
+      Along an isothermal-isobaric sI + sII coexistence curve,
+      d ln(f2/f1) / d ln(f1) = (r^sI - r^sII) / (r2^sII - r2^sI).
+      On the high-ethane (Q2) branch, r^sI > r^sII holds across all models and pressures,
+      producing a robust shift of the sI + sII gap toward lower z2 at high loading
+      (dz2 = 0.11-0.14 in Model A; 0.03-0.05 in Models B and C). On the low-ethane (Q1)
+      branch below T_ice(P), Model A opens a narrow, grid-converged non-overlapping window
+      (dz2 = 0.001560 at 270 K) where varying r alone drives sII -> sI; however, this
+      window closes under hydrostatic compression and reverses direction in Model B (250 K).
+    evidence_script: "coexistence2.py"
+    figures: ["paper/figures/fig4_water_ratio_transition.pdf"]
+    verified_by: "tests/test_claims.py::TestM2026Claims::test_C3_clapeyron_and_loading_shift"
+    metrics:
+      high_ethane_shift_272K_z2_sII: 0.1072
+      high_ethane_shift_272K_z2_sI: 0.1366
+      low_ethane_window_270K_dz2: 0.001560
+
+  - id: C4
+    title: "CH4 + C3H8 hydrocarbon VLE plateau collapses to a sharp 4-phase peak in 3D"
+    status: "robust"
+    statement: >-
+      In CH4 + C3H8 at 50 atm, monotonic sI -> sII occurs at y2 = 3.31e-4, and by the
+      Gibbs phase rule (F_P = 0) the 45 mol% four-phase VLE plateau (y2 in [0.276, 0.727],
+      T_max = 294.33 K) maps onto a single sharp four-phase peak in hydrate composition
+      space (z2 = 0.3894, r = 0.1487) with a descending H_sII + V + L_HC crease.
+    evidence_script: "coexistence_ch4_c3h8.py"
+    figures: ["paper/figures/fig5_ch4_c3h8_matterhorn.pdf"]
+    verified_by: "tests/test_claims.py::TestM2026Claims::test_C4_ch4_c3h8_vle_collapse"
+    metrics:
+      Q1_y2: 0.000331
+      T_max_VLE_K: 294.33
+      vle_y2_vapor: 0.276
+      vle_y2_liquid: 0.727
+      summit_z2: 0.3894
+      summit_r: 0.1487
+
+  - id: C5
+    title: "Parameter-space existence domain of re-entrant 3-volume topology"
+    status: "conditional_quantified"
+    statement: >-
+      Within vdWP, the 3-volume / 2-gap topology persists across 1-shell Kihara (Model A),
+      hybrid 3-shell Kihara (Model B), pure 12-6 LJ (Model C), and pressures 30-100 atm
+      (and ideal gas) whenever parameters lie inside the re-entrant existence domain:
+      empty-hydrate gap dmu0(sI) - dmu0(sII) in [-0.010, +0.0845] kJ/mol for Model B,
+      and sigma_C2H6 > 3.815 AA for Model C.
+    evidence_script: "model_sensitivity.py"
+    figures:
+      - "paper/figures/fig6_model_sensitivity.pdf"
+      - "paper/figures/fig7_pressure_eos_sensitivity.pdf"
+      - "paper/figures/fig8_param_sweep.pdf"
+    verified_by: "tests/test_claims.py::TestM2026Claims::test_C5_sensitivity_and_parameter_domain"
+    metrics:
+      Model_B_reentrant_gap_max_kJmol: 0.0845
+      Model_B_Q1_y2: 0.00054
+      Model_B_Q2_y2: 0.34050
+      Model_C_sigma_onset_AA: 3.815
+      Model_C_Q1_y2: 0.01587
+      Model_C_Q2_y2: 0.15711
+
+non_claims:
+  - "We do NOT claim quantitative engineering prediction accuracy competitive with regressed industrial correlations such as CSMGem (Model B has +53% error on pure C3H8 P_diss)."
+  - "We do NOT claim that the 3-volume topology holds for arbitrary vdWP parameters outside the re-entrant domain mapped in Fig. 8."
+  - "We do NOT claim that the narrow low-ethane complete single-phase transition window (dz2 = 0.0016 at 270 K) is robustly observable experimentally."
+  - "We do NOT probe uncertainties intrinsic to vdWP theory itself (multiple occupancy, guest-guest interactions, non-spherical 3D cage potentials, kinetics)."

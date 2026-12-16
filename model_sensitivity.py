@@ -421,6 +421,224 @@ def plot_pressure_comparison(
     plt.close(fig)
 
 
+def _fast_quads_ch4_c2h6(
+    P_Pa: float,
+    guests: tuple[GuestParams, GuestParams],
+    structures: tuple[StructureParams, StructureParams],
+) -> tuple[float, list[tuple[str, float, float]]]:
+    """Fast exact solver for 4-phase (sI/sII) transitions in the vapor region (y2 <= 0.70)."""
+    from scipy.optimize import brentq
+    from vdwp.eos import pr_eos_mixture
+    from vdwp.equilibrium import HydrateSystem
+
+    y_grid = np.unique(
+        np.concatenate([[0.0], np.geomspace(1e-5, 0.05, 16), np.linspace(0.05, 0.70, 26)])
+    )
+
+    def t_diss_at(y2: float, s_idx: int) -> float:
+        y = np.array([1.0 - y2, y2])
+        sname = structures[s_idx].name
+
+        def res(T: float) -> float:
+            f, _, _ = pr_eos_mixture(T, P_Pa, y, guests)
+            sys = HydrateSystem(T, P_Pa, guests, (structures[s_idx],))
+            return sys.phi_w(sname, f)
+
+        return float(brentq(res, 250.0, 315.0, xtol=1e-6))
+
+    def diff_T(y2: float) -> float:
+        return t_diss_at(y2, 1) - t_diss_at(y2, 0)
+
+    vals = np.array([diff_T(float(y)) for y in y_grid])
+    quads: list[tuple[str, float, float]] = []
+    for k in range(len(y_grid) - 1):
+        if vals[k] * vals[k + 1] < 0.0:
+            yq = float(brentq(diff_T, float(y_grid[k]), float(y_grid[k + 1]), xtol=1e-7))
+            Tq = t_diss_at(yq, 0)
+            kind = "sI->sII" if vals[k] < 0.0 else "sII->sI"
+            quads.append((kind, yq, Tq))
+    return float(vals[0]), quads
+
+
+def plot_param_sweep(
+    P_Pa: float,
+    output_paths: list[str],
+) -> None:
+    """Generate Fig. 8: continuous sensitivity sweeps for Model B (dmu0 gap) and Model C (sigma_C2H6)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from scipy.optimize import brentq
+    from vdwp.eos import gas_fugacity_pure
+    from vdwp.equilibrium import HydrateSystem
+
+    # --- Panel (a): Model B (3-shell SK08) sweep of dmu0(sI) - dmu0(sII) ---
+    gaps = np.unique(
+        np.concatenate([
+            np.linspace(-0.08, -0.02, 4),
+            np.linspace(-0.016, -0.006, 6),
+            np.linspace(0.0, 0.14, 15),
+        ])
+    )
+    q1_B = np.full_like(gaps, np.nan)
+    q2_B = np.full_like(gaps, np.nan)
+    dT0_B = np.full_like(gaps, np.nan)
+
+    print("=== Sweep (a): Model B (3-shell SK08) empty-hydrate gap dmu0(sI) - dmu0(sII) ===")
+    for i, gap in enumerate(gaps):
+        sII = replace(SII_3SHELL_SK08, dmu0=1.297 - float(gap), dh0_ice=1.389 - float(gap))
+        dT0, qs = _fast_quads_ch4_c2h6(P_Pa, (METHANE_SK08, ETHANE_SK08), (SI_3SHELL_SK08, sII))
+        dT0_B[i] = dT0
+        for kind, yq, _ in qs:
+            if kind == "sI->sII":
+                q1_B[i] = yq
+            elif kind == "sII->sI":
+                q2_B[i] = yq
+        if dT0 > 0.0 and not np.isnan(q2_B[i]):
+            q1_B[i] = 0.0
+
+    # Find exact onset (re-entrant lower bound) and pure-CH4 crossover (dT0 = 0)
+    has_sII_B = ~np.isnan(q2_B)
+    reent_B = has_sII_B & (dT0_B < 0.0)
+    idx_onset_B = int(np.argmax(has_sII_B)) if np.any(has_sII_B) else -1
+    idx_cross_B = int(np.argmax(dT0_B > 0.0)) if np.any(dT0_B > 0.0) else -1
+    gap_onset = float(gaps[idx_onset_B]) if idx_onset_B > 0 else float("nan")
+    gap_cross = float(
+        brentq(
+            lambda g: _fast_quads_ch4_c2h6(
+                P_Pa,
+                (METHANE_SK08, ETHANE_SK08),
+                (SI_3SHELL_SK08, replace(SII_3SHELL_SK08, dmu0=1.297 - g, dh0_ice=1.389 - g)),
+            )[0],
+            float(gaps[idx_cross_B - 1]),
+            float(gaps[idx_cross_B]),
+            xtol=1e-5,
+        )
+    )
+    print(f"  Model B sII onset gap ~ {gap_onset:.4f} kJ/mol; pure-CH4 sI/sII crossover gap = {gap_cross:.4f} kJ/mol")
+    for g_chk in [-0.04, 0.0, 0.04, 0.0811, 0.0897, 0.12]:
+        idx = int(np.argmin(np.abs(gaps - g_chk)))
+        print(f"    gap={gaps[idx]:+.4f} kJ/mol: dT0={dT0_B[idx]:+.3f} K, Q1={q1_B[idx]:.5f}, Q2={q2_B[idx]:.4f}")
+
+    # --- Panel (b): Model C (Pure LJ, a=0) sweep of sigma_C2H6 (eps refitted to P_diss=0.488 MPa) ---
+    gap_tip4p = crystals.mu_e["CS1"] - crystals.mu_e["CS2"]
+    si_lj = replace(
+        SI_PP72,
+        radii={12: crystals.radii[12], 14: crystals.radii[14]},
+        dmu0=1.264,
+        dh0_ice=1.150,
+    )
+    sii_lj = replace(
+        SII_PP72,
+        radii={12: crystals.radii[12], 16: crystals.radii[16]},
+        dmu0=1.264 - gap_tip4p,
+        dh0_ice=1.150 - gap_tip4p,
+    )
+    ch4_lj = GuestParams("CH4", a=0.0, sigma=3.4484, eps_k=153.00, Tc=190.564, Pc=4.5992e6, omega=0.0115)
+
+    def fit_eps_c2(sig: float) -> float:
+        P_t = 0.488e6
+        T = 273.15
+
+        def res(eps: float) -> float:
+            g = GuestParams("C2H6", a=0.0, sigma=sig, eps_k=eps, Tc=305.32, Pc=4.872e6, omega=0.0995)
+            sys = HydrateSystem(T, P_t, (g,), (si_lj,))
+            f_Pa, _, _ = gas_fugacity_pure(T, P_t, g)
+            return sys.delta_mu_H("sI", np.array([f_Pa])) + sys.dmu_bL["sI"]
+
+        return float(brentq(res, 100.0, 350.0))
+
+    sigs = np.unique(
+        np.concatenate([
+            np.linspace(3.76, 3.810, 6),
+            np.linspace(3.812, 3.818, 7),
+            np.linspace(3.820, 3.920, 21),
+        ])
+    )
+    q1_C = np.full_like(sigs, np.nan)
+    q2_C = np.full_like(sigs, np.nan)
+    eps_C = np.full_like(sigs, np.nan)
+
+    print("\n=== Sweep (b): Model C (Pure LJ) sigma_C2H6 (eps refitted to P_diss=0.488 MPa) ===")
+    for i, sig in enumerate(sigs):
+        eps = fit_eps_c2(float(sig))
+        eps_C[i] = eps
+        c2_g = GuestParams("C2H6", a=0.0, sigma=float(sig), eps_k=eps, Tc=305.32, Pc=4.872e6, omega=0.0995)
+        _, qs = _fast_quads_ch4_c2h6(P_Pa, (ch4_lj, c2_g), (si_lj, sii_lj))
+        for kind, yq, _ in qs:
+            if kind == "sI->sII":
+                q1_C[i] = yq
+            elif kind == "sII->sI":
+                q2_C[i] = yq
+    has_sII_C = ~np.isnan(q2_C)
+    idx_onset_C = int(np.argmax(has_sII_C)) if np.any(has_sII_C) else -1
+    sig_onset = float(sigs[idx_onset_C]) if idx_onset_C > 0 else float("nan")
+    print(f"  Model C re-entrant onset sigma_C2H6 ~ {sig_onset:.4f} AA")
+    for s_chk in [3.78, 3.81, 3.82, 3.84, 3.86, 3.90]:
+        idx = int(np.argmin(np.abs(sigs - s_chk)))
+        print(f"    sig={sigs[idx]:.4f} AA (eps={eps_C[idx]:.2f} K): Q1={q1_C[idx]:.5f}, Q2={q2_C[idx]:.4f}")
+
+    # --- Plot 2-panel Figure 8 ---
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 5.0), sharey=True)
+
+    # Panel (a)
+    ax1.axhspan(0.250, 0.278, color="tab:green", alpha=0.14, label=r"Exp. $Q_2$ (Subramanian 2000)")
+    mask_re = reent_B
+    mask_mo = has_sII_B & (dT0_B >= 0.0)
+    ax1.fill_between(
+        gaps[has_sII_B], q1_B[has_sII_B], q2_B[has_sII_B],
+        color="tab:orange", alpha=0.28, label="sII stable region",
+    )
+    ax1.plot(gaps[mask_re], q1_B[mask_re], "b-", lw=2.0, label=r"$Q_1$ ($\mathrm{sI}\to\mathrm{sII}$)")
+    ax1.plot(gaps[has_sII_B], q2_B[has_sII_B], color="#cc5500", lw=2.2, label=r"$Q_2$ ($\mathrm{sII}\to\mathrm{sI}$)")
+    ax1.axvline(gap_cross, color="crimson", ls="--", lw=1.3, label=rf"Pure $\mathrm{{CH_4}}$ sI/sII ({gap_cross:.3f})")
+    ax1.axvline(0.0811, color="black", ls=":", lw=1.3, label="Model B (TIP4P/Ice, 0.0811)")
+    ax1.axvline(0.0897, color="purple", ls="-.", lw=1.1, alpha=0.8, label="CSMGem gap (0.0897)")
+
+    ax1.text(-0.048, 0.14, "sI everywhere\n(no sII)", fontsize=8.8, color="navy", ha="center")
+    ax1.text(0.042, 0.11, "Re-entrant\n" + r"$\mathrm{sI}\to\mathrm{sII}\to\mathrm{sI}$" + "\n(3 volumes)", fontsize=8.6, color="#8a3800", ha="center")
+    ax1.text(0.115, 0.16, "Monotonic\n" + r"$\mathrm{sII}\to\mathrm{sI}$" + "\n(2 volumes)", fontsize=8.3, color="crimson", ha="center")
+    ax1.set_xlim(-0.08, 0.14)
+    ax1.set_ylim(-0.015, 0.56)
+    ax1.set_xlabel(r"Empty-hydrate gap $\Delta\mu_0^{\mathrm{sI}} - \Delta\mu_0^{\mathrm{sII}}$ [kJ/mol]")
+    ax1.set_ylabel(r"Fluid $\mathrm{C_2H_6}$ transition mole fraction $y_2$")
+    ax1.set_title("(a) Model B (3-shell SK08): empty-hydrate gap sweep", fontsize=10.5, fontweight="bold")
+    ax1.legend(loc="upper left", fontsize=7.6, framealpha=0.92)
+    ax1.grid(True, alpha=0.3)
+
+    # Panel (b)
+    ax2.axhspan(0.250, 0.278, color="tab:green", alpha=0.14, label=r"Exp. $Q_2$ (Subramanian 2000)")
+    ax2.fill_between(
+        sigs[has_sII_C], q1_C[has_sII_C], q2_C[has_sII_C],
+        color="tab:orange", alpha=0.28, label="sII stable region",
+    )
+    ax2.plot(sigs[has_sII_C], q1_C[has_sII_C], "b-", lw=2.0, label=r"$Q_1$ ($\mathrm{sI}\to\mathrm{sII}$)")
+    ax2.plot(sigs[has_sII_C], q2_C[has_sII_C], color="#cc5500", lw=2.2, label=r"$Q_2$ ($\mathrm{sII}\to\mathrm{sI}$)")
+    ax2.axvline(3.840, color="black", ls=":", lw=1.3, label=r"Model C ($\sigma = 3.840\,\mathrm{\AA}$)")
+    ax2.axvline(sig_onset, color="gray", ls="--", lw=1.2, label=rf"Onset $\sigma^* \approx {sig_onset:.3f}\,\mathrm{{\AA}}$")
+
+    ax2.text(3.788, 0.14, "sI everywhere\n(no sII)", fontsize=8.8, color="navy", ha="center")
+    ax2.text(3.882, 0.14, "Re-entrant\n" + r"$\mathrm{sI}\to\mathrm{sII}\to\mathrm{sI}$" + "\n(3 volumes)", fontsize=8.6, color="#8a3800", ha="center")
+    ax2.set_xlim(3.76, 3.92)
+    ax2.set_xlabel(r"Pure-LJ $\mathrm{C_2H_6}$ diameter $\sigma_{\mathrm{C_2H_6}}$ [$\mathrm{\AA}$] ($\varepsilon$ fitted to $P_{\mathrm{diss}}=0.488$ MPa)")
+    ax2.set_title("(b) Model C (Pure LJ, $a=0$): guest-size sweep", fontsize=10.5, fontweight="bold")
+    ax2.legend(loc="upper left", fontsize=7.8, framealpha=0.92)
+    ax2.grid(True, alpha=0.3)
+
+    fig.suptitle(
+        rf"Parameter-Space Existence Domain of Re-Entrant $\mathrm{{sI}}\to\mathrm{{sII}}\to\mathrm{{sI}}$ Transition ($\mathrm{{CH_4}}+\mathrm{{C_2H_6}}$, $P={P_Pa / ATM_TO_PA:.1f}$ atm)",
+        fontsize=12.0,
+    )
+    fig.tight_layout()
+    for out in output_paths:
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        dpi = 200 if out.endswith(".png") else None
+        fig.savefig(out, dpi=dpi)
+        print(f"Saved parameter sweep figure to {out}")
+    plt.close(fig)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Verify model-independence and pressure/EOS robustness for CH4 + C2H6 hydrates."
@@ -435,9 +653,22 @@ def main() -> None:
         "--plot-pressure", type=str, nargs="+", default=None,
         help="Output path(s) for pressure & EOS comparison (30/50/100 atm + Ideal gas)",
     )
+    parser.add_argument(
+        "--plot-param-sweep", type=str, nargs="+", default=None,
+        help="Output path(s) for Fig. 8 parameter-space sensitivity sweep (Model B gap + Model C sigma)",
+    )
+    parser.add_argument(
+        "--sweep-only", action="store_true",
+        help="Run only --plot-param-sweep without recomputing Models A/B/C full ridges",
+    )
     args = parser.parse_args()
 
     P_Pa = args.pressure_atm * ATM_TO_PA
+    if args.sweep_only:
+        if args.plot_param_sweep:
+            plot_param_sweep(P_Pa, args.plot_param_sweep)
+        return
+
     models = build_models()
     results: dict[str, tuple[dict[str, list[vdwp.RidgePoint]], list[vdwp.QuadruplePoint]]] = {}
 
@@ -483,6 +714,9 @@ def main() -> None:
 
     if args.plot_pressure:
         plot_pressure_comparison(models[0], args.plot_pressure)
+
+    if args.plot_param_sweep:
+        plot_param_sweep(P_Pa, args.plot_param_sweep)
 
 
 if __name__ == "__main__":

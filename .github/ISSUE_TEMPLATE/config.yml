@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ChemRxiv Preprint
+    url: https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8
+    about: Read the compiled preprint PDF on ChemRxiv
+  - name: Core Thermodynamic Library (vdwp)
+    url: https://github.com/vitroid/vdwp
+    about: Open-source Python vdWP solver library (pinned at tag M2026 for this study)
