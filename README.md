@@ -1,11 +1,14 @@
 # M2026: Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates
 
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047/)](https://archive.softwareheritage.org/swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047;origin=https://github.com/vitroid/M2026;visit=swh:1:snp:a59b6e23800b36882bc7ab0b3c97f9cfe6f4d239)
+
 Thermodynamic analysis scripts, publication figures, and LaTeX manuscript for:
 
 > **Masakazu Matsumoto**, *Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates* (2026).  
-> Preprint (ChemRxiv): https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8
+> Preprint (ChemRxiv): https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8  
+> Permanent Code Archive (Software Heritage, `v2.0`): [`swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047`](https://archive.softwareheritage.org/swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047;origin=https://github.com/vitroid/M2026;visit=swh:1:snp:a59b6e23800b36882bc7ab0b3c97f9cfe6f4d239)
 
-Built on the open-source Python library [`vdwp`](https://github.com/vitroid/vdwp) (tag `M2026`, commit `f658851`).
+Built on the open-source Python library [`vdwp`](https://github.com/vitroid/vdwp) (tag `M2026`, commit `f658851`, archived as [`swh:1:rel:6b8d9ffd1b5e5cab2705887da71890502b08850e`](https://archive.softwareheritage.org/swh:1:rel:6b8d9ffd1b5e5cab2705887da71890502b08850e;origin=https://github.com/vitroid/vdwp;visit=swh:1:snp:c917edc978109fd11ca2d87d334edfc825768131)).
 
 ## Agent-Native Research Artifact & Open Peer Review
 

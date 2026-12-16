@@ -14,6 +14,13 @@ authors:
     affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
 repository-code: "https://github.com/vitroid/M2026"
 url: "https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8"
+identifiers:
+  - type: swh
+    value: "swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047"
+    description: "Software Heritage permanent archive of M2026 v2.0 release (ISO/IEC 18670 SWHID)"
+  - type: swh
+    value: "swh:1:rev:db1126edd8ecb050a44be9c36961f91a3402c9a1"
+    description: "Software Heritage permanent archive of M2026 v2.0 commit"
 abstract: >-
   Executable thermodynamic analysis, verification tests, machine-readable claims,
   and LaTeX manuscript for a grand-potential formulation of non-stoichiometric
