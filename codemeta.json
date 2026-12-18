@@ -1,0 +1,67 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "M2026: Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates",
+  "description": "Executable thermodynamic analysis, verification tests, machine-readable claims, and LaTeX manuscript for a grand-potential formulation of non-stoichiometric single- and mixed-gas clathrate hydrate phase diagrams (sI/sII competition, automatic ice/liquid-water switching, and Peng-Robinson VLE convex-hull treatment), built on the vdwp library (tag M2026, commit f658851).",
+  "version": "2.0.0",
+  "datePublished": "2026-12-16",
+  "codeRepository": "https://github.com/vitroid/M2026",
+  "url": "https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Masakazu",
+      "familyName": "Matsumoto",
+      "email": "vitroid@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+      }
+    }
+  ],
+  "programmingLanguage": [
+    "Python",
+    "LaTeX"
+  ],
+  "keywords": [
+    "clathrate hydrate",
+    "phase diagram",
+    "van der Waals-Platteeuw theory",
+    "grand potential",
+    "structure I",
+    "structure II",
+    "vapor-liquid equilibrium",
+    "mixed-gas hydrate",
+    "agent-native research artifact",
+    "agent-native-paper"
+  ],
+  "identifier": [
+    "swh:1:rel:6eb5f45a55b3f566c2617568c5ba24257053b047",
+    "swh:1:rev:db1126edd8ecb050a44be9c36961f91a3402c9a1"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Grand-Potential Formulation of Phase Diagrams and sI/sII Coexistence in Mixed-Gas Clathrate Hydrates",
+    "author": [
+      {
+        "@type": "Person",
+        "givenName": "Masakazu",
+        "familyName": "Matsumoto",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+        }
+      }
+    ],
+    "datePublished": "2026",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "ChemRxiv"
+    },
+    "url": "https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8"
+  }
+}
